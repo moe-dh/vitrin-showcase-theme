@@ -1,0 +1,214 @@
+{
+  "template": "sections/showcase-hero.jinja",
+  "name": {
+    "ar": "هيرو المنتجات التفاعلي",
+    "en": "Interactive Product Hero"
+  },
+  "icon": "slideshow-line",
+  "settings": [
+    {
+      "id": "products",
+      "type": "products",
+      "label": {
+        "ar": "منتجات الهيرو",
+        "en": "Hero products"
+      },
+      "info": {
+        "ar": "اختر تصنيفاً أو مجموعة أو منتجات. الأفضل صور بخلفية شفافة (PNG أو WebP).",
+        "en": "Pick a category, collection or products. Transparent images (PNG or WebP) look best."
+      }
+    },
+    {
+      "id": "slides",
+      "type": "list",
+      "label": {
+        "ar": "تخصيص كل منتج (بنفس ترتيب المنتجات)",
+        "en": "Per-product styling (same order as products)"
+      },
+      "info": {
+        "ar": "العنصر الأول يخص المنتج الأول، والثاني للثاني، وهكذا. اترك أي حقل فاضي ليُستخدم الافتراضي.",
+        "en": "Item 1 styles product 1, item 2 styles product 2, and so on. Leave a field empty to use the default."
+      },
+      "max_items": 20,
+      "settings": [
+        {
+          "id": "background_color",
+          "type": "color",
+          "label": {
+            "ar": "لون الخلفية",
+            "en": "Background color"
+          },
+          "default": "#3E4A42"
+        },
+        {
+          "id": "image",
+          "type": "image",
+          "label": {
+            "ar": "صورة بخلفية شفافة (اختياري)",
+            "en": "Transparent image (optional)"
+          },
+          "info": {
+            "ar": "PNG أو WebP بخلفية شفافة، حوالي 1200 × 1200. تحل محل صورة المنتج في الهيرو فقط.",
+            "en": "Transparent PNG or WebP, about 1200 × 1200. Replaces the product image in the hero only."
+          }
+        },
+        {
+          "id": "big_text",
+          "type": "text",
+          "label": {
+            "ar": "النص الكبير خلف المنتج",
+            "en": "Large text behind the product"
+          },
+          "info": {
+            "ar": "إذا تركته فاضي يُستخدم اسم المنتج.",
+            "en": "Leave empty to use the product name."
+          }
+        },
+        {
+          "id": "subtitle",
+          "type": "text",
+          "label": {
+            "ar": "سطر وصفي تحت الاسم",
+            "en": "Subtitle under the name"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eyebrow",
+      "type": "text",
+      "label": {
+        "ar": "عنوان صغير أعلى الاسم",
+        "en": "Small label above the name"
+      }
+    },
+    {
+      "id": "button_text",
+      "type": "text",
+      "label": {
+        "ar": "نص الزر",
+        "en": "Button text"
+      },
+      "info": {
+        "ar": "إذا تركته فاضي يظهر «اكتشف القطعة».",
+        "en": "Leave empty to show “Discover”."
+      }
+    },
+    {
+      "id": "show_price",
+      "type": "checkbox",
+      "label": {
+        "ar": "إظهار السعر",
+        "en": "Show price"
+      },
+      "default": true
+    },
+    {
+      "id": "show_big_text",
+      "type": "checkbox",
+      "label": {
+        "ar": "إظهار النص الكبير الشفاف",
+        "en": "Show large faded text"
+      },
+      "default": true
+    },
+    {
+      "id": "default_background",
+      "type": "color",
+      "label": {
+        "ar": "لون الخلفية الافتراضي",
+        "en": "Default background color"
+      },
+      "default": "#3E4A42"
+    },
+    {
+      "id": "text_color",
+      "type": "color",
+      "label": {
+        "ar": "لون النصوص",
+        "en": "Text color"
+      },
+      "default": "#FFFFFF"
+    },
+    {
+      "id": "big_text_opacity",
+      "type": "range",
+      "label": {
+        "ar": "شفافية النص الكبير",
+        "en": "Large text opacity"
+      },
+      "min": 4,
+      "max": 40,
+      "step": 2,
+      "unit": "%",
+      "default": 14
+    },
+    {
+      "id": "side_scale",
+      "type": "range",
+      "label": {
+        "ar": "حجم المنتجات الجانبية",
+        "en": "Side products size"
+      },
+      "min": 30,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "id": "height_desktop",
+      "type": "range",
+      "label": {
+        "ar": "الارتفاع (سطح المكتب)",
+        "en": "Height (desktop)"
+      },
+      "min": 480,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 640
+    },
+    {
+      "id": "height_mobile",
+      "type": "range",
+      "label": {
+        "ar": "الارتفاع (الجوال)",
+        "en": "Height (mobile)"
+      },
+      "min": 420,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "default": 560
+    },
+    {
+      "id": "autoplay_enabled",
+      "type": "checkbox",
+      "label": {
+        "ar": "تشغيل تلقائي",
+        "en": "Autoplay"
+      },
+      "default": true
+    },
+    {
+      "id": "autoplay_delay",
+      "type": "range",
+      "label": {
+        "ar": "مدة كل منتج",
+        "en": "Time per product"
+      },
+      "min": 2000,
+      "max": 10000,
+      "step": 500,
+      "unit": "ms",
+      "default": 5000,
+      "visible_if": {
+        "autoplay_enabled": true
+      }
+    }
+  ],
+  "meta": {
+    "type": "products"
+  }
+}

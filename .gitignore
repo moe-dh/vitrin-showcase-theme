@@ -46,3 +46,7 @@ dist/
 
 # python test caches
 __pycache__/
+
+# local preview harness output
+/dev/out/
+/dev/fixtures/

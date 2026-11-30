@@ -16,6 +16,7 @@
 @import "./css/product-filters.css";
 @import "./css/lightbox.css";
 @import "./css/blog.css";
+@import "./css/showcase-hero.css";
 @plugin "@tailwindcss/typography";
 
 @theme inline {

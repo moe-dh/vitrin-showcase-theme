@@ -1,0 +1,194 @@
+{#
+  Interactive product hero.
+  Products come from the merchant's selection (settings.products).
+  Per-product look (background color, transparent image, large text, subtitle)
+  comes from settings.slides, matched by position.
+  Behaviour lives in assets/js/sections/showcase-hero.js; styles in assets/css/showcase-hero.css.
+#}
+{% if settings.products and settings.products.results %}
+  {% set slides = settings.slides or [] %}
+  {% set products = settings.products.results %}
+  {% set total = products | length %}
+  {% set default_bg = settings.default_background | default('#3E4A42') %}
+  {% set first_bg = (slides[0].background_color if slides | length > 0 and slides[0].background_color else default_bg) %}
+  {% set is_priority = (settings.order | default(99)) <= 2 %}
+  {% set cta_text = settings.button_text if settings.button_text and settings.button_text | trim else _('Discover') %}
+
+  <section
+    section-id="{{ sectionId }}"
+    class="sh"
+    data-showcase-hero
+    data-autoplay="{{ settings.autoplay_delay | default(5000) if settings.autoplay_enabled else 0 }}"
+    aria-roledescription="carousel"
+    aria-label="{{ settings.eyebrow or _('Featured products') }}"
+    style="--sh-bg: {{ first_bg }}; --sh-fg: {{ settings.text_color | default('#FFFFFF') }}; --sh-side: {{ (settings.side_scale | default(50)) / 100 }}; --sh-h-desktop: {{ settings.height_desktop | default(640) }}px; --sh-h-mobile: {{ settings.height_mobile | default(560) }}px; --sh-big-opacity: {{ (settings.big_text_opacity | default(14)) / 100 }};"
+  >
+    {% if settings.show_big_text %}
+      <div class="sh__bigtext" aria-hidden="true">
+        {% for product in products %}
+          {% set slide = slides[loop.index0] if slides | length > loop.index0 else none %}
+          <span
+            class="sh__bigword"
+            data-sh-index="{{ loop.index0 }}"
+            {% if loop.first %}data-active{% endif %}
+          >{{ slide.big_text if slide and slide.big_text and slide.big_text | trim else product.name }}</span>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="sh__stage" data-sh-stage>
+      {% for product in products %}
+        {% set slide = slides[loop.index0] if slides | length > loop.index0 else none %}
+        {% set custom_image = slide.image if slide and slide.image else none %}
+        <a
+          href="{{ url_for('product_details', slug=product.slug) }}"
+          class="sh__item"
+          data-sh-item
+          data-sh-index="{{ loop.index0 }}"
+          data-sh-color="{{ slide.background_color if slide and slide.background_color else default_bg }}"
+          aria-label="{{ product.name }}"
+          {% if not loop.first %}tabindex="-1"{% endif %}
+          draggable="false"
+        >
+          <img
+            {% if custom_image %}
+              src="{{ image_url(custom_image, w=900, q=85, f='auto') }}"
+            {% elif product.main_image and product.main_image.image %}
+              src="{{ image_url(product.main_image.image.large, w=900, q=85, f='auto') }}"
+            {% elif product.images and product.images | length > 0 %}
+              src="{{ image_url(product.images[0].image.full_size, w=900, q=85, f='auto') }}"
+            {% else %}
+              src="{{ 'images/product-img.svg' | asset_url }}"
+            {% endif %}
+            alt="{{ product.name }}"
+            width="900"
+            height="900"
+            draggable="false"
+            decoding="async"
+            {% if loop.first and is_priority %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+          />
+        </a>
+      {% endfor %}
+    </div>
+
+    <div class="sh__info theme-container">
+      {% for product in products %}
+        {% set slide = slides[loop.index0] if slides | length > loop.index0 else none %}
+        <div
+          class="sh__panel"
+          data-sh-panel
+          data-sh-index="{{ loop.index0 }}"
+          role="group"
+          aria-roledescription="slide"
+          aria-label="{{ loop.index }} / {{ total }}"
+          {% if loop.first %}data-active{% else %}aria-hidden="true"{% endif %}
+        >
+          {% if settings.eyebrow and settings.eyebrow | trim %}
+            <span class="sh__eyebrow">{{ settings.eyebrow }}</span>
+          {% endif %}
+          <h2 class="sh__title">{{ product.name }}</h2>
+          {% if slide and slide.subtitle and slide.subtitle | trim %}
+            <p class="sh__subtitle">{{ slide.subtitle }}</p>
+          {% endif %}
+          {% if settings.show_price %}
+            <p class="sh__price">
+              {% if product.formatted_sale_price %}
+                <span>{{ product.formatted_sale_price }}</span>
+                <s class="sh__price-old">{{ product.formatted_price }}</s>
+              {% else %}
+                <span>{{ product.formatted_price }}</span>
+              {% endif %}
+            </p>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <div class="sh__controls">
+        {% for product in products %}
+          <a
+            href="{{ url_for('product_details', slug=product.slug) }}"
+            class="sh__cta"
+            data-sh-cta
+            data-sh-index="{{ loop.index0 }}"
+            {% if loop.first %}data-active{% else %}hidden{% endif %}
+          >
+            {{ cta_text }}
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+              class="ltr:rotate-180"
+            >
+              <path
+                d="M15 6l-6 6 6 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        {% endfor %}
+
+        {% if total > 1 %}
+          <div class="sh__nav">
+            <button
+              type="button"
+              class="sh__arrow"
+              data-sh-prev
+              aria-label="{{ _('Previous') }}"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                class="rtl:rotate-180"
+              >
+                <path
+                  d="M15 6l-6 6 6 6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="sh__arrow"
+              data-sh-next
+              aria-label="{{ _('Next') }}"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                class="ltr:rotate-180"
+              >
+                <path
+                  d="M15 6l-6 6 6 6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <div class="sh__counter" aria-live="polite">
+            <span data-sh-current>01</span>
+            <span class="sh__progress" aria-hidden="true"><i data-sh-progress></i></span>
+            <span>{{ '%02d' | format(total) }}</span>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endif %}
