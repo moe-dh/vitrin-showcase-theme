@@ -152,9 +152,9 @@ class SearchManager {
     const html = products
       .map(
         (product) => `
-      <a href="${product.url}" class="block w-[320px] shrink-0 md:w-[380px]">
+      <a href="${this.safeUrl(product.url)}" class="block w-[320px] shrink-0 md:w-[380px]">
         <div class="relative aspect-[3/4] overflow-hidden rounded">
-          ${product.image ? `<img src="${product.image}" alt="${this.escapeHtml(product.name)}" class="h-full w-full object-cover" loading="lazy" />` : '<div class="bg-secondary h-full w-full rounded"></div>'}
+          ${product.image ? `<img src="${this.safeUrl(product.image)}" alt="${this.escapeHtml(product.name)}" class="h-full w-full object-cover" loading="lazy" />` : '<div class="bg-secondary h-full w-full rounded"></div>'}
           ${product.badges.length > 0 ? `<div class="absolute left-4 top-4 flex flex-col gap-1 rtl:left-auto rtl:right-4">${product.badges.map((b) => `<span class="bg-secondary text-foreground text-xs uppercase tracking-wide rounded px-2 py-1">${this.escapeHtml(b)}</span>`).join("")}</div>` : ""}
         </div>
         <div class="mt-4 flex flex-col gap-2">
@@ -280,10 +280,21 @@ class SearchManager {
     this.updateSearchAllLink("");
   }
 
+  // Safe for both text and attribute values (textContent->innerHTML alone leaves quotes unescaped)
   escapeHtml(text) {
-    const div = document.createElement("div");
-    div.textContent = text;
-    return div.innerHTML;
+    return String(text ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // Only http(s) or same-site relative URLs; anything else (javascript:, data:, …) becomes "#"
+  safeUrl(url) {
+    const value = String(url ?? "").trim();
+    if (/^(https?:)?\/\//i.test(value) || /^\/(?!\/)/.test(value) || /^[?#]/.test(value)) return this.escapeHtml(value);
+    return "#";
   }
 }
 

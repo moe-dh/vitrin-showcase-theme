@@ -1,0 +1,154 @@
+{
+  "template": "sections/showcase-collection.jinja",
+  "name": {
+    "ar": "مجموعة تتلوّن",
+    "en": "Color-shift Collection"
+  },
+  "icon": "layout-grid-line",
+  "settings": [
+    {
+      "id": "kicker",
+      "type": "text",
+      "label": {
+        "ar": "عنوان صغير",
+        "en": "Small label"
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      }
+    },
+    {
+      "id": "title_accent",
+      "type": "text",
+      "label": {
+        "ar": "كلمة مميّزة بلون (تكمل العنوان)",
+        "en": "Accent words (after the title)"
+      }
+    },
+    {
+      "id": "description",
+      "type": "textarea",
+      "label": {
+        "ar": "وصف قصير",
+        "en": "Short description"
+      }
+    },
+    {
+      "id": "products",
+      "type": "products",
+      "label": {
+        "ar": "المنتجات",
+        "en": "Products"
+      },
+      "info": {
+        "ar": "أول منتج يظهر بحجم كبير.",
+        "en": "The first product is shown large."
+      }
+    },
+    {
+      "id": "max_items",
+      "type": "select",
+      "label": {
+        "ar": "عدد المنتجات",
+        "en": "Number of products"
+      },
+      "default": "5",
+      "options": [
+        {
+          "value": "5",
+          "label": {
+            "ar": "5 (كبير + 4)",
+            "en": "5 (large + 4)"
+          }
+        },
+        {
+          "value": "9",
+          "label": {
+            "ar": "9 (كبير + 8)",
+            "en": "9 (large + 8)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cards",
+      "type": "list",
+      "label": {
+        "ar": "لون كل منتج (بنفس ترتيب المنتجات)",
+        "en": "Color per product (same order as products)"
+      },
+      "max_items": 9,
+      "settings": [
+        {
+          "id": "color",
+          "type": "color",
+          "label": {
+            "ar": "اللون عند الاقتراب",
+            "en": "Color on approach"
+          },
+          "default": "#5B4A7A"
+        },
+        {
+          "id": "image",
+          "type": "image",
+          "label": {
+            "ar": "صورة بديلة (اختياري)",
+            "en": "Replacement image (optional)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "accent_color",
+      "type": "color",
+      "label": {
+        "ar": "لون الكلمة المميّزة",
+        "en": "Accent words color"
+      },
+      "default": "#B08A4E"
+    },
+    {
+      "id": "card_color",
+      "type": "color",
+      "label": {
+        "ar": "لون البطاقة قبل الاقتراب",
+        "en": "Card color at rest"
+      },
+      "default": "#2A2A2E"
+    },
+    {
+      "id": "default_hover",
+      "type": "color",
+      "label": {
+        "ar": "اللون الافتراضي عند الاقتراب",
+        "en": "Default color on approach"
+      },
+      "default": "#4E5B4A"
+    },
+    {
+      "id": "show_price",
+      "type": "checkbox",
+      "label": {
+        "ar": "إظهار السعر",
+        "en": "Show price"
+      },
+      "default": true
+    },
+    {
+      "id": "more_text",
+      "type": "text",
+      "label": {
+        "ar": "نص رابط «عرض الكل»",
+        "en": "“View all” link text"
+      }
+    }
+  ],
+  "meta": {
+    "type": "products"
+  }
+}

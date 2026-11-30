@@ -37,7 +37,7 @@
 
   {# Review Comment #}
   {% if review.comment %}
-    <p class="text-foreground text-sm">{{ review.comment|safe }}</p>
+    <p class="text-foreground text-sm">{{ review.comment | striptags }}</p>
   {% endif %}
 
   {# Review Images #}
@@ -91,7 +91,7 @@
 
       {# Reply Text #}
       {% if review.reply.text %}
-        <p class="text-foreground text-sm">{{ review.reply.text|safe }}</p>
+        <p class="text-foreground text-sm">{{ review.reply.text | striptags }}</p>
       {% endif %}
 
       {# Reply Images #}

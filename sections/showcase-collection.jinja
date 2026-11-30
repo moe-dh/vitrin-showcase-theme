@@ -1,0 +1,125 @@
+{#
+  Color-shift collection: bento grid of products; each card takes its color when the pointer
+  comes near (desktop) or when the card reaches the middle of the screen (touch).
+  Behaviour: assets/js/sections/showcase-collection.js · Styles: assets/css/showcase-collection.css
+#}
+{% if settings.products and settings.products.results %}
+  {% set cards = settings.cards or [] %}
+  {% set limit = 9 if (settings.max_items | string) == '9' else 5 %}
+  {% set default_hover = settings.default_hover | default('#4E5B4A') %}
+  <section
+    section-id="{{ sectionId }}"
+    class="scol px-4 py-12 md:px-16 md:py-20"
+    data-showcase-collection
+    style="--scol-rest: {{ settings.card_color | default('#2A2A2E') }}; --scol-accent: {{ settings.accent_color | default('#B08A4E') }};"
+  >
+    <div class="theme-container">
+      {% if (settings.title and settings.title | trim) or (settings.kicker and settings.kicker | trim) %}
+        <header class="scol__head">
+          <div>
+            {% if settings.kicker and settings.kicker | trim %}
+              <p class="scol__kicker">{{ settings.kicker }}</p>
+            {% endif %}
+            {% if settings.title and settings.title | trim %}
+              <h2 class="scol__title">
+                {{ settings.title }}
+                {% if settings.title_accent and settings.title_accent | trim %}
+                  <span class="scol__accent">{{ settings.title_accent }}</span>
+                {% endif %}
+              </h2>
+            {% endif %}
+          </div>
+          {% if settings.description and settings.description | trim %}
+            <p class="scol__desc">{{ settings.description }}</p>
+          {% endif %}
+        </header>
+      {% endif %}
+
+      <ul
+        class="scol__grid"
+        role="list"
+      >
+        {% for product in settings.products.results[:limit] %}
+          {% set card = cards[loop.index0] if cards | length > loop.index0 else none %}
+          {% set color = card.color if card and card.color else default_hover %}
+          {% set custom_image = card.image if card and card.image else none %}
+          <li
+            class="scol__item{% if loop.first %} scol__item--lead{% endif %}"
+            style="--scol-color: {{ color }};"
+            data-scol-card
+          >
+            <a
+              href="{{ url_for('product_details', slug=product.slug) }}"
+              class="scol__card"
+            >
+              <span
+                class="scol__media"
+                aria-hidden="true"
+              >
+                <img
+                  {% if custom_image %}
+                    src="{{ image_url(custom_image, w=900, q=85, f='auto') }}"
+                  {% elif product.main_image and product.main_image.image %}
+                    src="{{ image_url(product.main_image.image.large, w=(900 if loop.first else 600), q=82, f='auto') }}"
+                  {% elif product.images and product.images | length > 0 %}
+                    src="{{ image_url(product.images[0].image.full_size, w=600, q=82, f='auto') }}"
+                  {% else %}
+                    src="{{ 'images/product-img.svg' | asset_url }}"
+                  {% endif %}
+                  alt=""
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+              <span class="scol__info">
+                <span class="scol__name">{{ product.name }}</span>
+                {% if settings.show_price %}
+                  <span class="scol__price">
+                    {% if product.formatted_sale_price %}
+                      {{ product.formatted_sale_price }}
+                      <s>{{ product.formatted_price }}</s>
+                    {% else %}
+                      {{ product.formatted_price }}
+                    {% endif %}
+                  </span>
+                {% endif %}
+              </span>
+              <span
+                class="scol__go"
+                aria-hidden="true"
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  class="ltr:rotate-180"
+                >
+                  <path
+                    d="M15 6l-6 6 6 6"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+
+      {% if settings.more_text and settings.more_text | trim %}
+        <div class="scol__more">
+          <a
+            href="{{ settings.products.url or url_for('list_products') }}"
+            class="btn btn-outlined btn-md"
+            >{{ settings.more_text }}</a
+          >
+        </div>
+      {% endif %}
+    </div>
+  </section>
+{% endif %}
