@@ -30,11 +30,11 @@
   }
   .dz-stage {
     position: sticky;
-    top: 0;
+    top: var(--header-h, 0px);
     z-index: 5;
     align-self: start;
     aspect-ratio: auto;
-    height: min(50vh, 100vw);
+    height: min(42vh, 92vw);
     margin-inline: -16px;
     border-radius: 0;
   }
@@ -44,12 +44,23 @@
   .dz-floor {
     display: none;
   }
+  .dz-piece {
+    width: min(70%, 30vh);
+  }
+  .dz-stage__bar {
+    padding-bottom: 12px;
+  }
+  /* Keep a focused choice clear of the pinned preview and the theme's sticky buy bar */
+  .dz-panel :is(button, input) {
+    scroll-margin-top: calc(var(--header-h, 0px) + 42vh + 16px);
+    scroll-margin-bottom: 120px;
+  }
 }
 
 @media (min-width: 640px) {
   .dz-stage {
     position: sticky;
-    top: 24px;
+    top: calc(var(--header-h, 0px) + 24px);
   }
 }
 

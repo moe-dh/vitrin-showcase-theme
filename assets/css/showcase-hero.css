@@ -116,6 +116,20 @@
   pointer-events: none;
 }
 
+/* Photos with a background: rounded card with a soft shadow, a bit smaller than cut-outs */
+@media (min-width: 768px) {
+  .sh--card .sh__item {
+    --sh-item-w: min(28vw, 360px);
+  }
+}
+
+.sh--card .sh__item img {
+  object-fit: cover;
+  border-radius: 20px;
+  filter: none;
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.45);
+}
+
 .sh__item[data-pos]:not([data-pos="0"]) {
   filter: saturate(0.9) brightness(0.96);
 }

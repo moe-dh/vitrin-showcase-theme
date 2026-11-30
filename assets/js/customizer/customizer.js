@@ -279,7 +279,12 @@ function createCustomizer(root) {
     const update = () => {
       const v = engravingInput.value;
       nativeField.value = v;
-      nativeField.dispatchEvent(new Event("input", { bubbles: true }));
+      // The platform field has an inline oninput="productOptionInputChanged(event)"; that function is not
+      // always defined on the storefront, so only fire "input" when it exists (the form value is what
+      // zid.cart.addProduct reads either way).
+      if (typeof window.productOptionInputChanged === "function") {
+        nativeField.dispatchEvent(new Event("input", { bubbles: true }));
+      }
       nativeField.dispatchEvent(new Event("change", { bubbles: true }));
       if (engravingPreview) engravingPreview.textContent = v;
       if (engravingCount) engravingCount.textContent = `${v.length}/${max}`;
@@ -433,6 +438,14 @@ function createCustomizer(root) {
     turn = hasBack ? Math.round(turn / 360) * 360 : turn;
     apply();
   });
+
+  // ---------- Pin the preview below the sticky site header ----------
+  const siteHeader = document.querySelector("body .sticky.top-0");
+  if (siteHeader) {
+    const syncHeader = () => document.documentElement.style.setProperty("--header-h", `${siteHeader.offsetHeight}px`);
+    syncHeader();
+    if ("ResizeObserver" in window) new ResizeObserver(syncHeader).observe(siteHeader);
+  }
 
   // ---------- Start ----------
   groups.forEach((g) => {

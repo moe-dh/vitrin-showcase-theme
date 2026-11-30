@@ -16,7 +16,7 @@
 
   <section
     section-id="{{ sectionId }}"
-    class="sh"
+    class="sh sh--{{ settings.image_style | default('card') }}"
     data-showcase-hero
     data-autoplay="{{ settings.autoplay_delay | default(5000) if settings.autoplay_enabled else 0 }}"
     aria-roledescription="carousel"

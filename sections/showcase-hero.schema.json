@@ -95,6 +95,31 @@
       }
     },
     {
+      "id": "image_style",
+      "type": "select",
+      "label": {
+        "ar": "شكل صور المنتجات",
+        "en": "Product image style"
+      },
+      "options": [
+        {
+          "value": "card",
+          "label": {
+            "ar": "بطاقة بحواف دائرية (للصور بخلفية)",
+            "en": "Rounded card (photos with background)"
+          }
+        },
+        {
+          "value": "cutout",
+          "label": {
+            "ar": "بدون إطار (للصور الشفافة)",
+            "en": "No frame (transparent images)"
+          }
+        }
+      ],
+      "default": "card"
+    },
+    {
       "id": "show_price",
       "type": "checkbox",
       "label": {

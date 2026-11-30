@@ -84,7 +84,19 @@ python3 dev/render_product.py    # dev/out/product-ar.html, product-en.html
 
 ---
 
-## نقاط لازم تتأكد منها على متجر حقيقي
-- هل حقل `products` يسمح باختيار تصنيف أو مجموعة كاملة (في الهيرو وفي قائمة الأداة)؟
-- هل قوائم `list` تشتغل داخل `layout.schema.json` (إعدادات الثيم العامة)؟ لو لا، ننقل إعدادات الأداة لقسم.
-- شكل الـ HTML اللي يطلّعه `vitrin:v2/products/options/variant_options.jinja` وحقول الإدخال. بنيته الحالية على `docs/headless/*.md`.
+## ما تأكدنا منه على متجر زد حقيقي (2026-11-30)
+تأكدنا منه على متجر تجريبي، بعد رفع الثيم من «Upload new theme» (بدون تفعيله):
+- **حقل `products`:** يسمح باختيار منتجات معيّنة، أو تصنيف كامل، أو المنتجات المخفّضة، أو أحدث المنتجات.
+- **قوائم `list`:** تشتغل داخل `layout.schema.json`، فمجموعة «صمّمها بنفسك» تظهر كاملة في محرر الثيم.
+- **خيارات المنتج:** HTML اللي يطلّعه زد مطابق لـ `docs/headless`:
+  - `ul[name] > li[value][onclick=productOptionListItemClicked]`؛
+  - كل لون عليه `background-color` من مكتبة الخيارات.
+- **حقل النقش:** `input[data-type=TEXT][name=<اسم الحقل>]`، والنص يوصل مع عنصر السلة في `custom_fields`.
+- **الـ variant:** اختيار اللون والغطاء والحجم من الأداة يغيّر `#product-id` للـ variant الصحيح، و`zid.cart.addProduct({form_id})` يضيفه للسلة.
+
+## التحديث على المتجر
+```bash
+npm run build && python3 dev/package.py theme.zip
+```
+بعدها: لوحة المتجر ← المتجر الإلكتروني ← الثيمات ← ⋮ جنب الثيم ← Edit ← ارفع `theme.zip` ← Save.
+هذا يحدّث نفس الثيم ويحفظ إعداداته.
