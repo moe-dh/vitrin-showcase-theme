@@ -62,7 +62,7 @@
   --header-h: 107px;
 
   /* ========== DERIVED TOKENS (fixed) ========== */
-  --muted-foreground: #858484;
+  --muted-foreground: #6b6a69; /* 5.3:1 on white (was #858484, 3.6:1) */
   --border-light: #f2f2f2;
 
   /* ========== FIXED SYSTEM COLORS ========== */

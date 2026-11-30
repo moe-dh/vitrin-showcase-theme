@@ -31,6 +31,8 @@
           <h2 class="font-medium">{{ store.name }}</h2>
         {% endif %}
         <p class="text-foreground text-sm text-balance">{{ settings.about_us_about_us|safe }}</p>
+        {% set has_social = store.settings.contact.facebook or store.settings.contact.instagram or store.settings.contact.twitter or store.settings.contact.snapchat or store.settings.contact.tiktok %}
+        {% if has_social %}
         <h3 class="text-foreground text-sm font-medium">
           {% if store.settings.contact.title %}
             {{ store.settings.contact.title }}
@@ -42,7 +44,7 @@
           {% if store.settings.contact.facebook %}
             <a
               href="https://www.facebook.com/{{ store.settings.contact.facebook }}"
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
               class="text-foreground"
             >
               <span class="sr-only">Facebook</span>
@@ -63,7 +65,7 @@
           {% if store.settings.contact.instagram %}
             <a
               href="https://www.instagram.com/{{ store.settings.contact.instagram }}"
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
               class="text-foreground"
             >
               <span class="sr-only">Instagram</span>
@@ -84,7 +86,7 @@
           {% if store.settings.contact.twitter %}
             <a
               href="https://twitter.com/{{ store.settings.contact.twitter }}"
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
               class="text-foreground"
             >
               <span class="sr-only">X</span>
@@ -103,7 +105,7 @@
           {% if store.settings.contact.snapchat %}
             <a
               href="https://www.snapchat.com/add/{{ store.settings.contact.snapchat }}"
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
               class="text-foreground"
             >
               <span class="sr-only">Snapchat</span>
@@ -122,7 +124,7 @@
           {% if store.settings.contact.tiktok %}
             <a
               href="https://www.tiktok.com/@{{ store.settings.contact.tiktok }}"
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
               class="text-foreground"
             >
               <span class="sr-only">TikTok</span>
@@ -139,6 +141,7 @@
             </a>
           {% endif %}
         </div>
+        {% endif %}
         {% if store.settings.general.one_signal.ios_app_id %}
           <a
             href="https://apps.apple.com/app/id{{ store.settings.general.one_signal.ios_app_id }}"
@@ -196,6 +199,8 @@
           </div>
         {% endif %}
       {% endfor %}
+      {% set has_contact = store.settings.contact.email or store.settings.contact.phone or store.settings.general.business_address.show_location %}
+      {% if has_contact %}
       <div>
         <div>
           <h3 class="text-foreground text-sm font-medium">
@@ -257,7 +262,7 @@
                 <a
                   class="text-foreground text-sm ms-2"
                   {% if store.settings.general.business_address.latitude %}
-                    target="_blank"
+                    target="_blank" rel="noopener noreferrer"
                     href="https://maps.google.com/?q={{ store.settings.general.business_address.latitude }},{{ store.settings.general.business_address.longitude }}"
                   {% endif %}
                 >
@@ -298,6 +303,7 @@
           </ul>
         </div>
       </div>
+      {% endif %}
     </div>
     <div class="border-border-light mt-6 border-t pt-6">
       <div class="flex flex-col items-center justify-between space-y-4 lg:flex-row lg:space-y-0">
@@ -341,7 +347,7 @@
           {% if store.settings.general.tax_settings.is_certificate_visible %}
             <a
               {% if store.settings.general.tax_settings.tax_registration_certificate %}
-                href="{{ store.settings.general.tax_settings.tax_registration_certificate }}" target="_blank"
+                href="{{ store.settings.general.tax_settings.tax_registration_certificate }}" target="_blank" rel="noopener noreferrer"
               {% endif %}
               class="py-1"
             >
@@ -359,7 +365,7 @@
           {% if store.settings.contact.business_center %}
             <a
               href="https://eauthenticate.saudibusiness.gov.sa/certificate-details/{{ store.settings.contact.business_center }}"
-              target="_blank"
+              target="_blank" rel="noopener noreferrer"
               class="flex flex-col items-center py-1"
             >
               <img

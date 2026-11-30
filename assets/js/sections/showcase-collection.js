@@ -43,24 +43,44 @@ function initCollection(root) {
     return;
   }
 
-  if (!("IntersectionObserver" in window)) return;
-  const visible = new Map();
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((en) => visible.set(en.target, en.isIntersecting ? en.intersectionRatio : 0));
-      let best = null;
-      let ratio = 0;
-      visible.forEach((r, card) => {
-        if (r > ratio) {
-          ratio = r;
-          best = card;
-        }
-      });
-      setNear(ratio > 0.2 ? best : null);
-    },
-    { rootMargin: "-35% 0px -35% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] }
-  );
-  cards.forEach((c) => io.observe(c));
+  // Touch: the card whose centre is closest to the middle of the screen takes its color.
+  let ticking = false;
+  const pick = () => {
+    ticking = false;
+    const mid = window.innerHeight / 2;
+    let best = null;
+    let bestDist = Infinity;
+    for (const card of cards) {
+      const r = card.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) continue;
+      const d = Math.abs((r.top + r.bottom) / 2 - mid);
+      if (d < bestDist) {
+        bestDist = d;
+        best = card;
+      }
+    }
+    setNear(best && bestDist < window.innerHeight * 0.35 ? best : null);
+  };
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(pick);
+    }
+  };
+  // Only listen while the section is on screen
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) {
+        window.addEventListener("scroll", onScroll, { passive: true });
+        pick();
+      } else {
+        window.removeEventListener("scroll", onScroll);
+        setNear(null);
+      }
+    }).observe(root);
+  } else {
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
 }
 
 export function initShowcaseCollections(scope = document) {

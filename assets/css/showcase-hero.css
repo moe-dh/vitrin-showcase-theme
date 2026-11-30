@@ -49,7 +49,8 @@
 
 .sh__bigword {
   grid-area: 1 / 1;
-  font-size: clamp(56px, 17vw, 280px);
+  /* JS shrinks long names to fit (--sh-fit); short ones stay large */
+  font-size: calc(clamp(56px, 17vw, 280px) * var(--sh-fit, 1));
   font-weight: 800;
   line-height: 1;
   letter-spacing: 0.02em;

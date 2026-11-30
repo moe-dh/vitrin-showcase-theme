@@ -120,17 +120,18 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.92;
-  /* the photo keeps its light and shade but takes the card's color */
-  mix-blend-mode: luminosity;
-  transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 500ms ease;
+  /* at rest the photo is muted; it gets its color back as you come near */
+  filter: grayscale(1) brightness(0.8) contrast(1.05);
+  transition:
+    transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    filter 600ms ease;
 }
 
 .scol__card:hover .scol__media img,
 .scol__card:focus-visible .scol__media img,
 [data-scol-card].is-near .scol__media img {
   transform: scale(1.05);
-  opacity: 1;
+  filter: none;
 }
 
 .scol__info {

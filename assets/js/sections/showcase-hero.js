@@ -71,6 +71,13 @@ function createHero(root) {
       item.style.zIndex = String(10 - abs);
       item.style.visibility = abs <= 2 ? "visible" : "hidden";
       item.dataset.pos = String(p);
+      if (abs <= 3) {
+        const img = item.querySelector("img[data-sh-src]");
+        if (img) {
+          img.src = img.dataset.shSrc;
+          img.removeAttribute("data-sh-src");
+        }
+      }
       item.tabIndex = p === 0 ? 0 : -1;
       item.setAttribute("aria-hidden", p === 0 ? "false" : "true");
 
@@ -79,6 +86,15 @@ function createHero(root) {
         item.style.transition = "";
       }
       positions[i] = p;
+    });
+  }
+
+  function fitWords() {
+    const max = root.clientWidth * 0.96;
+    words.forEach((w) => {
+      w.style.setProperty("--sh-fit", "1");
+      const width = w.scrollWidth;
+      if (width > max) w.style.setProperty("--sh-fit", String(Math.max(0.35, max / width)));
     });
   }
 
@@ -239,13 +255,15 @@ function createHero(root) {
       : null;
   io?.observe(root);
 
-  const ro = "ResizeObserver" in window ? new ResizeObserver(() => layout()) : null;
+  const ro = "ResizeObserver" in window ? new ResizeObserver(() => { layout(); fitWords(); }) : null;
   ro?.observe(stage);
 
   // First paint without animating items into place.
   items.forEach((item) => (item.style.transition = "none"));
   layout();
   syncContent();
+  fitWords();
+  document.fonts?.ready?.then(fitWords);
   stage.getBoundingClientRect();
   items.forEach((item) => (item.style.transition = ""));
   root.classList.add("is-ready");
