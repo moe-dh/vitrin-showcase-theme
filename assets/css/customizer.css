@@ -1,0 +1,484 @@
+/* ==========================================================================
+   "Design it yourself" customizer
+   components/customizer/stage.jinja, components/customizer/controls.jinja
+   Colors follow the theme tokens (--primary, --foreground, --border, --radius…).
+   ========================================================================== */
+
+/* ---------- Stage (live preview) ---------- */
+.dz-stage {
+  --dz-tint: #8a8a8a;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: calc(var(--radius, 4px) * 3);
+  color: #fff;
+  background:
+    radial-gradient(70% 60% at 50% 40%, rgb(255 255 255 / 0.18), transparent 70%),
+    var(--dz-stage-bg, color-mix(in srgb, var(--dz-tint) 62%, #121212));
+  transition: background-color 600ms ease;
+  aspect-ratio: 1 / 1;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@media (max-width: 639px) {
+  /* On phones the preview stays in view while the shopper scrolls the choices.
+     The gallery column steps aside so sticky works against the whole product grid. */
+  .product-gallery-column:has(> [data-dz-stage]) {
+    display: contents;
+  }
+  .dz-stage {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    align-self: start;
+    aspect-ratio: auto;
+    height: min(50vh, 100vw);
+    margin-inline: -16px;
+    border-radius: 0;
+  }
+  .dz-stage__hint {
+    top: 10px;
+  }
+  .dz-floor {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .dz-stage {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+.dz-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.dz-viewport {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  perspective: 1100px;
+  cursor: grab;
+  touch-action: pan-y;
+  min-height: 0;
+}
+
+.dz-viewport:active {
+  cursor: grabbing;
+}
+
+.dz-piece {
+  position: relative;
+  width: min(78%, 560px);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.dz-piece.is-dragging {
+  transition: transform 60ms linear;
+}
+
+.dz-face {
+  position: absolute;
+  inset: 0;
+}
+
+.dz-piece.has-back .dz-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.dz-face--back {
+  transform: rotateY(180deg);
+}
+
+/* Front layers mirrored onto the back, so the back keeps the chosen colors */
+.dz-face--back .dz-layer {
+  transform: scaleX(-1);
+}
+
+.dz-base,
+.dz-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.dz-face--front .dz-base {
+  filter: drop-shadow(0 24px 26px rgb(0 0 0 / 0.3));
+}
+
+.dz-engrave {
+  position: absolute;
+  left: var(--dz-eng-x, 50%);
+  top: var(--dz-eng-y, 62%);
+  transform: translate(-50%, -50%);
+  max-width: 70%;
+  font-size: calc(var(--dz-eng-size, 5) * 0.5vw + 4px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--dz-eng-color, #f5efe6);
+  /* debossed look */
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 0.35),
+    0 -1px 1px rgb(0 0 0 / 0.45);
+  mix-blend-mode: hard-light;
+  pointer-events: none;
+}
+
+@supports (container-type: inline-size) {
+  .dz-face--front {
+    container-type: inline-size;
+  }
+  .dz-engrave {
+    font-size: calc(var(--dz-eng-size, 5) * 1cqw);
+  }
+}
+
+.dz-floor {
+  position: absolute;
+  bottom: 9%;
+  left: 50%;
+  width: 46%;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(0 0 0 / 0.35), transparent);
+  filter: blur(4px);
+  pointer-events: none;
+}
+
+.dz-stage__bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 20px 18px;
+}
+
+.dz-stage__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-size: 13px;
+  opacity: 0.92;
+}
+
+.dz-stage__caption strong {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.dz-stage__caption span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dz-stage__tools {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.dz-tool {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.35);
+  background: rgb(255 255 255 / 0.12);
+  color: inherit;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 150ms ease;
+}
+
+.dz-tool:hover {
+  background: rgb(255 255 255 / 0.24);
+}
+
+.dz-tool:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.dz-stage__hint {
+  position: absolute;
+  top: 14px;
+  inset-inline-start: 16px;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.22);
+  font-size: 12px;
+  transition: opacity 400ms ease;
+  pointer-events: none;
+}
+
+.dz-stage__hint.is-hidden {
+  opacity: 0;
+}
+
+/* ---------- Panel (controls) ---------- */
+.dz-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-block: 8px;
+}
+
+.dz-heading {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--foreground);
+}
+
+.dz-intro {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.dz-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dz-skeleton {
+  height: 120px;
+  border-radius: var(--radius, 4px);
+  background: linear-gradient(90deg, var(--secondary) 25%, color-mix(in srgb, var(--secondary) 60%, #fff) 50%, var(--secondary) 75%);
+  background-size: 200% 100%;
+  animation: dz-shimmer 1.2s linear infinite;
+}
+
+@keyframes dz-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.dz-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dz-group[hidden] {
+  display: none;
+}
+
+.dz-group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dz-group__label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.dz-group__meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.dz-group.is-missing .dz-group__label {
+  color: var(--destructive, #c0392b);
+}
+
+.dz-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dz-chip {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.dz-chip:hover {
+  border-color: var(--foreground);
+}
+
+.dz-chip[aria-checked="true"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.dz-choices--swatches {
+  gap: 10px;
+}
+
+.dz-swatch {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: var(--c, #999);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  cursor: pointer;
+  transition: transform 150ms ease;
+}
+
+/* 44px touch target around a 36px dot */
+.dz-swatch::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+.dz-swatch:hover {
+  transform: scale(1.08);
+}
+
+.dz-swatch[aria-checked="true"] {
+  box-shadow:
+    0 0 0 2px var(--background),
+    0 0 0 4px var(--foreground);
+}
+
+.dz-chip:focus-visible,
+.dz-swatch:focus-visible,
+.dz-input:focus-visible {
+  outline: 2px solid var(--ring, var(--primary));
+  outline-offset: 3px;
+}
+
+.dz-chip[disabled],
+.dz-swatch[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.dz-input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 4px);
+  background: var(--background);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 16px; /* no zoom on iOS */
+}
+
+/* ---------- Summary ---------- */
+.dz-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: calc(var(--radius, 4px) * 2);
+  background: var(--secondary);
+}
+
+.dz-summary__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.dz-summary__list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.dz-summary__list dt {
+  color: var(--muted);
+}
+
+.dz-summary__list dd {
+  margin: 0;
+  color: var(--foreground);
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.dz-summary__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+  font-size: 14px;
+  color: var(--foreground);
+}
+
+.dz-summary__total strong {
+  font-size: 18px;
+}
+
+.dz-summary__warn {
+  margin: 0;
+  font-size: 13px;
+  color: var(--destructive, #c0392b);
+}
+
+.dz-summary__warn[hidden] {
+  display: none;
+}
+
+.dz-native[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dz-piece,
+  .dz-stage,
+  .dz-swatch,
+  .dz-chip {
+    transition: none;
+  }
+  .dz-skeleton {
+    animation: none;
+  }
+}

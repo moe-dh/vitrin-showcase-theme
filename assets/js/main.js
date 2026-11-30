@@ -33,6 +33,7 @@ import "./features/gifting.js";
 
 // Custom sections (self-initializing)
 import "./sections/showcase-hero.js";
+import "./customizer/customizer.js";
 // Note: loyalty-rewards is loaded as standalone script AFTER vitrin_body in layout.jinja
 
 // Store for initialized carousel instances (for cleanup)

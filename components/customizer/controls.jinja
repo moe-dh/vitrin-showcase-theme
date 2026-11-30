@@ -1,0 +1,105 @@
+{#
+  "Design it yourself" controls + summary (placed before #product-form).
+  Params: product, dz
+
+  The option controls are built by assets/js/customizer/customizer.js from the platform's own
+  option markup inside #product-form, so every pick selects a real Zid variant.
+  Nothing here has a `name`, so none of it is sent with the form by itself.
+#}
+<section
+  class="dz-panel"
+  data-dz
+  aria-labelledby="dz-heading"
+>
+  <script
+    type="application/json"
+    data-dz-config
+  >
+    {
+      "engravingField": {{ (dz.engraving_field or '') | trim | tojson }},
+      "engravingMax": {{ dz.engraving_max | default(16) | int }},
+      "colors": {
+        {% for c in settings.customizer_colors or [] if c.name %}
+          {{ (c.name | trim | lower) | tojson }}: {{ (c.color or '') | tojson }}{% if not loop.last %},{% endif %}
+        {% endfor %}
+      },
+      "i18n": {
+        "selectRequired": {{ _('Please choose %s') | tojson }},
+        "unavailable": {{ _('This combination is unavailable') | tojson }},
+        "engraving": {{ _('Engraving') | tojson }}
+      }
+    }
+  </script>
+
+  <header class="dz-panel__head">
+    <h2
+      id="dz-heading"
+      class="dz-heading"
+    >
+      {{ settings.customizer_heading if settings.customizer_heading and settings.customizer_heading | trim else _('Design it yourself') }}
+    </h2>
+    {% if settings.customizer_intro and settings.customizer_intro | trim %}
+      <p class="dz-intro">{{ settings.customizer_intro }}</p>
+    {% endif %}
+  </header>
+
+  <div
+    class="dz-groups"
+    data-dz-groups
+  >
+    {# Placeholder until JS builds the controls #}
+    <div
+      class="dz-skeleton"
+      aria-hidden="true"
+    ></div>
+  </div>
+
+  <div
+    class="dz-group"
+    data-dz-engraving
+    hidden
+  >
+    <div class="dz-group__head">
+      <label
+        class="dz-group__label"
+        for="dz-engrave-input"
+        data-dz-engraving-label
+        >{{ _('Engraving') }}</label
+      >
+      <span
+        class="dz-group__meta"
+        data-dz-engraving-count
+      ></span>
+    </div>
+    <input
+      id="dz-engrave-input"
+      class="dz-input"
+      type="text"
+      autocomplete="off"
+      maxlength="{{ dz.engraving_max | default(16) | int }}"
+      placeholder="{{ settings.customizer_engraving_placeholder or _('Initials, a name or a short dedication') }}"
+      data-dz-engraving-input
+    />
+  </div>
+
+  <div
+    class="dz-summary"
+    data-dz-summary
+  >
+    <h3 class="dz-summary__title">{{ _('Your design') }}</h3>
+    <dl
+      class="dz-summary__list"
+      data-dz-summary-list
+    ></dl>
+    <div class="dz-summary__total">
+      <span>{{ _('Price') }}</span>
+      <strong data-dz-price>{{ product.formatted_sale_price if product.formatted_sale_price else product.formatted_price }}</strong>
+    </div>
+    <p
+      class="dz-summary__warn"
+      data-dz-warn
+      role="status"
+      hidden
+    ></p>
+  </div>
+</section>

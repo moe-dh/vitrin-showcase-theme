@@ -343,6 +343,359 @@
           "default": true
         }
       ]
+    },
+    {
+      "id": "customizer",
+      "icon": "fa fa-magic",
+      "name": {
+        "ar": "صمّمها بنفسك",
+        "en": "Design it yourself"
+      },
+      "settings": [
+        {
+          "id": "heading",
+          "type": "text",
+          "label": {
+            "ar": "العنوان",
+            "en": "Heading"
+          },
+          "info": {
+            "ar": "إذا تركته فاضي يظهر «صمّمها بنفسك».",
+            "en": "Empty = “Design it yourself”."
+          }
+        },
+        {
+          "id": "intro",
+          "type": "textarea",
+          "label": {
+            "ar": "نص تعريفي",
+            "en": "Intro text"
+          }
+        },
+        {
+          "id": "engraving_placeholder",
+          "type": "text",
+          "label": {
+            "ar": "نص توضيحي داخل خانة النقش",
+            "en": "Engraving placeholder"
+          }
+        },
+        {
+          "id": "stage_background",
+          "type": "color",
+          "label": {
+            "ar": "خلفية المعاينة",
+            "en": "Preview background"
+          },
+          "info": {
+            "ar": "اتركها فاضية لتأخذ الخلفية درجة من لون الطبقة الأولى.",
+            "en": "Leave empty to tint it from the first layer color."
+          }
+        },
+        {
+          "id": "tilt_enabled",
+          "type": "checkbox",
+          "label": {
+            "ar": "السحب لإمالة القطعة",
+            "en": "Drag to tilt the piece"
+          },
+          "default": true
+        },
+        {
+          "id": "items",
+          "type": "list",
+          "label": {
+            "ar": "المنتجات القابلة للتخصيص",
+            "en": "Customizable products"
+          },
+          "max_items": 20,
+          "settings": [
+            {
+              "id": "products",
+              "type": "products",
+              "label": {
+                "ar": "المنتجات اللي تشتغل عليها الأداة",
+                "en": "Products that use the tool"
+              }
+            },
+            {
+              "id": "product_slugs",
+              "type": "text",
+              "label": {
+                "ar": "أو روابط المنتجات (اختياري)",
+                "en": "Or product slugs (optional)"
+              },
+              "info": {
+                "ar": "آخر جزء من رابط المنتج، وافصل بينها بفاصلة.",
+                "en": "The last part of the product URL, comma separated."
+              }
+            },
+            {
+              "id": "base_image",
+              "type": "image",
+              "label": {
+                "ar": "صورة الأساس (الوجه الأمامي)",
+                "en": "Base image (front)"
+              },
+              "info": {
+                "ar": "PNG أو WebP بخلفية شفافة، مربعة، حوالي 1200 × 1200.",
+                "en": "Transparent square PNG or WebP, about 1200 × 1200."
+              }
+            },
+            {
+              "id": "back_image",
+              "type": "image",
+              "label": {
+                "ar": "صورة الوجه الخلفي (اختياري)",
+                "en": "Back image (optional)"
+              },
+              "info": {
+                "ar": "تظهر عند الضغط على زر التدوير.",
+                "en": "Shown when the rotate button is pressed."
+              }
+            },
+            {
+              "id": "back_mirror_layers",
+              "type": "checkbox",
+              "label": {
+                "ar": "لوّن الوجه الخلفي بنفس طبقات الأمام (معكوسة)",
+                "en": "Color the back with the front layers (mirrored)"
+              },
+              "info": {
+                "ar": "مناسب للقطع المتناظرة. ألغِه إذا شكل الخلف يختلف عن الأمام.",
+                "en": "Good for symmetric pieces. Turn off if the back's shape differs."
+              },
+              "default": true
+            },
+            {
+              "id": "layer1_option",
+              "type": "text",
+              "label": {
+                "ar": "الطبقة 1: اسم الخيار في زد",
+                "en": "Layer 1: Zid option name"
+              },
+              "info": {
+                "ar": "اكتب اسم الخيار كما هو في المنتج، مثل «لون الزجاجة». اختيارات هذا الخيار تلوّن هذي الطبقة.",
+                "en": "Type the option name exactly as on the product, e.g. “Bottle color”. Its choices color this layer."
+              }
+            },
+            {
+              "id": "layer1_image",
+              "type": "image",
+              "label": {
+                "ar": "الطبقة 1: صورة الجزء",
+                "en": "Layer 1: part image"
+              },
+              "info": {
+                "ar": "PNG شفاف بنفس مقاس صورة الأساس، فيه الجزء اللي يتلوّن فقط بدرجات رمادي فاتحة.",
+                "en": "Transparent PNG, same size as the base image, containing only this part in light grey shades."
+              }
+            },
+            {
+              "id": "layer2_option",
+              "type": "text",
+              "label": {
+                "ar": "الطبقة 2: اسم الخيار في زد",
+                "en": "Layer 2: Zid option name"
+              },
+              "info": {
+                "ar": "اكتب اسم الخيار كما هو في المنتج، مثل «لون الزجاجة». اختيارات هذا الخيار تلوّن هذي الطبقة.",
+                "en": "Type the option name exactly as on the product, e.g. “Bottle color”. Its choices color this layer."
+              }
+            },
+            {
+              "id": "layer2_image",
+              "type": "image",
+              "label": {
+                "ar": "الطبقة 2: صورة الجزء",
+                "en": "Layer 2: part image"
+              },
+              "info": {
+                "ar": "PNG شفاف بنفس مقاس صورة الأساس، فيه الجزء اللي يتلوّن فقط بدرجات رمادي فاتحة.",
+                "en": "Transparent PNG, same size as the base image, containing only this part in light grey shades."
+              }
+            },
+            {
+              "id": "layer3_option",
+              "type": "text",
+              "label": {
+                "ar": "الطبقة 3: اسم الخيار في زد",
+                "en": "Layer 3: Zid option name"
+              },
+              "info": {
+                "ar": "اكتب اسم الخيار كما هو في المنتج، مثل «لون الزجاجة». اختيارات هذا الخيار تلوّن هذي الطبقة.",
+                "en": "Type the option name exactly as on the product, e.g. “Bottle color”. Its choices color this layer."
+              }
+            },
+            {
+              "id": "layer3_image",
+              "type": "image",
+              "label": {
+                "ar": "الطبقة 3: صورة الجزء",
+                "en": "Layer 3: part image"
+              },
+              "info": {
+                "ar": "PNG شفاف بنفس مقاس صورة الأساس، فيه الجزء اللي يتلوّن فقط بدرجات رمادي فاتحة.",
+                "en": "Transparent PNG, same size as the base image, containing only this part in light grey shades."
+              }
+            },
+            {
+              "id": "layer4_option",
+              "type": "text",
+              "label": {
+                "ar": "الطبقة 4: اسم الخيار في زد",
+                "en": "Layer 4: Zid option name"
+              },
+              "info": {
+                "ar": "اكتب اسم الخيار كما هو في المنتج، مثل «لون الزجاجة». اختيارات هذا الخيار تلوّن هذي الطبقة.",
+                "en": "Type the option name exactly as on the product, e.g. “Bottle color”. Its choices color this layer."
+              }
+            },
+            {
+              "id": "layer4_image",
+              "type": "image",
+              "label": {
+                "ar": "الطبقة 4: صورة الجزء",
+                "en": "Layer 4: part image"
+              },
+              "info": {
+                "ar": "PNG شفاف بنفس مقاس صورة الأساس، فيه الجزء اللي يتلوّن فقط بدرجات رمادي فاتحة.",
+                "en": "Transparent PNG, same size as the base image, containing only this part in light grey shades."
+              }
+            },
+            {
+              "id": "blend",
+              "type": "select",
+              "label": {
+                "ar": "طريقة التلوين",
+                "en": "Coloring mode"
+              },
+              "options": [
+                {
+                  "value": "multiply",
+                  "label": {
+                    "ar": "يحافظ على الظلال (مستحسن)",
+                    "en": "Keep shading (recommended)"
+                  }
+                },
+                {
+                  "value": "flat",
+                  "label": {
+                    "ar": "لون مسطّح",
+                    "en": "Flat color"
+                  }
+                }
+              ],
+              "default": "multiply"
+            },
+            {
+              "id": "engraving_field",
+              "type": "text",
+              "label": {
+                "ar": "اسم حقل النقش في زد",
+                "en": "Zid engraving field name"
+              },
+              "info": {
+                "ar": "اسم حقل النص المخصص في المنتج، مثل «النقش». إذا تركته فاضي يُستخدم أول حقل نصي.",
+                "en": "The product's custom text field label, e.g. “Engraving”. Empty = first text field."
+              }
+            },
+            {
+              "id": "engraving_max",
+              "type": "range",
+              "label": {
+                "ar": "أقصى عدد أحرف للنقش",
+                "en": "Engraving max characters"
+              },
+              "min": 2,
+              "max": 40,
+              "step": 1,
+              "unit": "",
+              "default": 16
+            },
+            {
+              "id": "engraving_y",
+              "type": "range",
+              "label": {
+                "ar": "موضع النقش من الأعلى",
+                "en": "Engraving vertical position"
+              },
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "unit": "%",
+              "default": 62
+            },
+            {
+              "id": "engraving_x",
+              "type": "range",
+              "label": {
+                "ar": "موضع النقش أفقياً",
+                "en": "Engraving horizontal position"
+              },
+              "min": 0,
+              "max": 100,
+              "step": 1,
+              "unit": "%",
+              "default": 50
+            },
+            {
+              "id": "engraving_size",
+              "type": "range",
+              "label": {
+                "ar": "حجم خط النقش",
+                "en": "Engraving size"
+              },
+              "min": 2,
+              "max": 12,
+              "step": 1,
+              "unit": "%",
+              "default": 5
+            },
+            {
+              "id": "engraving_color",
+              "type": "color",
+              "label": {
+                "ar": "لون النقش",
+                "en": "Engraving color"
+              },
+              "default": "#F5EFE6"
+            }
+          ]
+        },
+        {
+          "id": "colors",
+          "type": "list",
+          "label": {
+            "ar": "ألوان الخيارات",
+            "en": "Option colors"
+          },
+          "info": {
+            "ar": "إذا ما كانت خيارات المنتج معرّفة كألوان في زد، اربط كل اسم لون برمزه هنا.",
+            "en": "If product choices aren't set as colors in Zid, map each color name to a color here."
+          },
+          "max_items": 60,
+          "settings": [
+            {
+              "id": "name",
+              "type": "text",
+              "label": {
+                "ar": "اسم الاختيار كما في زد",
+                "en": "Choice name as in Zid"
+              }
+            },
+            {
+              "id": "color",
+              "type": "color",
+              "label": {
+                "ar": "اللون",
+                "en": "Color"
+              },
+              "default": "#888888"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

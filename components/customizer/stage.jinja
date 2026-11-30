@@ -1,0 +1,200 @@
+{#
+  "Design it yourself" live preview.
+  Params: product, dz (one item of settings.customizer_items)
+
+  Each layer is the merchant's part image (transparent PNG) tinted by an SVG filter.
+  Filters work on cross-origin images without CORS, and multiply keeps the image's shading.
+#}
+{% set dz_uid = 'dz' ~ product.id %}
+{% set dz_layer_numbers = [1, 2, 3, 4] %}
+
+<div
+  class="dz-stage"
+  data-dz-stage
+  data-dz-blend="{{ dz.blend | default('multiply') }}"
+  data-dz-tilt="{{ 'true' if settings.customizer_tilt_enabled is not defined or settings.customizer_tilt_enabled else 'false' }}"
+  {% if settings.customizer_stage_background %}style="--dz-stage-bg: {{ settings.customizer_stage_background }}"{% endif %}
+>
+  <svg
+    class="dz-filters"
+    aria-hidden="true"
+    focusable="false"
+    width="0"
+    height="0"
+  >
+    {% for n in dz_layer_numbers if dz['layer' ~ n ~ '_image'] %}
+      <filter
+        id="{{ dz_uid }}-tint-{{ n }}"
+        color-interpolation-filters="sRGB"
+        x="0"
+        y="0"
+        width="100%"
+        height="100%"
+      >
+        <feFlood
+          data-dz-flood="{{ n }}"
+          flood-color="#9a9a9a"
+          result="flood"
+        />
+        <feComposite
+          in="flood"
+          in2="SourceAlpha"
+          operator="in"
+          result="tint"
+        />
+        <feBlend
+          data-dz-blend-node
+          in="tint"
+          in2="SourceGraphic"
+          mode="{{ 'normal' if dz.blend == 'flat' else 'multiply' }}"
+          result="shaded"
+        />
+        <feComposite
+          in="shaded"
+          in2="SourceAlpha"
+          operator="in"
+        />
+      </filter>
+    {% endfor %}
+  </svg>
+
+  <div
+    class="dz-viewport"
+    data-dz-viewport
+  >
+    <div
+      class="dz-piece"
+      data-dz-piece
+    >
+      <div class="dz-face dz-face--front">
+        <img
+          class="dz-base"
+          src="{{ image_url(dz.base_image, w=1200, q=90, f='auto') }}"
+          alt="{{ product.name }}"
+          width="1200"
+          height="1200"
+          fetchpriority="high"
+          draggable="false"
+        />
+        {% for n in dz_layer_numbers if dz['layer' ~ n ~ '_image'] %}
+          <img
+            class="dz-layer"
+            src="{{ dz['layer' ~ n ~ '_image'] }}"
+            alt=""
+            aria-hidden="true"
+            width="1200"
+            height="1200"
+            draggable="false"
+            decoding="async"
+            data-dz-layer="{{ n }}"
+            data-dz-option="{{ (dz['layer' ~ n ~ '_option'] or '') | trim }}"
+            style="filter: url(#{{ dz_uid }}-tint-{{ n }})"
+          />
+        {% endfor %}
+        <span
+          class="dz-engrave"
+          data-dz-engrave-preview
+          aria-hidden="true"
+          style="--dz-eng-x: {{ dz.engraving_x | default(50) }}%; --dz-eng-y: {{ dz.engraving_y | default(62) }}%; --dz-eng-size: {{ dz.engraving_size | default(5) }}; --dz-eng-color: {{ dz.engraving_color | default('#F5EFE6') }};"
+        ></span>
+      </div>
+      {% if dz.back_image %}
+        <div class="dz-face dz-face--back">
+          <img
+            class="dz-base"
+            src="{{ image_url(dz.back_image, w=1200, q=90, f='auto') }}"
+            alt=""
+            aria-hidden="true"
+            width="1200"
+            height="1200"
+            loading="lazy"
+            draggable="false"
+          />
+          {% if dz.back_mirror_layers is not defined or dz.back_mirror_layers %}
+            {% for n in dz_layer_numbers if dz['layer' ~ n ~ '_image'] %}
+              <img
+                class="dz-layer"
+                src="{{ dz['layer' ~ n ~ '_image'] }}"
+                alt=""
+                aria-hidden="true"
+                width="1200"
+                height="1200"
+                loading="lazy"
+                draggable="false"
+                style="filter: url(#{{ dz_uid }}-tint-{{ n }})"
+              />
+            {% endfor %}
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
+    <span
+      class="dz-floor"
+      aria-hidden="true"
+    ></span>
+  </div>
+
+  <div class="dz-stage__bar">
+    <div class="dz-stage__caption">
+      <strong>{{ product.name }}</strong>
+      <span data-dz-caption></span>
+    </div>
+    <div class="dz-stage__tools">
+      <button
+        type="button"
+        class="dz-tool"
+        data-dz-rotate
+        data-has-back="{{ 'true' if dz.back_image else 'false' }}"
+        aria-label="{{ _('Rotate') }}"
+        title="{{ _('Rotate') }}"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+          <path d="M21 3v6h-6" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        class="dz-tool"
+        data-dz-reset
+        aria-label="{{ _('Reset view') }}"
+        title="{{ _('Reset view') }}"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 12h4M17 12h4M12 3v4M12 17v4" />
+          <circle
+            cx="12"
+            cy="12"
+            r="3"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+  <p
+    class="dz-stage__hint"
+    data-dz-hint
+  >
+    {{ _('Drag to tilt the piece') }}
+  </p>
+</div>

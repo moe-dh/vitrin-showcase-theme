@@ -1176,3 +1176,34 @@ msgstr "%(count)s منتج"
 
 msgid "Discover"
 msgstr "اكتشف القطعة"
+
+# ==============================================================================
+# Design it yourself (customizer)
+# ==============================================================================
+
+msgid "Design it yourself"
+msgstr "صمّمها بنفسك"
+
+msgid "Drag to tilt the piece"
+msgstr "اسحب لتميل القطعة"
+
+msgid "Rotate"
+msgstr "تدوير"
+
+msgid "Reset view"
+msgstr "إعادة الوضع"
+
+msgid "Engraving"
+msgstr "النقش"
+
+msgid "Initials, a name or a short dedication"
+msgstr "حروف، اسم، أو إهداء قصير"
+
+msgid "Your design"
+msgstr "تصميمك"
+
+msgid "Please choose %s"
+msgstr "فضلاً اختر %s"
+
+msgid "This combination is unavailable"
+msgstr "هذا الاختيار غير متوفر حالياً"

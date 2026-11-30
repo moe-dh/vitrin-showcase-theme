@@ -17,6 +17,21 @@
     {% set can_buy = false %}
   {% endif %}
 
+  {# "Design it yourself": find this product's customizer config (theme settings → customizer) #}
+  {% set dz_ns = namespace(item=none) %}
+  {% if product %}
+    {% for dz_item in settings.customizer_items or [] %}
+      {% if dz_ns.item is none and dz_item.base_image %}
+        {% set dz_ids = (dz_item.products.results | map(attribute='id') | map('string') | list) if dz_item.products and dz_item.products.results else [] %}
+        {% set dz_slugs = ((dz_item.product_slugs or '').split(',') | map('trim') | reject('equalto', '') | list) %}
+        {% if (product.id | string) in dz_ids or product.slug in dz_slugs %}
+          {% set dz_ns.item = dz_item %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+  {% set dz = dz_ns.item %}
+
   {# Breadcrumb Section #}
   <section class="px-4 py-6 md:px-16">
     <div class="theme-container">
@@ -58,9 +73,15 @@
       >
         {# Left Column: Product Gallery #}
         <div class="product-gallery-column">
-          {% with product=product,gallery_id="product-gallery",show_bundle_badge=true %}
-            {% include 'components/products/product-gallery.jinja' %}
-          {% endwith %}
+          {% if dz %}
+            {% with product=product, dz=dz %}
+              {% include 'components/customizer/stage.jinja' %}
+            {% endwith %}
+          {% else %}
+            {% with product=product,gallery_id="product-gallery",show_bundle_badge=true %}
+              {% include 'components/products/product-gallery.jinja' %}
+            {% endwith %}
+          {% endif %}
         </div>
 
         {# Right Column: Product Details #}
@@ -196,6 +217,12 @@
             <div class="prose prose-theme prose-sm max-w-none">{{ product.short_description|safe }}</div>
           {% endif %}
 
+          {% if dz %}
+            {% with product=product, dz=dz %}
+              {% include 'components/customizer/controls.jinja' %}
+            {% endwith %}
+          {% endif %}
+
           <form
             id="product-form"
             class="space-y-4"
@@ -213,9 +240,13 @@
             {% endwith %}
             {# Product Options (if available) #}
             {% if product.has_options or product.has_fields %}
-              {% with options=product.options, product=product, style='list' %}
-                {% include 'components/products/product-options.jinja' %}
-              {% endwith %}
+              {# With the customizer on, the platform's options stay in the form (they drive the variant)
+                 but are hidden; the customizer's own controls click them. #}
+              <div {% if dz %}class="dz-native" data-dz-native hidden{% endif %}>
+                {% with options=product.options, product=product, style='list', dropdown_threshold=(1000 if dz else 6) %}
+                  {% include 'components/products/product-options.jinja' %}
+                {% endwith %}
+              </div>
             {% endif %}
 
             {# Quantity Input #}

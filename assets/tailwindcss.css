@@ -17,6 +17,7 @@
 @import "./css/lightbox.css";
 @import "./css/blog.css";
 @import "./css/showcase-hero.css";
+@import "./css/customizer.css";
 @plugin "@tailwindcss/typography";
 
 @theme inline {
