@@ -5,6 +5,249 @@
   },
   "groups": [
     {
+      "id": "style",
+      "icon": "fa fa-paint-brush",
+      "name": {
+        "ar": "أسلوب المتجر",
+        "en": "Store style"
+      },
+      "settings": [
+        {
+          "id": "global",
+          "type": "select",
+          "label": {
+            "ar": "أسلوب المتجر العام",
+            "en": "Store style"
+          },
+          "options": [
+            {
+              "value": "gallery",
+              "label": {
+                "ar": "معرض — كريمي وتحريري",
+                "en": "Gallery — cream editorial"
+              }
+            },
+            {
+              "value": "noir",
+              "label": {
+                "ar": "عتمة — داكن وذهبي فاخر",
+                "en": "Noir — dark & gold"
+              }
+            },
+            {
+              "value": "orbit",
+              "label": {
+                "ar": "مدار — جريء وحيوي",
+                "en": "Orbit — bold & lively"
+              }
+            }
+          ],
+          "default": "gallery"
+        },
+        {
+          "id": "home",
+          "type": "select",
+          "label": {
+            "ar": "أسلوب الصفحة الرئيسية",
+            "en": "Home page style"
+          },
+          "options": [
+            {
+              "value": "auto",
+              "label": {
+                "ar": "مثل أسلوب المتجر العام",
+                "en": "Same as store style"
+              }
+            },
+            {
+              "value": "gallery",
+              "label": {
+                "ar": "معرض — كريمي وتحريري",
+                "en": "Gallery — cream editorial"
+              }
+            },
+            {
+              "value": "noir",
+              "label": {
+                "ar": "عتمة — داكن وذهبي فاخر",
+                "en": "Noir — dark & gold"
+              }
+            },
+            {
+              "value": "orbit",
+              "label": {
+                "ar": "مدار — جريء وحيوي",
+                "en": "Orbit — bold & lively"
+              }
+            }
+          ],
+          "default": "auto"
+        },
+        {
+          "id": "listing",
+          "type": "select",
+          "label": {
+            "ar": "أسلوب صفحات التصنيفات والبحث",
+            "en": "Category & search style"
+          },
+          "options": [
+            {
+              "value": "auto",
+              "label": {
+                "ar": "مثل أسلوب المتجر العام",
+                "en": "Same as store style"
+              }
+            },
+            {
+              "value": "gallery",
+              "label": {
+                "ar": "معرض — كريمي وتحريري",
+                "en": "Gallery — cream editorial"
+              }
+            },
+            {
+              "value": "noir",
+              "label": {
+                "ar": "عتمة — داكن وذهبي فاخر",
+                "en": "Noir — dark & gold"
+              }
+            },
+            {
+              "value": "orbit",
+              "label": {
+                "ar": "مدار — جريء وحيوي",
+                "en": "Orbit — bold & lively"
+              }
+            }
+          ],
+          "default": "auto"
+        },
+        {
+          "id": "product",
+          "type": "select",
+          "label": {
+            "ar": "أسلوب صفحة المنتج",
+            "en": "Product page style"
+          },
+          "options": [
+            {
+              "value": "auto",
+              "label": {
+                "ar": "مثل أسلوب المتجر العام",
+                "en": "Same as store style"
+              }
+            },
+            {
+              "value": "gallery",
+              "label": {
+                "ar": "معرض — كريمي وتحريري",
+                "en": "Gallery — cream editorial"
+              }
+            },
+            {
+              "value": "noir",
+              "label": {
+                "ar": "عتمة — داكن وذهبي فاخر",
+                "en": "Noir — dark & gold"
+              }
+            },
+            {
+              "value": "orbit",
+              "label": {
+                "ar": "مدار — جريء وحيوي",
+                "en": "Orbit — bold & lively"
+              }
+            }
+          ],
+          "default": "auto"
+        },
+        {
+          "id": "cart",
+          "type": "select",
+          "label": {
+            "ar": "أسلوب السلة",
+            "en": "Cart style"
+          },
+          "options": [
+            {
+              "value": "auto",
+              "label": {
+                "ar": "مثل أسلوب المتجر العام",
+                "en": "Same as store style"
+              }
+            },
+            {
+              "value": "gallery",
+              "label": {
+                "ar": "معرض — كريمي وتحريري",
+                "en": "Gallery — cream editorial"
+              }
+            },
+            {
+              "value": "noir",
+              "label": {
+                "ar": "عتمة — داكن وذهبي فاخر",
+                "en": "Noir — dark & gold"
+              }
+            },
+            {
+              "value": "orbit",
+              "label": {
+                "ar": "مدار — جريء وحيوي",
+                "en": "Orbit — bold & lively"
+              }
+            }
+          ],
+          "default": "auto"
+        },
+        {
+          "id": "palette",
+          "type": "checkbox",
+          "label": {
+            "ar": "استخدم ألوان الأسلوب الجاهزة",
+            "en": "Use the style's built-in palette"
+          },
+          "info": {
+            "ar": "ألغِ التحديد لاستخدام ألوانك من «ألوان الثيم».",
+            "en": "Untick to use your own Theme Colors."
+          },
+          "default": true
+        },
+        {
+          "id": "motion",
+          "type": "select",
+          "label": {
+            "ar": "قوة المؤثرات الحركية",
+            "en": "Motion intensity"
+          },
+          "options": [
+            {
+              "value": "full",
+              "label": {
+                "ar": "كاملة",
+                "en": "Full"
+              }
+            },
+            {
+              "value": "subtle",
+              "label": {
+                "ar": "هادئة",
+                "en": "Subtle"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "ar": "بدون حركة",
+                "en": "Off"
+              }
+            }
+          ],
+          "default": "full"
+        }
+      ]
+    },
+    {
       "id": "product_card",
       "icon": "fa fa-th-large",
       "name": {

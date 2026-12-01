@@ -20,6 +20,8 @@
 @import "./css/showcase-collection.css";
 @import "./css/customizer.css";
 @import "./css/atelier.css";
+@import "./css/style-system.css";
+@import "./css/signature-hero.css";
 @plugin "@tailwindcss/typography";
 
 @theme inline {

@@ -1,0 +1,237 @@
+{
+  "template": "sections/signature-hero.jinja",
+  "name": {
+    "ar": "الواجهة المميّزة (٣ أساليب)",
+    "en": "Signature Hero (3 styles)"
+  },
+  "icon": "star-line",
+  "settings": [
+    {
+      "id": "style",
+      "type": "select",
+      "label": {
+        "ar": "الأسلوب",
+        "en": "Style"
+      },
+      "options": [
+        {
+          "value": "orbit",
+          "label": {
+            "ar": "مدار — المنتجات تدور حولك",
+            "en": "Orbit — products revolve"
+          }
+        },
+        {
+          "value": "noir",
+          "label": {
+            "ar": "عتمة — دخان وضوء ذهبي",
+            "en": "Noir — smoke & golden light"
+          }
+        },
+        {
+          "value": "gallery",
+          "label": {
+            "ar": "معرض — بطاقات تطلع منها المنتجات",
+            "en": "Gallery — pop-out cards"
+          }
+        }
+      ],
+      "default": "orbit"
+    },
+    {
+      "id": "products",
+      "type": "products",
+      "label": {
+        "ar": "المنتجات",
+        "en": "Products"
+      },
+      "info": {
+        "ar": "في «عتمة» يظهر أول منتج كبطل الواجهة.",
+        "en": "In Noir the first product is the hero."
+      }
+    },
+    {
+      "id": "touches",
+      "type": "list",
+      "label": {
+        "ar": "لمسات كل منتج (بنفس الترتيب)",
+        "en": "Per-product touches (same order)"
+      },
+      "max_items": 12,
+      "settings": [
+        {
+          "id": "label",
+          "type": "text",
+          "label": {
+            "ar": "كلمة إنجليزية كبيرة (مثل OUD)",
+            "en": "Large English word (e.g. OUD)"
+          }
+        },
+        {
+          "id": "color",
+          "type": "color",
+          "label": {
+            "ar": "لون الخلفية",
+            "en": "Background color"
+          },
+          "default": "#3a2f25"
+        },
+        {
+          "id": "image",
+          "type": "image",
+          "label": {
+            "ar": "صورة مقصوصة بدون خلفية (PNG/WebP)",
+            "en": "Cut-out image (PNG/WebP)"
+          }
+        },
+        {
+          "id": "tagline",
+          "type": "text",
+          "label": {
+            "ar": "سطر قصير تحت الاسم",
+            "en": "Short line under the name"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kicker",
+      "type": "text",
+      "label": {
+        "ar": "عنوان صغير",
+        "en": "Small label"
+      },
+      "default": "EAU DE PARFUM"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان (عتمة ومعرض)",
+        "en": "Headline (Noir & Gallery)"
+      }
+    },
+    {
+      "id": "accent",
+      "type": "text",
+      "label": {
+        "ar": "الكلمات المزخرفة بعد العنوان",
+        "en": "Script words after the headline"
+      }
+    },
+    {
+      "id": "description",
+      "type": "textarea",
+      "label": {
+        "ar": "وصف قصير",
+        "en": "Short description"
+      }
+    },
+    {
+      "id": "button_text",
+      "type": "text",
+      "label": {
+        "ar": "نص الزر",
+        "en": "Button text"
+      }
+    },
+    {
+      "id": "notes",
+      "type": "list",
+      "label": {
+        "ar": "مكوّنات العطر (عتمة)",
+        "en": "Scent notes (Noir)"
+      },
+      "max_items": 12,
+      "settings": [
+        {
+          "id": "tier",
+          "type": "select",
+          "label": {
+            "ar": "الطبقة",
+            "en": "Tier"
+          },
+          "options": [
+            {
+              "value": "top",
+              "label": {
+                "ar": "المقدمة",
+                "en": "Top"
+              }
+            },
+            {
+              "value": "heart",
+              "label": {
+                "ar": "القلب",
+                "en": "Heart"
+              }
+            },
+            {
+              "value": "base",
+              "label": {
+                "ar": "القاعدة",
+                "en": "Base"
+              }
+            }
+          ],
+          "default": "top"
+        },
+        {
+          "id": "name",
+          "type": "text",
+          "label": {
+            "ar": "المكوّن",
+            "en": "Note"
+          }
+        },
+        {
+          "id": "value",
+          "type": "range",
+          "label": {
+            "ar": "القوة",
+            "en": "Strength"
+          },
+          "min": 10,
+          "max": 100,
+          "step": 5,
+          "unit": "%",
+          "default": 60
+        }
+      ]
+    },
+    {
+      "id": "marquee",
+      "type": "text",
+      "label": {
+        "ar": "الشريط المتحرك (معرض) — افصل بـ ·",
+        "en": "Moving band (Gallery) — separate with ·"
+      },
+      "default": "عود · Oud · مسك · Musk · عنبر · Amber · ورد · Rose"
+    },
+    {
+      "id": "autoplay",
+      "type": "checkbox",
+      "label": {
+        "ar": "تشغيل تلقائي (مدار)",
+        "en": "Autoplay (Orbit)"
+      },
+      "default": true
+    },
+    {
+      "id": "height",
+      "type": "range",
+      "label": {
+        "ar": "الارتفاع على الكمبيوتر",
+        "en": "Desktop height"
+      },
+      "min": 520,
+      "max": 960,
+      "step": 20,
+      "unit": "px",
+      "default": 720
+    }
+  ],
+  "meta": {
+    "type": "products"
+  }
+}

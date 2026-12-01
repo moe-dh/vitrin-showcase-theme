@@ -1,0 +1,334 @@
+{#
+  Signature Hero — one section, three styles (orbit | noir | gallery).
+  Styles: assets/css/signature-hero.css · Behaviour: assets/js/sections/signature-hero.js
+#}
+{% set sg_style = settings.style if settings.style in ['orbit', 'noir', 'gallery'] else 'orbit' %}
+{% set sg_products = (settings.products.results if settings.products and settings.products.results else [])[:12] %}
+{% set sg_items = settings.touches or [] %}
+
+{# Image order: the item's cut-out image, then the product's main image #}
+
+{% if sg_products %}
+  <section
+    section-id="{{ sectionId }}"
+    class="sg sg--{{ sg_style }}"
+    data-signature-hero="{{ sg_style }}"
+    data-autoplay="{{ 'true' if settings.autoplay is not defined or settings.autoplay else 'false' }}"
+    style="--sg-h: {{ settings.height | default(720) }}px;"
+  >
+    {# ======================= ORBIT ======================= #}
+    {% if sg_style == 'orbit' %}
+      <div
+        class="sg-orbit"
+        data-sg-orbit
+        style="--sg-bg: {{ sg_items[0].color if sg_items and sg_items[0].color else '#3a2f25' }}"
+      >
+        <span
+          class="sg-orbit__glow"
+          aria-hidden="true"
+        ></span>
+        <div
+          class="sg-orbit__word"
+          aria-hidden="true"
+          data-sg-word
+        ></div>
+        <div
+          class="sg-orbit__ring"
+          data-sg-ring
+        >
+          {% for product in sg_products %}
+            {% set item = sg_items[loop.index0] if sg_items | length > loop.index0 else none %}
+            {% if item and item.image %}{% set pimg = image_url(item.image, w=700, q=85, f='auto') %}{% elif product.main_image and product.main_image.image %}{% set pimg = image_url(product.main_image.image.large, w=700, q=85, f='auto') %}{% elif product.images and product.images | length > 0 %}{% set pimg = image_url(product.images[0].image.full_size, w=700, q=85, f='auto') %}{% else %}{% set pimg = 'images/product-img.svg' | asset_url %}{% endif %}
+            <a
+              href="{{ url_for('product_details', slug=product.slug) }}"
+              class="sg-orbit__item"
+              data-sg-item
+              data-color="{{ item.color if item and item.color else '#3a2f25' }}"
+              data-word="{{ (item.label if item and item.label else product.name) | upper }}"
+              aria-label="{{ product.name }}"
+              {% if not loop.first %}tabindex="-1"{% endif %}
+              draggable="false"
+            >
+              <img
+                src="{{ pimg }}"
+                alt=""
+                width="700"
+                height="700"
+                draggable="false"
+                {% if loop.index0 < 3 %}fetchpriority="{{ 'high' if loop.first else 'auto' }}"{% else %}loading="lazy"{% endif %}
+                decoding="async"
+              />
+            </a>
+          {% endfor %}
+        </div>
+
+        <div class="sg-orbit__info theme-container">
+          <div class="sg-orbit__panels">
+            {% for product in sg_products %}
+              {% set item = sg_items[loop.index0] if sg_items | length > loop.index0 else none %}
+              <div
+                class="sg-orbit__panel"
+                data-sg-panel
+                {% if not loop.first %}hidden{% endif %}
+              >
+                {% if settings.kicker %}<span class="sg-kicker">{{ settings.kicker }}</span>{% endif %}
+                <h2 class="sg-orbit__name">{{ product.name }}</h2>
+                <p class="sg-orbit__meta">
+                  {% if item and item.tagline %}{{ item.tagline }} · {% endif %}
+                  {{ product.formatted_sale_price or product.formatted_price }}
+                </p>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="sg-orbit__ctrls">
+            <button
+              type="button"
+              class="sg-circle"
+              data-sg-prev
+              aria-label="{{ _('Previous') }}"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                class="rtl:rotate-180"
+              >
+                <path
+                  d="M15 6l-6 6 6 6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="sg-circle"
+              data-sg-next
+              aria-label="{{ _('Next') }}"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+                class="ltr:rotate-180"
+              >
+                <path
+                  d="M15 6l-6 6 6 6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <a
+              href="{{ url_for('product_details', slug=sg_products[0].slug) }}"
+              class="sg-pill sg-magnet"
+              data-sg-cta
+              >{{ settings.button_text or _('Discover') }}</a
+            >
+          </div>
+        </div>
+        <div
+          class="sg-orbit__dots"
+          aria-hidden="true"
+        >
+          {% for product in sg_products %}<i data-sg-dot></i>{% endfor %}
+        </div>
+      </div>
+
+      {# ======================= NOIR ======================= #}
+    {% elif sg_style == 'noir' %}
+      {% set product = sg_products[0] %}
+      {% set item = sg_items[0] if sg_items else none %}
+      {% if item and item.image %}{% set img = image_url(item.image, w=900, q=85, f='auto') %}{% elif product.main_image and product.main_image.image %}{% set img = image_url(product.main_image.image.large, w=900, q=85, f='auto') %}{% elif product.images and product.images | length > 0 %}{% set img = image_url(product.images[0].image.full_size, w=900, q=85, f='auto') %}{% else %}{% set img = 'images/product-img.svg' | asset_url %}{% endif %}
+      {% set notes = settings.notes or [] %}
+      <div
+        class="sg-noir"
+        data-sg-noir
+      >
+        <canvas
+          class="sg-noir__smoke"
+          data-sg-smoke
+          aria-hidden="true"
+        ></canvas>
+        <div class="sg-noir__wrap theme-container">
+          <a
+            href="{{ url_for('product_details', slug=product.slug) }}"
+            class="sg-noir__bottle"
+            style="--sg-mask: url('{{ img }}')"
+            aria-label="{{ product.name }}"
+          >
+            <span
+              class="sg-noir__halo"
+              aria-hidden="true"
+            ></span>
+            <img
+              src="{{ img }}"
+              alt="{{ product.name }}"
+              width="900"
+              height="900"
+              fetchpriority="high"
+              crossorigin="anonymous"
+            />
+            <span
+              class="sg-noir__sweep"
+              aria-hidden="true"
+            ></span>
+          </a>
+          <div class="sg-noir__copy">
+            {% if settings.kicker %}<span class="sg-kicker">{{ settings.kicker }}</span>{% endif %}
+            <h2 class="sg-noir__title">{{ settings.title or product.name }}</h2>
+            {% if settings.accent %}<span class="sg-script">{{ settings.accent }}</span>{% endif %}
+            {% if settings.description %}<p class="sg-noir__desc">{{ settings.description }}</p>{% endif %}
+
+            {% if notes %}
+              {% set tiers = [('top', _('Top notes')), ('heart', _('Heart notes')), ('base', _('Base notes'))] %}
+              <div
+                class="sg-notes"
+                data-sg-notes
+              >
+                <div
+                  class="sg-notes__tabs"
+                  role="tablist"
+                >
+                  {% for key, label in tiers %}
+                    {% if notes | selectattr('tier', 'equalto', key) | list %}
+                      <button
+                        type="button"
+                        role="tab"
+                        data-tier="{{ key }}"
+                      >
+                        {{ label }}
+                      </button>
+                    {% endif %}
+                  {% endfor %}
+                </div>
+                {% for key, label in tiers %}
+                  <div
+                    class="sg-notes__list"
+                    data-tier-panel="{{ key }}"
+                    role="tabpanel"
+                    hidden
+                  >
+                    {% for n in notes if n.tier == key and n.name %}
+                      <div class="sg-notes__bar">
+                        <span>{{ n.name }}</span><s style="--v: {{ n.value | default(60) }}%"></s><b>{{ n.value | default(60) }}%</b>
+                      </div>
+                    {% endfor %}
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <div class="sg-noir__buy">
+              <span class="sg-noir__price">{{ product.formatted_sale_price or product.formatted_price }}</span>
+              {% if product.has_options or product.has_fields or not (product.in_stock is not defined or product.in_stock) %}
+                <a
+                  href="{{ url_for('product_details', slug=product.slug) }}"
+                  class="sg-pill sg-pill--gold sg-magnet"
+                  >{{ settings.button_text or _('Discover') }}</a
+                >
+              {% else %}
+                <button
+                  type="button"
+                  class="sg-pill sg-pill--gold sg-magnet"
+                  data-add-to-cart="{{ product.id }}"
+                  data-success-text="{{ _('Added!') }}"
+                >
+                  {{ settings.button_text or _('Add to cart') }}
+                </button>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {# ======================= GALLERY ======================= #}
+    {% else %}
+      <div
+        class="sg-gallery"
+        data-sg-gallery
+      >
+        {% set words = (settings.marquee or '').split('·') | map('trim') | reject('equalto', '') | list %}
+        {% if words %}
+          <div
+            class="sg-marquee"
+            aria-hidden="true"
+          >
+            <div
+              class="sg-marquee__row"
+              data-sg-marquee="1"
+            >
+              {% for rep in range(4) %}{% for w in words %}<span class="{{ 'is-alt' if loop.index is even else '' }}">{{ w }}</span>{% endfor %}{% endfor %}
+            </div>
+            <div
+              class="sg-marquee__row sg-marquee__row--outline"
+              data-sg-marquee="-1"
+            >
+              {% for rep in range(4) %}{% for w in words | reverse %}<span>{{ w }}</span>{% endfor %}{% endfor %}
+            </div>
+          </div>
+        {% endif %}
+
+        <div class="sg-gallery__head theme-container">
+          <div>
+            {% if settings.kicker %}<span class="sg-kicker">{{ settings.kicker }}</span>{% endif %}
+            {% if settings.title %}
+              <h2
+                class="sg-gallery__title"
+                data-sg-reveal
+              >
+                {% for w in settings.title.split(' ') %}<span>{{ w }}</span> {% endfor %}
+                {% if settings.accent %}
+                  <b class="sg-script">{% for w in settings.accent.split(' ') %}<span>{{ w }}</span> {% endfor %}</b>
+                {% endif %}
+              </h2>
+            {% endif %}
+          </div>
+          {% if settings.description %}<p class="sg-gallery__desc">{{ settings.description }}</p>{% endif %}
+        </div>
+
+        <div
+          class="sg-strip"
+          data-sg-strip
+        >
+          {% for product in sg_products %}
+            {% set item = sg_items[loop.index0] if sg_items | length > loop.index0 else none %}
+            {% if item and item.image %}{% set pimg = image_url(item.image, w=600, q=85, f='auto') %}{% elif product.main_image and product.main_image.image %}{% set pimg = image_url(product.main_image.image.large, w=600, q=85, f='auto') %}{% elif product.images and product.images | length > 0 %}{% set pimg = image_url(product.images[0].image.full_size, w=600, q=85, f='auto') %}{% else %}{% set pimg = 'images/product-img.svg' | asset_url %}{% endif %}
+            <a
+              href="{{ url_for('product_details', slug=product.slug) }}"
+              class="sg-card"
+              data-sg-card
+              style="--sg-c: {{ item.color if item and item.color else '#2c2620' }}; --sg-tilt: {{ '1.5deg' if loop.index is even else '-1.5deg' }};"
+              draggable="false"
+            >
+              <span class="sg-card__p">
+                <img
+                  src="{{ pimg }}"
+                  alt=""
+                  width="600"
+                  height="600"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </span>
+              <span class="sg-card__t">
+                <small>{{ (item.label if item and item.label else '') | upper }} · {{ '%02d' | format(loop.index) }}</small>
+                <b>{{ product.name }}</b>
+                <span>{% if item and item.tagline %}{{ item.tagline }} · {% endif %}{{ product.formatted_sale_price or product.formatted_price }}</span>
+              </span>
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </section>
+{% endif %}

@@ -1231,3 +1231,12 @@ msgstr "لتُعرف بها."
 
 msgid "Shop the collection"
 msgstr "تسوّق المجموعة"
+
+msgid "Top notes"
+msgstr "المقدمة"
+
+msgid "Heart notes"
+msgstr "القلب"
+
+msgid "Base notes"
+msgstr "القاعدة"

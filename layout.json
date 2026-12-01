@@ -12,7 +12,14 @@
     "theme_radius": 14,
     "font_accent": "Aref+Ruqaa",
     "product_card_columns_desktop": "4",
-    "product_card_columns_mobile": "2"
+    "product_card_columns_mobile": "2",
+    "style_global": "gallery",
+    "style_home": "auto",
+    "style_listing": "auto",
+    "style_product": "auto",
+    "style_cart": "auto",
+    "style_palette": true,
+    "style_motion": "full"
   },
   "en": {
     "font_family": "Alexandria",
@@ -27,6 +34,13 @@
     "theme_radius": 14,
     "font_accent": "Aref+Ruqaa",
     "product_card_columns_desktop": "4",
-    "product_card_columns_mobile": "2"
+    "product_card_columns_mobile": "2",
+    "style_global": "gallery",
+    "style_home": "auto",
+    "style_listing": "auto",
+    "style_product": "auto",
+    "style_cart": "auto",
+    "style_palette": true,
+    "style_motion": "full"
   }
 }
