@@ -1,0 +1,186 @@
+/* ==========================================================================
+   Header touches: gold announcement bar, shrink-on-scroll, shimmer line,
+   gold nav underline + current page, highlight button, cart bump.
+   ========================================================================== */
+
+/* announcement bar */
+.ax [data-announcement-bar] {
+  background: #16110c !important;
+  color: #e3c58f !important;
+  border-bottom: 1px solid rgb(201 162 94 / 0.25);
+}
+
+.ax [data-announcement-bar] a,
+.ax [data-announcement-bar] span,
+.ax [data-announcement-bar] p {
+  color: inherit;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.ax .announcement-marquee__content > *::after {
+  content: "✦";
+  margin-inline-start: 4rem;
+  font-size: 9px;
+  color: #b8894a;
+  vertical-align: middle;
+}
+
+/* bar + shrink */
+.ax-header {
+  position: relative;
+}
+
+.ax-header__bar,
+.ax-header__logo img {
+  transition: min-height 0.35s ease, max-height 0.35s ease;
+}
+
+.ax-header-wrap {
+  transition: box-shadow 0.35s ease, background-color 0.35s ease;
+}
+
+.ax-header-wrap.is-scrolled {
+  box-shadow: 0 14px 34px -22px rgb(0 0 0 / 0.45);
+}
+
+@media (min-width: 1024px) {
+  .ax-header-wrap.is-scrolled .ax-header__bar {
+    min-height: 62px;
+  }
+
+  .ax-header-wrap.is-scrolled .ax-header__logo img {
+    max-height: 48px;
+  }
+}
+
+/* gold shimmer hairline */
+.ax-header__line {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 35%, #f1d9a6 50%, var(--accent) 65%, transparent 100%);
+  background-size: 220% 100%;
+  opacity: 0.45;
+  pointer-events: none;
+  animation: ax-shimmer 7s linear infinite;
+  transition: opacity 0.35s ease;
+}
+
+.is-scrolled .ax-header__line {
+  opacity: 1;
+}
+
+@keyframes ax-shimmer {
+  from {
+    background-position: 110% 0;
+  }
+
+  to {
+    background-position: -110% 0;
+  }
+}
+
+/* nav: gold underline grows from the centre; current page keeps it */
+.ax-nav a.text-foreground,
+.ax-nav button.text-foreground {
+  position: relative;
+}
+
+.ax-nav a.text-foreground::after,
+.ax-nav button.text-foreground::after {
+  content: "";
+  position: absolute;
+  inset-inline: 14px;
+  bottom: 3px;
+  height: 1.5px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ax-nav a.text-foreground:hover,
+.ax-nav button.text-foreground:hover {
+  background: transparent !important;
+}
+
+.ax-nav a.text-foreground:hover::after,
+.ax-nav button.text-foreground:hover::after,
+.ax-nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+.ax-nav a[aria-current="page"] {
+  font-weight: 700 !important;
+}
+
+/* highlight button */
+.ax-hcta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 18px;
+  margin-inline-end: 6px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  color: var(--foreground);
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: linear-gradient(120deg, transparent 30%, color-mix(in srgb, var(--accent) 22%, transparent) 50%, transparent 70%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  transition: background-position 0.8s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+.ax-hcta:hover {
+  background-position: -20% 0;
+  background-color: var(--accent);
+  color: #fff;
+}
+
+.ax-hcta__spark {
+  color: var(--accent);
+  font-size: 12px;
+  transition: transform 0.6s ease, color 0.3s ease;
+}
+
+.ax-hcta:hover .ax-hcta__spark {
+  transform: rotate(180deg) scale(1.2);
+  color: #fff;
+}
+
+/* cart bump */
+[data-cart-badge].is-bump {
+  animation: ax-bump 0.6s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes ax-bump {
+  0% {
+    transform: scale(1);
+  }
+
+  40% {
+    transform: scale(1.45);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ax-header__line,
+  [data-cart-badge].is-bump {
+    animation: none;
+  }
+}
+
+.axf {
+  scroll-margin-top: 110px;
+}

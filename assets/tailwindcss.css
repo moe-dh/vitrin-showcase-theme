@@ -25,6 +25,7 @@
 @import "./css/product-styles.css";
 @import "./css/extras.css";
 @import "./css/extras2.css";
+@import "./css/header-fx.css";
 @plugin "@tailwindcss/typography";
 
 @theme inline {

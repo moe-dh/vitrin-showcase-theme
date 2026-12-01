@@ -34,6 +34,36 @@
       ]
     },
     {
+      "id": "cta",
+      "icon": "fa fa-star",
+      "name": {
+        "ar": "زر مميّز في الرأس",
+        "en": "Header highlight button"
+      },
+      "settings": [
+        {
+          "id": "text",
+          "type": "text",
+          "label": {
+            "ar": "نص الزر (اتركه فاضي لإخفائه)",
+            "en": "Button text (empty hides it)"
+          },
+          "placeholder": {
+            "ar": "اكتشف عطرك",
+            "en": "Find your scent"
+          }
+        },
+        {
+          "id": "url",
+          "type": "url",
+          "label": {
+            "ar": "الرابط",
+            "en": "Link"
+          }
+        }
+      ]
+    },
+    {
       "id": "logo",
       "icon": "fa fa-image",
       "name": {

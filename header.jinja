@@ -14,6 +14,13 @@
       </div>
       <div class="ax-header__nav">{% include 'components/header/main-nav.jinja' %}</div>
       <ul class="ax-header__actions">
+        {% if settings.cta_text %}
+          <li class="hidden lg:block">
+            <a href="{{ settings.cta_url or '/' }}" class="ax-hcta">
+              <span class="ax-hcta__spark" aria-hidden="true">✦</span>{{ settings.cta_text }}
+            </a>
+          </li>
+        {% endif %}
         <li>{% include 'components/header/search.jinja' %}</li>
         {% include 'components/header/region-selector.jinja' %}
         <li class="hidden lg:block">
@@ -142,5 +149,6 @@
         </li>
       </ul>
     </nav>
+    <span class="ax-header__line" aria-hidden="true"></span>
   </header>
 </div>

@@ -163,3 +163,45 @@ else init();
 window.addEventListener("content:loaded", init);
 if ("MutationObserver" in window)
   new MutationObserver(() => init()).observe(document.documentElement, { childList: true, subtree: true });
+
+/* ---------------- header touches ---------------- */
+(function headerFx() {
+  const run = () => {
+    const wrap = document.querySelector(".ax-header-wrap");
+    if (!wrap || wrap.dataset.fx) return;
+    wrap.dataset.fx = "1";
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        wrap.classList.toggle("is-scrolled", window.scrollY > 12);
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    // mark the current page in the main menu
+    const here = decodeURI(location.pathname).replace(/\/$/, "") || "/";
+    wrap.querySelectorAll(".ax-nav a[href]").forEach((a) => {
+      try {
+        const p = decodeURI(new URL(a.href, location.href).pathname).replace(/\/$/, "") || "/";
+        if (p === here) a.setAttribute("aria-current", "page");
+      } catch {}
+    });
+    // bump the cart counter when it changes
+    wrap.querySelectorAll("[data-cart-badge]").forEach((b) => {
+      let last = b.textContent.trim();
+      new MutationObserver(() => {
+        const now = b.textContent.trim();
+        if (now === last) return;
+        last = now;
+        b.classList.remove("is-bump");
+        void b.offsetWidth;
+        b.classList.add("is-bump");
+      }).observe(b, { childList: true, characterData: true, subtree: true });
+    });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", run);
+  else run();
+})();
