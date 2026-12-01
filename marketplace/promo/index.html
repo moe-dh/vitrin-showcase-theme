@@ -257,7 +257,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const tick=['النظرة السريعة','اكتشف عطرك','هرم العطر','المقارنة','يكمل معه','القصص','تسوّق اللوك','دليل الهدايا','أكواد الخصم','شاهدته مؤخراً','الوضع الليلي','صمّمها بنفسك'];
 document.getElementById('tick').innerHTML=[...tick,...tick].map(t=>`<span>${esc(t)}</span>`).join('');
 
-const strip=[['p13-gold','عود الليل'],['p09','ورد الطائف'],['p11','زعفران ملكي'],['p12','دهن عود كمبودي'],['p10','عنبر ذهبي'],['p02','بخور معمول']];
+const strip=[['p13-gold','عود الليل'],['pdawn','عطر نسمة الفجر'],['p09','ورد الطائف'],['poils','زيوت الأفق العطرية'],['p11','زعفران ملكي'],['pdiff','فوّاح الأفق الخشبي']];
 document.getElementById('strip').innerHTML=strip.map(([f,n])=>`<figure><img src="img/${f}.webp" alt="${esc(n)}" width="700" height="700" loading="lazy"><figcaption>${esc(n)}</figcaption></figure>`).join('');
 
 const styles=[
