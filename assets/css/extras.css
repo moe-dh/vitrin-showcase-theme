@@ -593,3 +593,20 @@
 .axs-view__cta[hidden] {
   display: none;
 }
+
+/* ---------- taps & focus: no blue browser boxes; keyboard focus uses the store accent ---------- */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ax a:focus:not(:focus-visible),
+.ax button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.ax a:focus-visible,
+.ax button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}

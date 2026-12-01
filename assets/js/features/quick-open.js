@@ -6,6 +6,7 @@
  */
 const MODAL_ID = "product-quick-view-modal";
 let pushed = false;
+let lastPointer = false;
 
 function productHref(a) {
   if (!a || !a.href || a.target === "_blank" || a.hasAttribute("download")) return null;
@@ -40,6 +41,8 @@ function onClick(e) {
 }
 
 function init() {
+  document.addEventListener("pointerdown", () => (lastPointer = true), true);
+  document.addEventListener("keydown", () => (lastPointer = false), true);
   document.addEventListener("click", onClick);
   window.addEventListener("popstate", () => {
     if (!pushed) return;
@@ -47,6 +50,8 @@ function init() {
     window.quickViewManager?.close();
   });
   document.getElementById(MODAL_ID)?.addEventListener("close", () => {
+    // the dialog hands focus back to the tapped card; drop it after a pointer tap so no ring is drawn
+    if (lastPointer) requestAnimationFrame(() => document.activeElement?.closest?.("[data-product-card], main")?.contains(document.activeElement) && document.activeElement.blur());
     if (!pushed) return;
     pushed = false;
     history.back();
