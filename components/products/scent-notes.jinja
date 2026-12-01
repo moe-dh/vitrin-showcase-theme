@@ -1,0 +1,80 @@
+{#
+  Scent notes pyramid on the product page.
+  Reads three product fields (properties/attributes or metafields) whose names are set in
+  Theme settings → Scent notes (defaults: المقدمة / القلب / القاعدة).
+  Value format: "Saffron:80, Bergamot, Rose:90" — the number is optional strength (default 60).
+#}
+{% if settings.notes_enabled is not defined or settings.notes_enabled is none or settings.notes_enabled %}
+  {% set keys = {
+    'top': (settings.notes_top_name or 'المقدمة') | trim | lower,
+    'heart': (settings.notes_heart_name or 'القلب') | trim | lower,
+    'base': (settings.notes_base_name or 'القاعدة') | trim | lower
+  } %}
+  {% set sn = namespace(top='', heart='', base='') %}
+
+  {# collect name/value pairs from attributes and metafields, tolerating string or per-language values #}
+  {% set sources = (product.attributes or []) | list %}
+  {% if store.settings.products.is_metafields_enabled %}
+    {% set sources = sources + ((product.metafields or []) | list) %}
+  {% endif %}
+  {% for a in sources %}
+    {% set nm = a.name %}
+    {% if nm is mapping %}{% set nm = nm[session.lang] or nm.ar or nm.en %}{% endif %}
+    {% set val = a.value %}
+    {% if val is mapping %}{% set val = val[session.lang] or val.ar or val.en %}{% endif %}
+    {% if val is iterable and val is not string %}{% set val = val | join(', ') %}{% endif %}
+    {% set nm = (nm or '') | string | trim | lower %}
+    {% set val = (val or '') | string | striptags | trim %}
+    {% if nm == keys.top %}{% set sn.top = val %}{% elif nm == keys.heart %}{% set sn.heart = val %}{% elif nm == keys.base %}{% set sn.base = val %}{% endif %}
+  {% endfor %}
+
+  {% if sn.top or sn.heart or sn.base %}
+    {% set tiers = [('top', _('Top notes'), sn.top), ('heart', _('Heart notes'), sn.heart), ('base', _('Base notes'), sn.base)] %}
+    <section
+      class="pn-notes"
+      data-sg-notes
+      aria-labelledby="pn-notes-title"
+    >
+      <h2
+        id="pn-notes-title"
+        class="pn-notes__title"
+      >
+        {{ settings.notes_title or _('Scent pyramid') }}
+      </h2>
+      <div
+        class="sg-notes__tabs"
+        role="tablist"
+      >
+        {% for key, label, raw in tiers if raw %}
+          <button
+            type="button"
+            role="tab"
+            data-tier="{{ key }}"
+          >
+            {{ label }}
+          </button>
+        {% endfor %}
+      </div>
+      {% for key, label, raw in tiers if raw %}
+        <div
+          class="sg-notes__list"
+          data-tier-panel="{{ key }}"
+          role="tabpanel"
+          hidden
+        >
+          {% for part in raw.replace('،', ',').split(',') %}
+            {% set bits = part.split(':') %}
+            {% set note = bits[0] | trim %}
+            {% set strength = (bits[1] | trim | int) if bits | length > 1 and (bits[1] | trim | int) > 0 else 60 %}
+            {% set strength = 100 if strength > 100 else strength %}
+            {% if note %}
+              <div class="sg-notes__bar">
+                <span>{{ note }}</span><s style="--v: {{ strength }}%"></s><b>{{ strength }}%</b>
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </section>
+  {% endif %}
+{% endif %}

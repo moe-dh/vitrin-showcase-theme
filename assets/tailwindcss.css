@@ -22,6 +22,7 @@
 @import "./css/atelier.css";
 @import "./css/style-system.css";
 @import "./css/signature-hero.css";
+@import "./css/product-styles.css";
 @plugin "@tailwindcss/typography";
 
 @theme inline {

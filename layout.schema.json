@@ -248,6 +248,65 @@
       ]
     },
     {
+      "id": "notes",
+      "icon": "fa fa-flask",
+      "name": {
+        "ar": "مكوّنات العطر في صفحة المنتج",
+        "en": "Scent notes on product page"
+      },
+      "settings": [
+        {
+          "id": "enabled",
+          "type": "checkbox",
+          "label": {
+            "ar": "إظهار هرم مكوّنات العطر",
+            "en": "Show the scent notes pyramid"
+          },
+          "default": true
+        },
+        {
+          "id": "top_name",
+          "type": "text",
+          "label": {
+            "ar": "اسم حقل المقدمة في المنتج",
+            "en": "Product field name for top notes"
+          },
+          "default": "المقدمة",
+          "info": {
+            "ar": "أضف للمنتج خاصية أو حقل إضافي بهذا الاسم، وقيمته المكوّنات مفصولة بفاصلة، مثل: زعفران:80، برغموت",
+            "en": "Add a product property/metafield with this name; value = notes separated by commas, e.g. Saffron:80, Bergamot"
+          }
+        },
+        {
+          "id": "heart_name",
+          "type": "text",
+          "label": {
+            "ar": "اسم حقل القلب",
+            "en": "Field name for heart notes"
+          },
+          "default": "القلب"
+        },
+        {
+          "id": "base_name",
+          "type": "text",
+          "label": {
+            "ar": "اسم حقل القاعدة",
+            "en": "Field name for base notes"
+          },
+          "default": "القاعدة"
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": {
+            "ar": "عنوان القسم",
+            "en": "Section title"
+          },
+          "default": "هرم العطر"
+        }
+      ]
+    },
+    {
       "id": "product_card",
       "icon": "fa fa-th-large",
       "name": {

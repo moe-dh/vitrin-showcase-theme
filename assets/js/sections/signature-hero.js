@@ -145,25 +145,33 @@ function initOrbit(root) {
   items.forEach((el) => (el.style.transition = ""));
 }
 
+/* --------------------------- SCENT NOTES (any page) --------------------------- */
+function initNotes(notes) {
+  if (notes.dataset.ready) return;
+  notes.dataset.ready = "1";
+  const tabs = [...notes.querySelectorAll("[data-tier]")];
+  const show = (tier) => {
+    tabs.forEach((t) => t.setAttribute("aria-selected", t.dataset.tier === tier ? "true" : "false"));
+    notes.querySelectorAll("[data-tier-panel]").forEach((p) => {
+      const on = p.dataset.tierPanel === tier;
+      p.hidden = !on;
+      p.classList.remove("is-on");
+      if (on) requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add("is-on")));
+    });
+  };
+  tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.tier)));
+  if (!tabs[0]) return;
+  // fill the bars when the block scrolls into view
+  new IntersectionObserver(([e], o) => {
+    if (e.isIntersecting) {
+      show(tabs[0].dataset.tier);
+      o.disconnect();
+    }
+  }, { threshold: 0.3 }).observe(notes);
+}
+
 /* ------------------------------ NOIR ------------------------------ */
 function initNoir(root) {
-  // scent notes tabs
-  const notes = root.querySelector("[data-sg-notes]");
-  if (notes) {
-    const tabs = [...notes.querySelectorAll("[data-tier]")];
-    const show = (tier) => {
-      tabs.forEach((t) => t.setAttribute("aria-selected", t.dataset.tier === tier ? "true" : "false"));
-      notes.querySelectorAll("[data-tier-panel]").forEach((p) => {
-        const on = p.dataset.tierPanel === tier;
-        p.hidden = !on;
-        p.classList.remove("is-on");
-        if (on) requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add("is-on")));
-      });
-    };
-    tabs.forEach((t) => t.addEventListener("click", () => show(t.dataset.tier)));
-    if (tabs[0]) show(tabs[0].dataset.tier);
-  }
-
   // smoke
   const cv = root.querySelector("[data-sg-smoke]");
   if (!cv || motionOff()) return;
@@ -305,6 +313,7 @@ function initGallery(root) {
 }
 
 function init(scope = document) {
+  scope.querySelectorAll("[data-sg-notes]").forEach(initNotes);
   scope.querySelectorAll(ROOT).forEach((root) => {
     if (done.has(root)) return;
     done.add(root);
