@@ -75,7 +75,8 @@
         {% else %}
           <h2 class="font-medium">{{ store.name }}</h2>
         {% endif %}
-        <p class="text-foreground text-sm text-balance">{{ settings.about_us_about_us|safe }}</p>
+        {% set ft_about = settings.about_us_about_us if settings.about_us_about_us and (settings.about_us_about_us | striptags | trim) else kt(ft_kit, 'about', session.lang) | trim %}
+        <p class="ax-footer__about text-foreground text-sm text-balance">{{ ft_about | striptags }}</p>
         {% set has_social = store.settings.contact.facebook or store.settings.contact.instagram or store.settings.contact.twitter or store.settings.contact.snapchat or store.settings.contact.tiktok %}
         {% if has_social %}
         <h3 class="text-foreground text-sm font-medium">
@@ -223,7 +224,7 @@
       {% set has_groups = (settings.link_groups_items or []) | rejectattr('hide') | selectattr('links') | list | length > 0 %}
       {% if not has_groups %}
         {# Sensible columns until the merchant adds footer menus in the theme editor #}
-        {% set menu_items = (store.settings.menus.main_menu.items or [])[:6] %}
+        {% set menu_items = (store.settings.menus.main_menu.items or [])[:8] %}
         {% if menu_items %}
           <div>
             <h3 class="text-foreground text-sm font-medium">{{ _('Shop') }}</h3>
@@ -231,7 +232,7 @@
               role="list"
               class="mt-4"
             >
-              {% for item in menu_items %}
+              {% for item in menu_items if item.url not in ['/', '/products', '/products/'] and item.resource_type not in ['home'] %}
                 <li class="py-2">
                   <a
                     href="{{ item.url | localized_url if item.resource_type != 'url' else item.url }}"
@@ -251,9 +252,16 @@
           >
             <li class="py-2">
               <a
-                href="{{ url_for('list_products') }}"
+                href="/faqs"
                 class="text-foreground text-sm"
-                >{{ _('All Products') }}</a
+                >{{ _('FAQs') }}</a
+              >
+            </li>
+            <li class="py-2">
+              <a
+                href="/account/orders"
+                class="text-foreground text-sm"
+                >{{ _('My orders') }}</a
               >
             </li>
             <li class="py-2">
@@ -406,7 +414,10 @@
     <div class="ax-footer__bottom mt-12 pt-6">
       <div class="flex flex-col items-center justify-between space-y-4 lg:flex-row lg:space-y-0">
         <div class="text-foreground text-sm">
-          <span>{{ store.settings.branding.copyrights | safe }}</span>
+          <div class="ax-footer__copy">
+            <span>© <span data-ax-year>2026</span> {{ store.name }}. {{ _('All rights reserved.') }}</span>
+            {% if store.settings.branding.copyrights %}<span>{{ store.settings.branding.copyrights | safe }}</span>{% endif %}
+          </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-x-2">

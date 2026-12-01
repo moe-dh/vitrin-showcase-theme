@@ -326,6 +326,7 @@ function init(scope = document) {
 }
 
 function boot() {
+  document.querySelectorAll("[data-ax-year]").forEach((el) => (el.textContent = String(new Date().getFullYear())));
   init();
   window.addEventListener("content:loaded", () => init());
   if ("MutationObserver" in window) {

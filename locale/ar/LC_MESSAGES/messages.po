@@ -1243,3 +1243,9 @@ msgstr "القاعدة"
 
 msgid "Scent pyramid"
 msgstr "هرم العطر"
+
+msgid "My orders"
+msgstr "طلباتي"
+
+msgid "All rights reserved."
+msgstr "جميع الحقوق محفوظة."

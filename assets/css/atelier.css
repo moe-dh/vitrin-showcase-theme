@@ -481,3 +481,26 @@ body[data-template="cart_page"].ax [data-cart-totals] {
     grid-column: auto !important;
   }
 }
+
+.ax-footer__about {
+  max-width: 34ch;
+  line-height: 1.9;
+  opacity: 0.8;
+}
+
+@media (max-width: 767px) {
+  .ax-footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+}
+
+.ax-footer__copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 18px;
+  opacity: 0.85;
+}
