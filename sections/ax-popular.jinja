@@ -1,0 +1,22 @@
+{#
+  "Most ordered" toast: the merchant picks the products; the toast states only that
+  ("Most ordered: X") and never invents buyers, cities or times. Shown on every page of the visit.
+#}
+{% set prods = (settings.products.results if settings.products and settings.products.results else [])[:8] %}
+{% if prods %}
+  <template
+    data-ax-popular
+    data-label="{{ settings.label or _('Most ordered') }}"
+    data-delay="{{ settings.delay or 15 }}"
+    data-max="{{ settings.max or 3 }}"
+  >
+    {% for p in prods %}
+      <div
+        data-name="{{ p.name }}"
+        data-url="{{ url_for('product_details', slug=p.slug) }}"
+        data-img="{% if p.main_image and p.main_image.image %}{{ image_url(p.main_image.image.large, w=160, q=80, f='auto') }}{% endif %}"
+        data-price="{{ p.formatted_sale_price or p.formatted_price }}"
+      ></div>
+    {% endfor %}
+  </template>
+{% endif %}

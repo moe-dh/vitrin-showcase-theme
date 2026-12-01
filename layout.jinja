@@ -112,9 +112,19 @@
     data-motion="{{ settings.style_motion or 'full' }}"
     data-quick-open="{{ '0' if settings.product_card_quick_open == false else '1' }}"
   >
+    {% set auto_dark = settings.style_auto_dark if settings.style_auto_dark in ['night', 'device'] else 'off' %}
+    {% if auto_dark != 'off' and page_style != 'noir' %}
+      <script>
+        (function (m) {
+          var dark = m === "device" ? matchMedia("(prefers-color-scheme: dark)").matches : (function (h) { return h >= 19 || h < 5; })(new Date().getHours());
+          if (dark) { document.body.dataset.style = "noir"; document.body.dataset.autoDark = "1"; }
+        })("{{ auto_dark }}");
+      </script>
+    {% endif %}
     {% include 'header.jinja' %}
     <main id="main">{% block content %}{% endblock %}</main>
 
+    {% include 'components/ax/client.jinja' %}
     {% include 'footer.jinja' %}
     {% include 'components/bottom-nav.jinja' %}
     {% include "vitrin:shared/region_settings_dialog.jinja" %}

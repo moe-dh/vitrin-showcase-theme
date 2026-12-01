@@ -1,0 +1,57 @@
+{
+  "template": "sections/ax-popular.jinja",
+  "name": {
+    "ar": "تنبيه «الأكثر طلباً»",
+    "en": "Most-ordered toast"
+  },
+  "icon": "notification-line",
+  "settings": [
+    {
+      "id": "label",
+      "type": "text",
+      "label": {
+        "ar": "النص قبل اسم المنتج",
+        "en": "Text before the product name"
+      },
+      "placeholder": {
+        "ar": "من الأكثر طلباً",
+        "en": "Most ordered"
+      }
+    },
+    {
+      "id": "products",
+      "type": "products",
+      "label": {
+        "ar": "المنتجات الأكثر طلباً (تختارها أنت)",
+        "en": "Your most-ordered products (you choose)"
+      }
+    },
+    {
+      "id": "delay",
+      "type": "range",
+      "label": {
+        "ar": "يظهر كل (ثانية)",
+        "en": "Show every (seconds)"
+      },
+      "min": 8,
+      "max": 60,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "id": "max",
+      "type": "range",
+      "label": {
+        "ar": "أقصى عدد مرات لكل زيارة",
+        "en": "Max times per visit"
+      },
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    }
+  ],
+  "meta": {
+    "type": "products"
+  }
+}

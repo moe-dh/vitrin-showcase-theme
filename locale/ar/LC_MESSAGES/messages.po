@@ -1285,3 +1285,57 @@ msgstr "تسوّق الآن"
 
 msgid "Quick view"
 msgstr "نظرة سريعة"
+
+msgid "Goes well with"
+msgstr "يكمل معه"
+
+msgid "Recently viewed"
+msgstr "شاهدته مؤخراً"
+
+msgid "Compare"
+msgstr "قارن"
+
+msgid "Clear"
+msgstr "مسح"
+
+msgid "Compare products"
+msgstr "مقارنة المنتجات"
+
+msgid "You can compare up to 3 products"
+msgstr "تقدر تقارن ٣ منتجات كحد أقصى"
+
+msgid "Pick one more product to compare"
+msgstr "اختر منتج ثاني للمقارنة"
+
+msgid "Description"
+msgstr "الوصف"
+
+msgid "View product"
+msgstr "عرض المنتج"
+
+msgid "Our picks for you"
+msgstr "اخترنا لك"
+
+msgid "Start again"
+msgstr "أعد الاختبار"
+
+msgid "View"
+msgstr "عرض"
+
+msgid "Question %s of %s"
+msgstr "سؤال %s من %s"
+
+msgid "Scent finder"
+msgstr "اكتشف عطرك"
+
+msgid "Gift guide"
+msgstr "دليل الهدايا"
+
+msgid "By budget"
+msgstr "حسب الميزانية"
+
+msgid "Most ordered"
+msgstr "من الأكثر طلباً"
+
+msgid "Our story"
+msgstr "قصتنا"

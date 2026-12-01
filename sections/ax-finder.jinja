@@ -1,0 +1,80 @@
+{#
+  Scent finder quiz: three questions, each answer carries matching words; the products of the
+  section are scored against name + keywords + description in the browser. No external service.
+#}
+{% set ar = session.lang != 'en' %}
+{% set DEF = {
+  'q1': [
+    ar and 'لأي مناسبة؟' or 'For which occasion?',
+    [
+      {'label': ar and 'يومي ودوام' or 'Everyday', 'keywords': 'منعش، خفيف، يومي، مسك، حمضي، برغموت، fresh, light, daily, musk, citrus'},
+      {'label': ar and 'سهرة ومساء' or 'Evening', 'keywords': 'عود، عنبر، سهرة، مساء، زعفران، فاخر، oud, amber, evening, saffron, night'},
+      {'label': ar and 'هدية' or 'A gift', 'keywords': 'هدية، صندوق، طقم، مجموعة، gift, box, set'},
+      {'label': ar and 'للمجلس والبيت' or 'Home & majlis', 'keywords': 'بخور، معمول، مبخرة، دخون، عود، bakhoor, incense, burner, oud'}
+    ]
+  ],
+  'q2': [
+    ar and 'أي طابع تحب؟' or 'Which character do you like?',
+    [
+      {'label': ar and 'خشبي ودخاني' or 'Woody & smoky', 'keywords': 'عود، صندل، خشب، دخان، بخور، oud, sandal, wood, smoky'},
+      {'label': ar and 'زهري' or 'Floral', 'keywords': 'ورد، ياسمين، زهر، بنفسج، rose, jasmine, floral, violet'},
+      {'label': ar and 'دافئ وحلو' or 'Warm & sweet', 'keywords': 'فانيلا، عنبر، حلو، زعفران، كراميل، vanilla, amber, sweet, saffron'},
+      {'label': ar and 'منعش' or 'Fresh', 'keywords': 'حمضي، برتقال، ليمون، بحري، نعناع، هيل، citrus, orange, lemon, marine, cardamom'}
+    ]
+  ],
+  'q3': [
+    ar and 'كم تبيه يثبت؟' or 'How strong should it be?',
+    [
+      {'label': ar and 'خفيف وناعم' or 'Light & soft', 'keywords': 'خفيف، ناعم، منعش، light, soft, fresh'},
+      {'label': ar and 'متوسط' or 'Moderate', 'keywords': 'بارفان، parfum'},
+      {'label': ar and 'قوي ويدوم' or 'Strong & lasting', 'keywords': 'مركز، دهن، قوي، ثابت، عود، extrait, oil, intense, oud'}
+    ]
+  ]
+} %}
+{% set prods = (settings.products.results if settings.products and settings.products.results else [])[:40] %}
+{% if prods %}
+  <section
+    section-id="{{ sectionId }}"
+    class="axf px-4 py-12 md:px-10"
+    data-ax-finder
+    data-t-result="{{ _('Our picks for you') }}"
+    data-t-again="{{ _('Start again') }}"
+    data-t-view="{{ _('View') }}"
+    data-t-step="{{ _('Question %s of %s') }}"
+  >
+    <div class="theme-container axf__box">
+      <p class="ax-kicker">{{ _('Scent finder') }}</p>
+      <h2 class="axf__title">{{ settings.title or (ar and 'اكتشف عطرك في ٣ أسئلة' or 'Find your scent in 3 questions') }}</h2>
+      {% if settings.subtitle %}<p class="axf__sub">{{ settings.subtitle }}</p>{% endif %}
+      <div class="axf__stage">
+        {% for q in ['q1', 'q2', 'q3'] %}
+          {% set answers = (settings[q] or []) | selectattr('label') | list %}
+          {% if not answers %}{% set answers = DEF[q][1] %}{% endif %}
+          <fieldset class="axf__q" data-step="{{ loop.index0 }}" {% if not loop.first %}hidden{% endif %}>
+            <legend class="axf__qt">{{ settings[q ~ '_title'] or DEF[q][0] }}</legend>
+            <p class="axf__count" aria-hidden="true">{{ loop.index }} / 3</p>
+            <div class="axf__opts">
+              {% for a in answers %}
+                <button type="button" class="axf__opt" data-kw="{{ a.keywords or '' }}">{{ a.label }}</button>
+              {% endfor %}
+            </div>
+          </fieldset>
+        {% endfor %}
+        <div class="axf__result" data-result hidden aria-live="polite"></div>
+      </div>
+    </div>
+    <template data-ax-finder-data>
+      {% for p in prods %}
+        {% set kw = p.keywords if p.keywords is defined and p.keywords else [] %}
+        {% if kw is string %}{% set kw = [kw] %}{% endif %}
+        <div
+          data-name="{{ p.name }}"
+          data-url="{{ url_for('product_details', slug=p.slug) }}"
+          data-img="{% if p.main_image and p.main_image.image %}{{ image_url(p.main_image.image.large, w=400, q=80, f='auto') }}{% endif %}"
+          data-price="{{ p.formatted_sale_price or p.formatted_price }}"
+          data-text="{{ p.name }} {{ kw | join(' ') }} {{ (p.short_description or '') | striptags | truncate(240) }} {{ (p.description or '') | striptags | truncate(400) }}"
+        ></div>
+      {% endfor %}
+    </template>
+  </section>
+{% endif %}

@@ -1,0 +1,29 @@
+{# "Goes well with": up to 3 related products under the buy box, one-tap add. Also shows in quick view. #}
+{% set pw_on = settings.boost_pairs is not defined or settings.boost_pairs is none or settings.boost_pairs %}
+{% set pw_items = (product.related_products or []) | list %}
+{% if pw_on and pw_items %}
+  <div class="ax-pairs">
+    <p class="ax-pairs__title">{{ settings.boost_pairs_title or _('Goes well with') }}</p>
+    <ul class="ax-pairs__list" role="list">
+      {% for p in pw_items[:3] %}
+        <li class="ax-pairs__item" data-product-card="{{ p.id }}">
+          <a href="{{ url_for('product_details', slug=p.slug) }}" class="ax-pairs__link">
+            {% if p.main_image and p.main_image.image %}<img
+                src="{{ image_url(p.main_image.image.large, w=140, q=80, f='auto') }}"
+                alt=""
+                loading="lazy"
+                width="56"
+                height="56"
+            />{% endif %}
+            <span><b>{{ p.name }}</b><small>{{ p.formatted_sale_price or p.formatted_price }}</small></span>
+          </a>
+          {% if p.has_options or p.has_fields %}
+            <a href="{{ url_for('product_details', slug=p.slug) }}" class="ax-pairs__add" data-no-quick aria-label="{{ _('Select options') }}">›</a>
+          {% elif p.in_stock != false %}
+            <button type="button" class="ax-pairs__add" data-add-to-cart="{{ p.id }}" aria-label="{{ _('Add to cart') }}">+</button>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}

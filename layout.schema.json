@@ -304,6 +304,38 @@
             }
           ],
           "default": "full"
+        },
+        {
+          "id": "auto_dark",
+          "type": "select",
+          "label": {
+            "ar": "التحويل التلقائي لأسلوب «عتمة»",
+            "en": "Switch to Noir automatically"
+          },
+          "options": [
+            {
+              "value": "off",
+              "label": {
+                "ar": "بدون",
+                "en": "Off"
+              }
+            },
+            {
+              "value": "night",
+              "label": {
+                "ar": "ليلاً (من ٧ مساءً إلى ٥ فجراً)",
+                "en": "At night (7pm–5am)"
+              }
+            },
+            {
+              "value": "device",
+              "label": {
+                "ar": "حسب الوضع الداكن في جهاز العميل",
+                "en": "Follow the shopper's dark mode"
+              }
+            }
+          ],
+          "default": "off"
         }
       ]
     },
@@ -409,6 +441,36 @@
             "en": "App-like bottom bar on mobile"
           },
           "default": true
+        },
+        {
+          "id": "pairs",
+          "type": "checkbox",
+          "label": {
+            "ar": "إظهار «يكمل معه» في صفحة المنتج",
+            "en": "Show \"Goes well with\" on product page"
+          },
+          "default": true
+        },
+        {
+          "id": "pairs_title",
+          "type": "text",
+          "label": {
+            "ar": "عنوان «يكمل معه»",
+            "en": "\"Goes well with\" title"
+          },
+          "placeholder": {
+            "ar": "يكمل معه",
+            "en": "Goes well with"
+          }
+        },
+        {
+          "id": "recent",
+          "type": "checkbox",
+          "label": {
+            "ar": "إظهار «شاهدته مؤخراً» أسفل الصفحات",
+            "en": "Show \"Recently viewed\" above the footer"
+          },
+          "default": true
         }
       ]
     },
@@ -426,6 +488,15 @@
           "label": {
             "ar": "فتح المنتج في نافذة سريعة بدل الانتقال لصفحته",
             "en": "Open products in a quick-view window instead of leaving the page"
+          },
+          "default": true
+        },
+        {
+          "id": "compare",
+          "type": "checkbox",
+          "label": {
+            "ar": "زر المقارنة على بطاقة المنتج",
+            "en": "Compare button on product cards"
           },
           "default": true
         },

@@ -1,0 +1,29 @@
+{#
+  Ready-made homepage in one section: hero + scent finder + gift guide + our story,
+  all filled from the store type. Pick products once; every part can later be added separately.
+#}
+{% from 'components/kit.jinja' import kt %}
+{% set st_kit = store_kit if store_kit is defined and store_kit else 'perfume' %}
+{% set st_style = settings.hero_style if settings.hero_style in ['orbit', 'noir', 'gallery'] else (kt(st_kit, 'style') | trim) %}
+{% set on = namespace(f=settings.show_finder is none or settings.show_finder is not defined or settings.show_finder,
+  g=settings.show_gifts is none or settings.show_gifts is not defined or settings.show_gifts,
+  s=settings.show_story is none or settings.show_story is not defined or settings.show_story) %}
+{% set base_id = sectionId %}
+{% with settings={'products': settings.products, 'style': st_style, 'autoplay': true, 'kicker': none, 'title': none, 'accent': none, 'description': none, 'button_text': none, 'marquee': none, 'touches': none, 'notes': none, 'kit_type': none, 'height': none}, sectionId=base_id ~ '-hero' %}
+  {% include 'sections/signature-hero.jinja' %}
+{% endwith %}
+{% if on.f %}
+  {% with settings={'products': settings.products}, sectionId=base_id ~ '-finder' %}
+    {% include 'sections/ax-finder.jinja' %}
+  {% endwith %}
+{% endif %}
+{% if on.g %}
+  {% with settings={}, sectionId=base_id ~ '-gifts' %}
+    {% include 'sections/ax-gifts.jinja' %}
+  {% endwith %}
+{% endif %}
+{% if on.s %}
+  {% with settings={'kicker': _('Our story')}, sectionId=base_id ~ '-story' %}
+    {% include 'sections/ax-story.jinja' %}
+  {% endwith %}
+{% endif %}

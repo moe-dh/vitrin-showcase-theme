@@ -1,0 +1,44 @@
+{#
+  Site-wide client features (all optional from Theme settings):
+  recently viewed strip, compare tray, popular-products toast host.
+#}
+{% set on_recent = settings.boost_recent is not defined or settings.boost_recent is none or settings.boost_recent %}
+{% set on_compare = settings.product_card_compare is not defined or settings.product_card_compare is none or settings.product_card_compare %}
+{% if on_recent and session.template not in ['cart'] %}
+  <section
+    class="axrv px-4 py-10 md:px-10"
+    data-ax-recent
+    data-title="{{ _('Recently viewed') }}"
+    {% if session.template == 'product_details' and product is defined and product %}
+      data-ax-record="{{ {
+        'id': product.id,
+        'name': product.name,
+        'url': url_for('product_details', slug=product.slug),
+        'img': image_url(product.main_image.image.large, w=300, q=80, f='auto') if product.main_image and product.main_image.image else '',
+        'price': product.formatted_sale_price or product.formatted_price or ''
+      } | tojson | forceescape }}"
+    {% endif %}
+    hidden
+  ></section>
+{% endif %}
+{% if on_compare %}
+  <div
+    class="axcmp"
+    data-ax-compare-tray
+    data-t-compare="{{ _('Compare') }}"
+    data-t-clear="{{ _('Clear') }}"
+    data-t-title="{{ _('Compare products') }}"
+    data-t-close="{{ _('Close') }}"
+    data-t-max="{{ _('You can compare up to 3 products') }}"
+    data-t-pick="{{ _('Pick one more product to compare') }}"
+    data-t-desc="{{ _('Description') }}"
+    data-t-open="{{ _('View product') }}"
+    hidden
+  ></div>
+{% endif %}
+<div
+  class="axpop"
+  data-ax-popular-host
+  data-t-close="{{ _('Close') }}"
+  hidden
+></div>

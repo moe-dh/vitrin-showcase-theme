@@ -1,0 +1,174 @@
+{
+  "template": "sections/ax-finder.jinja",
+  "name": {
+    "ar": "اكتشف عطرك (اختبار)",
+    "en": "Scent finder quiz"
+  },
+  "icon": "question-line",
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "placeholder": {
+        "ar": "اكتشف عطرك",
+        "en": "Find your scent"
+      }
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "label": {
+        "ar": "الوصف",
+        "en": "Subtitle"
+      }
+    },
+    {
+      "id": "products",
+      "type": "products",
+      "label": {
+        "ar": "المنتجات",
+        "en": "Products"
+      },
+      "info": {
+        "ar": "العطور اللي يختار منها الاختبار (تصنيف أو أحدث المنتجات).",
+        "en": "Products the quiz picks from (a category or latest products)."
+      }
+    },
+    {
+      "id": "q1_title",
+      "type": "text",
+      "label": {
+        "ar": "السؤال الأول",
+        "en": "Question 1"
+      },
+      "info": {
+        "ar": "اتركه فاضي لاستخدام السؤال الجاهز.",
+        "en": "Leave empty to use the ready-made question."
+      }
+    },
+    {
+      "id": "q1",
+      "type": "list",
+      "label": {
+        "ar": "إجابات السؤال الأول",
+        "en": "Question 1 answers"
+      },
+      "max_items": 4,
+      "settings": [
+        {
+          "id": "label",
+          "type": "text",
+          "label": {
+            "ar": "الإجابة",
+            "en": "Answer"
+          }
+        },
+        {
+          "id": "keywords",
+          "type": "text",
+          "label": {
+            "ar": "كلمات تطابقها (افصل بفاصلة)",
+            "en": "Matching words (comma separated)"
+          },
+          "info": {
+            "ar": "تُقارن باسم المنتج ووصفه وكلماته المفتاحية، مثل: عود، صندل، دخان",
+            "en": "Matched against product name, description and keywords, e.g. oud, sandal, smoky"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q2_title",
+      "type": "text",
+      "label": {
+        "ar": "السؤال الثاني",
+        "en": "Question 2"
+      },
+      "info": {
+        "ar": "اتركه فاضي لاستخدام السؤال الجاهز.",
+        "en": "Leave empty to use the ready-made question."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "list",
+      "label": {
+        "ar": "إجابات السؤال الثاني",
+        "en": "Question 2 answers"
+      },
+      "max_items": 4,
+      "settings": [
+        {
+          "id": "label",
+          "type": "text",
+          "label": {
+            "ar": "الإجابة",
+            "en": "Answer"
+          }
+        },
+        {
+          "id": "keywords",
+          "type": "text",
+          "label": {
+            "ar": "كلمات تطابقها (افصل بفاصلة)",
+            "en": "Matching words (comma separated)"
+          },
+          "info": {
+            "ar": "تُقارن باسم المنتج ووصفه وكلماته المفتاحية، مثل: عود، صندل، دخان",
+            "en": "Matched against product name, description and keywords, e.g. oud, sandal, smoky"
+          }
+        }
+      ]
+    },
+    {
+      "id": "q3_title",
+      "type": "text",
+      "label": {
+        "ar": "السؤال الثالث",
+        "en": "Question 3"
+      },
+      "info": {
+        "ar": "اتركه فاضي لاستخدام السؤال الجاهز.",
+        "en": "Leave empty to use the ready-made question."
+      }
+    },
+    {
+      "id": "q3",
+      "type": "list",
+      "label": {
+        "ar": "إجابات السؤال الثالث",
+        "en": "Question 3 answers"
+      },
+      "max_items": 4,
+      "settings": [
+        {
+          "id": "label",
+          "type": "text",
+          "label": {
+            "ar": "الإجابة",
+            "en": "Answer"
+          }
+        },
+        {
+          "id": "keywords",
+          "type": "text",
+          "label": {
+            "ar": "كلمات تطابقها (افصل بفاصلة)",
+            "en": "Matching words (comma separated)"
+          },
+          "info": {
+            "ar": "تُقارن باسم المنتج ووصفه وكلماته المفتاحية، مثل: عود، صندل، دخان",
+            "en": "Matched against product name, description and keywords, e.g. oud, sandal, smoky"
+          }
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "type": "products"
+  }
+}

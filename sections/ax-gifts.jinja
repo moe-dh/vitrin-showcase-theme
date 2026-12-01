@@ -1,0 +1,42 @@
+{# Gift finder: "for her / for him" cards plus budget chips that open the product list filtered by price. #}
+{% set ar = session.lang != 'en' %}
+{% set cards = (settings.cards or []) | selectattr('label') | list %}
+{% set budgets = (settings.budgets or []) | selectattr('label') | list %}
+{% if not budgets %}
+  {% set budgets = [
+    {'label': ar and 'أقل من ١٠٠' or 'Under 100', 'from': '', 'to': '100'},
+    {'label': ar and '١٠٠ – ٢٥٠' or '100 – 250', 'from': '100', 'to': '250'},
+    {'label': ar and '٢٥٠ – ٥٠٠' or '250 – 500', 'from': '250', 'to': '500'},
+    {'label': ar and 'فوق ٥٠٠' or 'Over 500', 'from': '500', 'to': ''}
+  ] %}
+{% endif %}
+{% set base = '/products' %}
+<section section-id="{{ sectionId }}" class="axg px-4 py-12 md:px-10">
+  <div class="theme-container">
+    <p class="ax-kicker">{{ _('Gift guide') }}</p>
+    <h2 class="axg__title">{{ settings.title or (ar and 'دوّر هديتك' or 'Find the perfect gift') }}</h2>
+    {% if settings.subtitle %}<p class="axg__sub">{{ settings.subtitle }}</p>{% endif %}
+    {% if cards %}
+      <ul class="axg__cards" role="list">
+        {% for c in cards %}
+          <li>
+            <a href="{{ c.url or base }}" class="axg__card">
+              {% if c.image %}<img src="{{ image_url(c.image, w=700, q=80, f='auto') }}" alt="" loading="lazy" />{% endif %}
+              <span><b>{{ c.label }}</b>{% if c.sub %}<small>{{ c.sub }}</small>{% endif %}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    <p class="axg__bt">{{ _('By budget') }}</p>
+    <ul class="axg__budgets" role="list">
+      {% for b in budgets %}
+        {% set q = [] %}
+        {% if b['from'] %}{% set q = q + ['from_price=' ~ (b['from'] | string | trim | urlencode)] %}{% endif %}
+        {% if b['to'] %}{% set q = q + ['to_price=' ~ (b['to'] | string | trim | urlencode)] %}{% endif %}
+        <li><a class="axg__chip" href="{{ base }}{% if q %}?{{ q | join('&') }}{% endif %}">{{ b.label }}</a></li>
+      {% endfor %}
+    </ul>
+    <p class="axg__note">🎁 {{ settings.note or (ar and 'نغلّفها لك ونضيف بطاقتك باسمك' or 'We wrap it and add your card') }}</p>
+  </div>
+</section>

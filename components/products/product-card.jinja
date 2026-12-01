@@ -67,6 +67,21 @@
     {% with product_id=product.id, class='absolute bottom-4 ltr:right-4 rtl:left-4' %}
       {% include 'components/products/wishlist-button.jinja' %}
     {% endwith %}
+    {% if settings.product_card_compare is not defined or settings.product_card_compare is none or settings.product_card_compare %}
+      <button
+        type="button"
+        class="ax-cmpbtn"
+        data-ax-compare="{{ url_for('product_details', slug=product.slug) }}"
+        data-id="{{ product.id }}"
+        data-name="{{ product.name }}"
+        data-img="{% if product.main_image and product.main_image.image %}{{ image_url(product.main_image.image.large, w=200, q=80, f='auto') }}{% endif %}"
+        aria-pressed="false"
+        aria-label="{{ _('Compare') }}"
+        title="{{ _('Compare') }}"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v14M8 17l-3-3M8 17l3-3M16 21V7M16 7l-3 3M16 7l3 3"/></svg>
+      </button>
+    {% endif %}
   </a>
   <div
     class="flex flex-1 flex-col gap-3 group-data-[grid=list]/grid:col-span-1 group-data-[grid=list]/grid:row-span-1 group-data-[grid=list]/grid:min-w-0 group-data-[grid=list]/grid:self-start"

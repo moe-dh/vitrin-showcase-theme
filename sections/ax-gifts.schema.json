@@ -1,0 +1,120 @@
+{
+  "template": "sections/ax-gifts.jinja",
+  "name": {
+    "ar": "دليل الهدايا",
+    "en": "Gift finder"
+  },
+  "icon": "gift-line",
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "placeholder": {
+        "ar": "دوّر هديتك",
+        "en": "Find the perfect gift"
+      }
+    },
+    {
+      "id": "subtitle",
+      "type": "text",
+      "label": {
+        "ar": "الوصف",
+        "en": "Subtitle"
+      }
+    },
+    {
+      "id": "cards",
+      "type": "list",
+      "label": {
+        "ar": "بطاقات (لها، له، مناسبة...)",
+        "en": "Cards (for her, for him...)"
+      },
+      "max_items": 6,
+      "settings": [
+        {
+          "id": "label",
+          "type": "text",
+          "label": {
+            "ar": "العنوان",
+            "en": "Label"
+          }
+        },
+        {
+          "id": "sub",
+          "type": "text",
+          "label": {
+            "ar": "سطر قصير",
+            "en": "Short line"
+          }
+        },
+        {
+          "id": "image",
+          "type": "image",
+          "label": {
+            "ar": "الصورة",
+            "en": "Image"
+          }
+        },
+        {
+          "id": "url",
+          "type": "url",
+          "label": {
+            "ar": "الرابط",
+            "en": "Link"
+          }
+        }
+      ]
+    },
+    {
+      "id": "budgets",
+      "type": "list",
+      "label": {
+        "ar": "حسب الميزانية",
+        "en": "By budget"
+      },
+      "max_items": 5,
+      "settings": [
+        {
+          "id": "label",
+          "type": "text",
+          "label": {
+            "ar": "النص (مثل: أقل من ١٠٠)",
+            "en": "Label (e.g. Under 100)"
+          }
+        },
+        {
+          "id": "from",
+          "type": "text",
+          "label": {
+            "ar": "من سعر",
+            "en": "From price"
+          }
+        },
+        {
+          "id": "to",
+          "type": "text",
+          "label": {
+            "ar": "إلى سعر",
+            "en": "To price"
+          }
+        }
+      ]
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "label": {
+        "ar": "ملاحظة التغليف",
+        "en": "Gift-wrap note"
+      },
+      "placeholder": {
+        "ar": "نغلّفها لك ونضيف بطاقتك باسمك",
+        "en": "We wrap it and add your card"
+      }
+    }
+  ]
+}

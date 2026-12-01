@@ -1,0 +1,91 @@
+{
+  "template": "sections/ax-starter.jinja",
+  "name": {
+    "ar": "واجهة جاهزة كاملة (قسم واحد)",
+    "en": "Ready-made homepage (one section)"
+  },
+  "icon": "layout-line",
+  "settings": [
+    {
+      "id": "products",
+      "type": "products",
+      "label": {
+        "ar": "المنتجات",
+        "en": "Products"
+      },
+      "info": {
+        "ar": "اختر منتجاتك، والقسم يبني الرئيسية كاملة: الواجهة، واكتشف عطرك، ودليل الهدايا، وقصتنا. النصوص من «نوع المتجر».",
+        "en": "Pick products and this one section builds the full homepage from your store type."
+      }
+    },
+    {
+      "id": "hero_style",
+      "type": "select",
+      "label": {
+        "ar": "أسلوب الواجهة",
+        "en": "Hero style"
+      },
+      "options": [
+        {
+          "value": "kit",
+          "label": {
+            "ar": "حسب نوع المتجر",
+            "en": "From store type"
+          }
+        },
+        {
+          "value": "orbit",
+          "label": {
+            "ar": "مدار",
+            "en": "Orbit"
+          }
+        },
+        {
+          "value": "noir",
+          "label": {
+            "ar": "عتمة",
+            "en": "Noir"
+          }
+        },
+        {
+          "value": "gallery",
+          "label": {
+            "ar": "معرض",
+            "en": "Gallery"
+          }
+        }
+      ],
+      "default": "kit"
+    },
+    {
+      "id": "show_finder",
+      "type": "checkbox",
+      "label": {
+        "ar": "إظهار «اكتشف عطرك»",
+        "en": "Show scent finder"
+      },
+      "default": true
+    },
+    {
+      "id": "show_gifts",
+      "type": "checkbox",
+      "label": {
+        "ar": "إظهار «دليل الهدايا»",
+        "en": "Show gift finder"
+      },
+      "default": true
+    },
+    {
+      "id": "show_story",
+      "type": "checkbox",
+      "label": {
+        "ar": "إظهار «قصتنا»",
+        "en": "Show our story"
+      },
+      "default": true
+    }
+  ],
+  "meta": {
+    "type": "products"
+  }
+}

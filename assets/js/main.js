@@ -37,6 +37,7 @@ import "./sections/showcase-collection.js";
 import "./sections/signature-hero.js";
 import "./sections/extras.js";
 import "./features/quick-open.js";
+import "./features/smart.js";
 import "./customizer/customizer.js";
 // Note: loyalty-rewards is loaded as standalone script AFTER vitrin_body in layout.jinja
 
