@@ -440,15 +440,20 @@ body[data-template="cart_page"].ax [data-cart-totals] {
 }
 
 .ax-footer__brand img {
-  max-height: 56px;
-  width: auto;
+  align-self: flex-start;
+  width: auto !important;
+  max-width: 170px;
+  height: auto;
+  max-height: 60px;
+  object-fit: contain;
 }
 
 .ax-footer--dark .ax-footer__brand img {
   /* logos are usually drawn for light backgrounds: give them a soft chip */
-  padding: 8px 12px;
-  border-radius: 12px;
+  padding: 6px 12px;
+  border-radius: 14px;
   background: var(--background);
+  box-shadow: 0 6px 18px -10px rgb(0 0 0 / 0.6);
 }
 
 .ax-footer__bottom {
