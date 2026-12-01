@@ -92,7 +92,7 @@
    Header
    -------------------------------------------------------------------------- */
 .ax-header-wrap {
-  background: color-mix(in srgb, var(--background) 86%, transparent);
+  background: color-mix(in srgb, var(--background) 96%, transparent);
   backdrop-filter: saturate(1.2) blur(14px);
   -webkit-backdrop-filter: saturate(1.2) blur(14px);
   border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);

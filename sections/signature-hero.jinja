@@ -2,6 +2,14 @@
   Signature Hero — one section, three styles (orbit | noir | gallery).
   Styles: assets/css/signature-hero.css · Behaviour: assets/js/sections/signature-hero.js
 #}
+{% from 'components/kit.jinja' import kt %}
+{% set sg_kit = settings.kit_type or (store_kit if store_kit is defined else 'perfume') %}
+{% set sg_kicker = settings.kicker if settings.kicker is not none else kt(sg_kit, 'hero_kicker', session.lang) | trim %}
+{% set sg_title = settings.title or kt(sg_kit, 'hero_title', session.lang) | trim %}
+{% set sg_accent = settings.accent if settings.accent is not none else kt(sg_kit, 'hero_accent', session.lang) | trim %}
+{% set sg_desc = settings.description if settings.description is not none else kt(sg_kit, 'hero_desc', session.lang) | trim %}
+{% set sg_button = settings.button_text or kt(sg_kit, 'hero_button', session.lang) | trim %}
+{% set sg_marquee = settings.marquee if settings.marquee is not none else kt(sg_kit, 'marquee', session.lang) | trim %}
 {% set sg_style = settings.style if settings.style in ['orbit', 'noir', 'gallery'] else 'orbit' %}
 {% set sg_products = (settings.products.results if settings.products and settings.products.results else [])[:12] %}
 {% set sg_items = settings.touches or [] %}
@@ -13,6 +21,7 @@
     section-id="{{ sectionId }}"
     class="sg sg--{{ sg_style }}"
     data-signature-hero="{{ sg_style }}"
+    data-kit="{{ sg_kit }}"
     data-autoplay="{{ 'true' if settings.autoplay is not defined or settings.autoplay else 'false' }}"
     style="--sg-h: {{ settings.height | default(720) }}px;"
   >
@@ -71,7 +80,7 @@
                 data-sg-panel
                 {% if not loop.first %}hidden{% endif %}
               >
-                {% if settings.kicker %}<span class="sg-kicker">{{ settings.kicker }}</span>{% endif %}
+                {% if sg_kicker %}<span class="sg-kicker">{{ sg_kicker }}</span>{% endif %}
                 <h2 class="sg-orbit__name">{{ product.name }}</h2>
                 <p class="sg-orbit__meta">
                   {% if item and item.tagline %}{{ item.tagline }} · {% endif %}
@@ -131,7 +140,7 @@
               href="{{ url_for('product_details', slug=sg_products[0].slug) }}"
               class="sg-pill sg-magnet"
               data-sg-cta
-              >{{ settings.button_text or _('Discover') }}</a
+              >{{ sg_button }}</a
             >
           </div>
         </div>
@@ -183,10 +192,10 @@
             ></span>
           </a>
           <div class="sg-noir__copy">
-            {% if settings.kicker %}<span class="sg-kicker">{{ settings.kicker }}</span>{% endif %}
+            {% if sg_kicker %}<span class="sg-kicker">{{ sg_kicker }}</span>{% endif %}
             <h2 class="sg-noir__title">{{ settings.title or product.name }}</h2>
-            {% if settings.accent %}<span class="sg-script">{{ settings.accent }}</span>{% endif %}
-            {% if settings.description %}<p class="sg-noir__desc">{{ settings.description }}</p>{% endif %}
+            {% if sg_accent %}<span class="sg-script">{{ sg_accent }}</span>{% endif %}
+            {% if sg_desc %}<p class="sg-noir__desc">{{ sg_desc }}</p>{% endif %}
 
             {% if notes %}
               {% set tiers = [('top', _('Top notes')), ('heart', _('Heart notes')), ('base', _('Base notes'))] %}
@@ -235,7 +244,7 @@
                 <a
                   href="{{ url_for('product_details', slug=product.slug) }}"
                   class="sg-pill sg-pill--gold sg-magnet"
-                  >{{ settings.button_text or _('Discover') }}</a
+                  >{{ sg_button }}</a
                 >
               {% else %}
                 <button
@@ -258,7 +267,7 @@
         class="sg-gallery"
         data-sg-gallery
       >
-        {% set words = (settings.marquee or '').split('·') | map('trim') | reject('equalto', '') | list %}
+        {% set words = (sg_marquee or '').split('·') | map('trim') | reject('equalto', '') | list %}
         {% if words %}
           <div
             class="sg-marquee"
@@ -281,20 +290,20 @@
 
         <div class="sg-gallery__head theme-container">
           <div>
-            {% if settings.kicker %}<span class="sg-kicker">{{ settings.kicker }}</span>{% endif %}
-            {% if settings.title %}
+            {% if sg_kicker %}<span class="sg-kicker">{{ sg_kicker }}</span>{% endif %}
+            {% if sg_title %}
               <h2
                 class="sg-gallery__title"
                 data-sg-reveal
               >
-                {% for w in settings.title.split(' ') %}<span>{{ w }}</span> {% endfor %}
-                {% if settings.accent %}
-                  <b class="sg-script">{% for w in settings.accent.split(' ') %}<span>{{ w }}</span> {% endfor %}</b>
+                {% for w in sg_title.split(' ') %}<span>{{ w }}</span> {% endfor %}
+                {% if sg_accent %}
+                  <b class="sg-script">{% for w in sg_accent.split(' ') %}<span>{{ w }}</span> {% endfor %}</b>
                 {% endif %}
               </h2>
             {% endif %}
           </div>
-          {% if settings.description %}<p class="sg-gallery__desc">{{ settings.description }}</p>{% endif %}
+          {% if sg_desc %}<p class="sg-gallery__desc">{{ sg_desc }}</p>{% endif %}
         </div>
 
         <div

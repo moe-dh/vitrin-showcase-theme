@@ -1,9 +1,11 @@
+{% from 'components/kit.jinja' import kt %}
+{% set ft_kit = settings.kit_type or 'perfume' %}
 {% set ft_style = settings.statement_style | default('dark') %}
 {# Unset (none) fields fall back to the theme's default copy; an emptied field hides that part #}
-{% set ft_kicker = settings.statement_kicker if settings.statement_kicker is not none and settings.statement_kicker is defined else _('From our atelier to your door') %}
-{% set ft_title = settings.statement_title if settings.statement_title is not none and settings.statement_title is defined else _('One piece is enough') %}
-{% set ft_accent = settings.statement_accent if settings.statement_accent is not none and settings.statement_accent is defined else _('to be remembered.') %}
-{% set ft_button = settings.statement_button_text if settings.statement_button_text is not none and settings.statement_button_text is defined else _('Shop the collection') %}
+{% set ft_kicker = settings.statement_kicker if settings.statement_kicker is not none and settings.statement_kicker is defined else kt(ft_kit, 'footer_kicker', session.lang) | trim %}
+{% set ft_title = settings.statement_title if settings.statement_title is not none and settings.statement_title is defined else kt(ft_kit, 'footer_title', session.lang) | trim %}
+{% set ft_accent = settings.statement_accent if settings.statement_accent is not none and settings.statement_accent is defined else kt(ft_kit, 'footer_accent', session.lang) | trim %}
+{% set ft_button = settings.statement_button_text if settings.statement_button_text is not none and settings.statement_button_text is defined else kt(ft_kit, 'footer_button', session.lang) | trim %}
 <footer
   id="footer"
   class="ax-footer ax-footer--{{ ft_style }} px-4 pb-8 pt-12 md:px-10 md:pb-10 md:pt-20"

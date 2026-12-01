@@ -3,8 +3,11 @@
 {% set card_columns_mobile = settings.product_card_columns_mobile | default('1') %}
 {% set card_image_aspect_ratio = settings.product_card_image_aspect_ratio | default('adapt') %}
 
+{% from 'components/kit.jinja' import kt %}
+{% set store_kit = settings.kit_type or 'perfume' %}
 {# ---- Store style: global + per-page override (gallery | noir | orbit) ---- #}
-{% set st_global = settings.style_global or 'gallery' %}
+{% set st_global = settings.style_global or 'kit' %}
+{% if st_global == 'kit' %}{% set st_global = kt(store_kit, 'style') | trim %}{% endif %}
 {% set st_tpl = session.template %}
 {% if st_tpl == 'home' %}{% set st_page = settings.style_home %}
 {% elif st_tpl == 'product_details' %}{% set st_page = settings.style_product %}
@@ -102,6 +105,7 @@
     data-template="{{ session.template }}"
     class="ax min-h-dvh font-sans antialiased"
     data-style="{{ page_style }}"
+    data-kit="{{ store_kit }}"
     data-palette="{{ 'style' if settings.style_palette is not defined or settings.style_palette is none or settings.style_palette else 'own' }}"
     data-motion="{{ settings.style_motion or 'full' }}"
   >

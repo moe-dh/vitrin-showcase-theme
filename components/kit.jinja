@@ -1,0 +1,159 @@
+{#
+  Starter kits — ready-made copy per store type, written in advance (AI-assisted) so a new
+  store never starts empty. Every merchant field overrides these; empty fields fall back here.
+  Usage: {% from 'components/kit.jinja' import kt %} … {{ kt(store_kit, 'footer_title', session.lang) }}
+#}
+{% macro kt(kit, key, lang='ar') -%}
+  {%- set K = {
+    'perfume': {
+      'style': 'gallery',
+      'ar': {
+        'hero_kicker': 'EAU DE PARFUM',
+        'hero_title': 'عطرك يسبقك.',
+        'hero_accent': 'ويبقى بعدك.',
+        'hero_desc': 'تركيبات مختارة بعناية من أجود الزيوت، تدوم طويلاً وتليق بكل مناسبة.',
+        'hero_button': 'اكتشف العطر',
+        'marquee': 'عود · Oud · مسك · Musk · عنبر · Amber · ورد · Rose · زعفران · Saffron',
+        'collection_kicker': 'THE COLLECTION',
+        'collection_title': 'روائح مختارة.',
+        'collection_accent': 'لكل لحظة عطرها.',
+        'collection_desc': 'اقترب من أي عطر لتراه بلونه الحقيقي.',
+        'footer_kicker': 'من الورشة إلى بابك',
+        'footer_title': 'عطر واحد يكفي',
+        'footer_accent': 'لتُعرف به.',
+        'footer_button': 'تسوّق العطور',
+        'notes_title': 'هرم العطر'
+      },
+      'en': {
+        'hero_kicker': 'EAU DE PARFUM',
+        'hero_title': 'Your scent arrives first.',
+        'hero_accent': 'And stays after.',
+        'hero_desc': 'Carefully composed from the finest oils, made to last and fit every occasion.',
+        'hero_button': 'Discover the scent',
+        'marquee': 'Oud · عود · Musk · مسك · Amber · عنبر · Rose · ورد · Saffron · زعفران',
+        'collection_kicker': 'THE COLLECTION',
+        'collection_title': 'Chosen scents.',
+        'collection_accent': 'One for every moment.',
+        'collection_desc': 'Move closer to any scent to see its true color.',
+        'footer_kicker': 'From our atelier to your door',
+        'footer_title': 'One scent is enough',
+        'footer_accent': 'to be remembered.',
+        'footer_button': 'Shop perfumes',
+        'notes_title': 'Scent pyramid'
+      }
+    },
+    'oud': {
+      'style': 'noir',
+      'ar': {
+        'hero_kicker': 'OUD · BAKHOOR',
+        'hero_title': 'دخانٌ له حكاية.',
+        'hero_accent': 'من أرض العود إلى مجلسك.',
+        'hero_desc': 'عود وبخور منتقى من أجود المصادر، يُعتّق ويُعبّأ بعناية ليملأ المكان دفئاً.',
+        'hero_button': 'اكتشف العود',
+        'marquee': 'عود · Oud · بخور · Bakhoor · معمول · Maamoul · دهن عود · Dehn Al Oud',
+        'collection_kicker': 'THE MAJLIS',
+        'collection_title': 'عود يُروى.',
+        'collection_accent': 'ولا يُوصف.',
+        'collection_desc': 'من الكمبودي إلى الهندي، قطع مختارة لعشّاق العود.',
+        'footer_kicker': 'من أرض العود',
+        'footer_title': 'مجلسك يستحق',
+        'footer_accent': 'أطيب دخان.',
+        'footer_button': 'تسوّق العود والبخور',
+        'notes_title': 'طبقات الرائحة'
+      },
+      'en': {
+        'hero_kicker': 'OUD · BAKHOOR',
+        'hero_title': 'Smoke with a story.',
+        'hero_accent': 'From the land of oud to your majlis.',
+        'hero_desc': 'Oud and bakhoor sourced from the finest origins, aged and packed with care.',
+        'hero_button': 'Discover oud',
+        'marquee': 'Oud · عود · Bakhoor · بخور · Maamoul · معمول · Dehn Al Oud · دهن عود',
+        'collection_kicker': 'THE MAJLIS',
+        'collection_title': 'Oud to be told.',
+        'collection_accent': 'Never described.',
+        'collection_desc': 'From Cambodian to Indian, pieces chosen for oud lovers.',
+        'footer_kicker': 'From the land of oud',
+        'footer_title': 'Your majlis deserves',
+        'footer_accent': 'the finest smoke.',
+        'footer_button': 'Shop oud & bakhoor',
+        'notes_title': 'Layers of the scent'
+      }
+    },
+    'gifts': {
+      'style': 'orbit',
+      'ar': {
+        'hero_kicker': 'GIFT SETS',
+        'hero_title': 'هديّة تُفتح بابتسامة.',
+        'hero_accent': 'ونغلّفها نحن.',
+        'hero_desc': 'صناديق هدايا وعطور جاهزة للإهداء، مع تغليف فاخر وبطاقة باسمك.',
+        'hero_button': 'اختر هديتك',
+        'marquee': 'هدية · Gift · مناسبة · Occasion · تغليف · Wrapped · إهداء · With love',
+        'collection_kicker': 'GIFT IDEAS',
+        'collection_title': 'هدايا لا تُنسى.',
+        'collection_accent': 'لكل من تحب.',
+        'collection_desc': 'اختر حسب المناسبة، ونجهّزها لك مغلّفة وجاهزة.',
+        'footer_kicker': 'نغلّف بحب',
+        'footer_title': 'أجمل هدية',
+        'footer_accent': 'رائحة تُذكر.',
+        'footer_button': 'تسوّق الهدايا',
+        'notes_title': 'مكوّنات الهدية'
+      },
+      'en': {
+        'hero_kicker': 'GIFT SETS',
+        'hero_title': 'A gift opened with a smile.',
+        'hero_accent': 'We wrap it for you.',
+        'hero_desc': 'Gift boxes and ready-to-give perfumes, luxuriously wrapped with your card.',
+        'hero_button': 'Choose a gift',
+        'marquee': 'Gift · هدية · Occasion · مناسبة · Wrapped · تغليف · With love · إهداء',
+        'collection_kicker': 'GIFT IDEAS',
+        'collection_title': 'Unforgettable gifts.',
+        'collection_accent': 'For everyone you love.',
+        'collection_desc': 'Pick by occasion; we send it wrapped and ready.',
+        'footer_kicker': 'Wrapped with love',
+        'footer_title': 'The best gift',
+        'footer_accent': 'is a scent remembered.',
+        'footer_button': 'Shop gifts',
+        'notes_title': 'Inside the gift'
+      }
+    },
+    'luxe': {
+      'style': 'noir',
+      'ar': {
+        'hero_kicker': 'EXTRAIT DE PARFUM',
+        'hero_title': 'للنخبة فقط.',
+        'hero_accent': 'إصدارات محدودة.',
+        'hero_desc': 'تركيزات عالية وإصدارات بكميات محدودة، لمن يبحث عن التفرّد.',
+        'hero_button': 'اكتشف الإصدار',
+        'marquee': 'Limited · محدود · Extrait · مركّز · Rare · نادر · Signature · توقيع',
+        'collection_kicker': 'PRIVATE COLLECTION',
+        'collection_title': 'المجموعة الخاصة.',
+        'collection_accent': 'قطعٌ تُقتنى.',
+        'collection_desc': 'كل إصدار بعدد محدود، وحين ينفد لا يعود.',
+        'footer_kicker': 'دار عطور',
+        'footer_title': 'الفخامة',
+        'footer_accent': 'في التفاصيل.',
+        'footer_button': 'تسوّق المجموعة الخاصة',
+        'notes_title': 'هرم العطر'
+      },
+      'en': {
+        'hero_kicker': 'EXTRAIT DE PARFUM',
+        'hero_title': 'For the few.',
+        'hero_accent': 'Limited editions.',
+        'hero_desc': 'High concentrations in limited batches, for those who seek the rare.',
+        'hero_button': 'Discover the edition',
+        'marquee': 'Limited · محدود · Extrait · مركّز · Rare · نادر · Signature · توقيع',
+        'collection_kicker': 'PRIVATE COLLECTION',
+        'collection_title': 'The private collection.',
+        'collection_accent': 'Pieces to keep.',
+        'collection_desc': 'Every edition is limited; once gone, it does not return.',
+        'footer_kicker': 'Maison de parfum',
+        'footer_title': 'Luxury',
+        'footer_accent': 'lives in the details.',
+        'footer_button': 'Shop the private collection',
+        'notes_title': 'Scent pyramid'
+      }
+    }
+  } -%}
+  {%- set k = K[kit] if kit in K else K['perfume'] -%}
+  {%- if key == 'style' -%}{{ k.style }}{%- else -%}{%- set t = k[lang] if lang in k else k['ar'] -%}{{ t[key] if key in t else '' }}{%- endif -%}
+{%- endmacro %}

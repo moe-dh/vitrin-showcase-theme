@@ -5,6 +5,59 @@
   },
   "groups": [
     {
+      "id": "kit",
+      "icon": "fa fa-magic",
+      "name": {
+        "ar": "نوع المتجر (قالب جاهز)",
+        "en": "Store type (starter kit)"
+      },
+      "settings": [
+        {
+          "id": "type",
+          "type": "select",
+          "label": {
+            "ar": "نوع متجرك",
+            "en": "Your store type"
+          },
+          "info": {
+            "ar": "يرتّب الثيم نفسه حسب نوع متجرك: الأسلوب، والألوان، ونصوص جاهزة لكل الأقسام. أي نص تكتبه بنفسك يحل محل النص الجاهز.",
+            "en": "The theme arranges itself for your store type: style, colors and ready copy for every section. Anything you type replaces the ready copy."
+          },
+          "options": [
+            {
+              "value": "perfume",
+              "label": {
+                "ar": "عطور عصرية",
+                "en": "Modern perfumes"
+              }
+            },
+            {
+              "value": "oud",
+              "label": {
+                "ar": "عود وبخور",
+                "en": "Oud & bakhoor"
+              }
+            },
+            {
+              "value": "gifts",
+              "label": {
+                "ar": "هدايا وتغليف",
+                "en": "Gifts & wrapping"
+              }
+            },
+            {
+              "value": "luxe",
+              "label": {
+                "ar": "دار عطور فاخرة",
+                "en": "Luxury perfume house"
+              }
+            }
+          ],
+          "default": "perfume"
+        }
+      ]
+    },
+    {
       "id": "style",
       "icon": "fa fa-paint-brush",
       "name": {
@@ -20,6 +73,13 @@
             "en": "Store style"
           },
           "options": [
+            {
+              "value": "kit",
+              "label": {
+                "ar": "حسب نوع المتجر",
+                "en": "Based on store type"
+              }
+            },
             {
               "value": "gallery",
               "label": {
@@ -42,7 +102,7 @@
               }
             }
           ],
-          "default": "gallery"
+          "default": "kit"
         },
         {
           "id": "home",

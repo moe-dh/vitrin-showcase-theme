@@ -100,8 +100,7 @@
       "label": {
         "ar": "عنوان صغير",
         "en": "Small label"
-      },
-      "default": "EAU DE PARFUM"
+      }
     },
     {
       "id": "title",
@@ -205,8 +204,7 @@
       "label": {
         "ar": "الشريط المتحرك (معرض) — افصل بـ ·",
         "en": "Moving band (Gallery) — separate with ·"
-      },
-      "default": "عود · Oud · مسك · Musk · عنبر · Amber · ورد · Rose"
+      }
     },
     {
       "id": "autoplay",

@@ -3,7 +3,7 @@ plus dev/test/docs files). Run `npm run build` first. Usage: python3 dev/package
 import os, sys, zipfile
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 out = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, 'theme.zip'))
-skip_top_dirs = {'node_modules', 'dev', 'tests', 'docs', 'test-results', 'playwright-report', 'dist'}
+skip_top_dirs = {'node_modules', 'dev', 'tests', 'docs', 'test-results', 'playwright-report', 'dist', 'marketplace'}
 skip_files = {'README.upstream.md', 'AGENTS.md', 'CLAUDE.md', 'CONTRIBUTING.md', 'SECURITY.md', 'Makefile', 'playwright.config.js'}
 n = 0
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:

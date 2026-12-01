@@ -184,3 +184,12 @@ body[data-motion="off"] *::after {
   animation: none !important;
   transition: none !important;
 }
+
+/* line icons drawn dark (benefits) stay visible on the noir background */
+body[data-style="noir"] .section-benefits img {
+  filter: invert(0.92) sepia(0.35) saturate(1.4) hue-rotate(-8deg);
+}
+
+body[data-style="noir"] .section-benefits {
+  border-block: 1px solid var(--border);
+}

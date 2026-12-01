@@ -39,7 +39,7 @@
         id="pn-notes-title"
         class="pn-notes__title"
       >
-        {{ settings.notes_title or _('Scent pyramid') }}
+        {% from 'components/kit.jinja' import kt %}{{ settings.notes_title or kt(settings.kit_type or 'perfume', 'notes_title', session.lang) | trim }}
       </h2>
       <div
         class="sg-notes__tabs"
