@@ -1,3 +1,5 @@
+{# axv: build fingerprint; dev/package.py stamps it so each upload bypasses the CDN cache #}
+{% set axv = 'dev' %}
 {# Global Product Card Settings #}
 {% set card_columns_desktop = settings.product_card_columns_desktop | default('4') %}
 {% set card_columns_mobile = settings.product_card_columns_mobile | default('1') %}
@@ -82,7 +84,7 @@
     <link
       rel="stylesheet"
       type="text/css"
-      href="{{ 'styles.css' | asset_url }}"
+      href="{% set u = 'styles.css' | asset_url %}{{ u }}{{ '&' if '?' in u else '?' }}axv={{ axv }}"
     />
 
     {# TailwindPlus Elements - pinned version for better caching #}
@@ -113,6 +115,7 @@
     <main id="main">{% block content %}{% endblock %}</main>
 
     {% include 'footer.jinja' %}
+    {% include 'components/bottom-nav.jinja' %}
     {% include "vitrin:shared/region_settings_dialog.jinja" %}
     {# Global Notify Me Dialog - for product cards on any page #}
     <div data-nosnippet>{% include 'components/products/notify-me-dialog.jinja' %}</div>
@@ -181,7 +184,7 @@
     {# Bundled theme JS (Vite output) - includes all feature modules #}
     <script
       defer
-      src="{{ 'dist/theme.js' | asset_url }}"
+      src="{% set u = 'dist/theme.js' | asset_url %}{{ u }}{{ '&' if '?' in u else '?' }}axv={{ axv }}"
     ></script>
 
     {% vitrin_body %}

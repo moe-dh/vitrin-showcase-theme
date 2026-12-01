@@ -1,0 +1,49 @@
+{# Delivery time, returns and secure-payment badges under the buy area (Theme settings → Conversion boosters). #}
+{% set tr_delivery = settings.boost_delivery if settings.boost_delivery is not none and settings.boost_delivery is defined else _('Delivered in 2–4 business days') %}
+{% set tr_returns = settings.boost_returns if settings.boost_returns is not none and settings.boost_returns is defined else _('Easy returns within 7 days') %}
+{% if (settings.boost_trust is not defined or settings.boost_trust is none or settings.boost_trust) and (tr_delivery or tr_returns) %}
+  <ul
+    class="ax-trust"
+    role="list"
+  >
+    {% if tr_delivery %}
+      <li>
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle
+            cx="7"
+            cy="17.5"
+            r="1.6"
+          /><circle
+            cx="17"
+            cy="17.5"
+            r="1.6"
+          />
+        </svg>
+        <span>{{ tr_delivery }}</span>
+      </li>
+    {% endif %}
+    {% if tr_returns %}
+      <li>
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4" />
+        </svg>
+        <span>{{ tr_returns }}</span>
+      </li>
+    {% endif %}
+    <li>
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /><path d="M9 12l2 2 4-4" />
+      </svg>
+      <span>{{ _('Secure payment') }}</span>
+    </li>
+  </ul>
+{% endif %}

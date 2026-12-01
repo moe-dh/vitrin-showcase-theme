@@ -1,0 +1,44 @@
+{# Brand story with numbers, plus an FAQ accordion (native <details>, no JS). #}
+{% from 'components/kit.jinja' import kt %}
+{% set k = settings.kit_type or (store_kit if store_kit is defined else 'perfume') %}
+<section
+  section-id="{{ sectionId }}"
+  class="axst px-4 py-12 md:px-10"
+>
+  <div class="theme-container axst__grid">
+    <div class="axst__story">
+      {% if settings.kicker %}<p class="ax-kicker">{{ settings.kicker }}</p>{% endif %}
+      <h2 class="axst__title">{{ settings.title or store.name }}</h2>
+      <p class="axst__text">{{ settings.text or (kt(k, 'about', session.lang) | trim) }}</p>
+      {% set stats = (settings.stats or []) | selectattr('value') | list %}
+      {% if stats %}
+        <dl class="axst__stats">
+          {% for s in stats %}<div>
+              <dt>{{ s.value }}</dt>
+              <dd>{{ s.label }}</dd>
+            </div>{% endfor %}
+        </dl>
+      {% endif %}
+    </div>
+    {% if settings.image %}
+      <img
+        class="axst__img"
+        src="{{ image_url(settings.image, w=900, q=85, f='auto') }}"
+        alt=""
+        loading="lazy"
+      />
+    {% endif %}
+  </div>
+  {% set faqs = (settings.faqs or []) | selectattr('q') | list %}
+  {% if faqs %}
+    <div class="theme-container axst__faq">
+      <h3 class="axst__faq-title">{{ settings.faq_title or _('FAQs') }}</h3>
+      {% for f in faqs %}
+        <details class="axst__q">
+          <summary>{{ f.q }}</summary>
+          <p>{{ f.a }}</p>
+        </details>
+      {% endfor %}
+    </div>
+  {% endif %}
+</section>

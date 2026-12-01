@@ -1,0 +1,40 @@
+{# Coupon cards with one-tap copy and an optional end date. Codes must exist in Zid → Marketing → Coupons. #}
+{% set items = (settings.coupons or []) | selectattr('code') | list %}
+{% if items %}
+  <section
+    section-id="{{ sectionId }}"
+    class="axc px-4 py-8 md:px-10"
+    data-ax-coupons
+    data-t-days="{{ _('Ends in %s days') }}"
+    data-t-today="{{ _('Ends today') }}"
+  >
+    <div class="theme-container">
+      {% if settings.title %}<h2 class="axc__title">{{ settings.title }}</h2>{% endif %}
+      <div class="axc__row">
+        {% for c in items %}
+          <div
+            class="axc__card"
+            {% if c.ends %}data-ax-ends="{{ c.ends }}"{% endif %}
+          >
+            <div class="axc__value">{{ c.value }}</div>
+            <div class="axc__body">
+              {% if c.text %}<p class="axc__text">{{ c.text }}</p>{% endif %}
+              <button
+                type="button"
+                class="axc__code"
+                data-ax-copy="{{ c.code }}"
+                data-copied="{{ _('Copied!') }}"
+              >
+                <span>{{ c.code }}</span><small>{{ _('Copy') }}</small>
+              </button>
+              {% if c.ends %}<p
+                  class="axc__ends"
+                  data-ax-left
+                ></p>{% endif %}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}

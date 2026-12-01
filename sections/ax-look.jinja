@@ -1,0 +1,48 @@
+{# Shop the look: one image with hotspots; each opens a small product card. #}
+{% if settings.image and settings.products and settings.products.results %}
+  {% set pts = settings.points or [] %}
+  <section
+    section-id="{{ sectionId }}"
+    class="axl px-4 py-8 md:px-10"
+    data-ax-look
+  >
+    <div class="theme-container">
+      {% if settings.title %}<h2 class="axl__title">{{ settings.title }}</h2>{% endif %}
+      <div class="axl__stage">
+        <img
+          src="{{ image_url(settings.image, w=1600, q=85, f='auto') }}"
+          alt="{{ settings.title or '' }}"
+          loading="lazy"
+          class="axl__img"
+        />
+        {% for product in settings.products.results[:8] %}
+          {% set pt = pts[loop.index0] if pts | length > loop.index0 else {'x': 20 + loop.index0 * 15, 'y': 50} %}
+          <div
+            class="axl__spot"
+            style="--x: {{ pt.x | default(50) }}%; --y: {{ pt.y | default(50) }}%;"
+          >
+            <button
+              type="button"
+              class="axl__dot"
+              aria-expanded="false"
+              aria-label="{{ product.name }}"
+              data-ax-dot
+            ></button>
+            <a
+              href="{{ url_for('product_details', slug=product.slug) }}"
+              class="axl__card"
+              hidden
+            >
+              {% if product.main_image and product.main_image.image %}<img
+                  src="{{ image_url(product.main_image.image.large, w=160, q=80, f='auto') }}"
+                  alt=""
+                  loading="lazy"
+              />{% endif %}
+              <span><b>{{ product.name }}</b><small>{{ product.formatted_sale_price or product.formatted_price }}</small></span>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}

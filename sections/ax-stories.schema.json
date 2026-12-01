@@ -1,0 +1,86 @@
+{
+  "template": "sections/ax-stories.jinja",
+  "name": {
+    "ar": "ستوريز وريلز",
+    "en": "Stories & reels"
+  },
+  "icon": "live-line",
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان (اختياري)",
+        "en": "Title (optional)"
+      }
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": {
+        "ar": "الشكل",
+        "en": "Layout"
+      },
+      "options": [
+        {
+          "value": "circles",
+          "label": {
+            "ar": "دوائر ستوري",
+            "en": "Story circles"
+          }
+        },
+        {
+          "value": "reels",
+          "label": {
+            "ar": "ريلز طولية",
+            "en": "Vertical reels"
+          }
+        }
+      ],
+      "default": "circles"
+    },
+    {
+      "id": "stories",
+      "type": "list",
+      "label": {
+        "ar": "القصص",
+        "en": "Stories"
+      },
+      "max_items": 16,
+      "settings": [
+        {
+          "id": "label",
+          "type": "text",
+          "label": {
+            "ar": "الاسم تحت الدائرة",
+            "en": "Label"
+          }
+        },
+        {
+          "id": "image",
+          "type": "image",
+          "label": {
+            "ar": "صورة الغلاف",
+            "en": "Cover image"
+          }
+        },
+        {
+          "id": "video",
+          "type": "video",
+          "label": {
+            "ar": "فيديو (اختياري)",
+            "en": "Video (optional)"
+          }
+        },
+        {
+          "id": "url",
+          "type": "url",
+          "label": {
+            "ar": "رابط المنتج أو الصفحة",
+            "en": "Product or page link"
+          }
+        }
+      ]
+    }
+  ]
+}

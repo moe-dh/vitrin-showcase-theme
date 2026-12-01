@@ -1,0 +1,74 @@
+{
+  "template": "sections/ax-look.jinja",
+  "name": {
+    "ar": "تسوّق اللوك",
+    "en": "Shop the look"
+  },
+  "icon": "focus-3-line",
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      }
+    },
+    {
+      "id": "image",
+      "type": "image",
+      "label": {
+        "ar": "الصورة",
+        "en": "Image"
+      }
+    },
+    {
+      "id": "products",
+      "type": "products",
+      "label": {
+        "ar": "المنتجات الظاهرة في الصورة",
+        "en": "Products in the image"
+      }
+    },
+    {
+      "id": "points",
+      "type": "list",
+      "label": {
+        "ar": "مواضع النقاط (بنفس ترتيب المنتجات)",
+        "en": "Hotspot positions (same order as products)"
+      },
+      "max_items": 8,
+      "settings": [
+        {
+          "id": "x",
+          "type": "range",
+          "label": {
+            "ar": "أفقي",
+            "en": "Horizontal"
+          },
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        },
+        {
+          "id": "y",
+          "type": "range",
+          "label": {
+            "ar": "عمودي",
+            "en": "Vertical"
+          },
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "type": "products"
+  }
+}

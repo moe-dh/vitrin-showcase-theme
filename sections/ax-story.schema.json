@@ -1,0 +1,106 @@
+{
+  "template": "sections/ax-story.jinja",
+  "name": {
+    "ar": "قصتنا والأسئلة",
+    "en": "Our story & FAQ"
+  },
+  "icon": "book-open-line",
+  "settings": [
+    {
+      "id": "kicker",
+      "type": "text",
+      "label": {
+        "ar": "عنوان صغير",
+        "en": "Small label"
+      },
+      "default": "قصتنا"
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      }
+    },
+    {
+      "id": "text",
+      "type": "textarea",
+      "label": {
+        "ar": "القصة",
+        "en": "Story"
+      }
+    },
+    {
+      "id": "image",
+      "type": "image",
+      "label": {
+        "ar": "صورة",
+        "en": "Image"
+      }
+    },
+    {
+      "id": "stats",
+      "type": "list",
+      "label": {
+        "ar": "أرقام",
+        "en": "Numbers"
+      },
+      "max_items": 4,
+      "settings": [
+        {
+          "id": "value",
+          "type": "text",
+          "label": {
+            "ar": "الرقم",
+            "en": "Number"
+          }
+        },
+        {
+          "id": "label",
+          "type": "text",
+          "label": {
+            "ar": "الوصف",
+            "en": "Label"
+          }
+        }
+      ]
+    },
+    {
+      "id": "faq_title",
+      "type": "text",
+      "label": {
+        "ar": "عنوان الأسئلة",
+        "en": "FAQ title"
+      },
+      "default": "أسئلة شائعة"
+    },
+    {
+      "id": "faqs",
+      "type": "list",
+      "label": {
+        "ar": "الأسئلة",
+        "en": "Questions"
+      },
+      "max_items": 10,
+      "settings": [
+        {
+          "id": "q",
+          "type": "text",
+          "label": {
+            "ar": "السؤال",
+            "en": "Question"
+          }
+        },
+        {
+          "id": "a",
+          "type": "textarea",
+          "label": {
+            "ar": "الجواب",
+            "en": "Answer"
+          }
+        }
+      ]
+    }
+  ]
+}

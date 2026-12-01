@@ -1,0 +1,62 @@
+{# App-like bottom bar on phones (Theme settings → Conversion boosters). Hidden on the product page, which has its own sticky buy bar. #}
+{% if (settings.boost_bottom_nav is not defined or settings.boost_bottom_nav is none or settings.boost_bottom_nav) and session.template not in ['product_details'] %}
+  <nav
+    class="ax-bnav"
+    aria-label="{{ _('Quick links') }}"
+  >
+    <a
+      href="{{ url_for('home') }}"
+      {% if session.template == 'home' %}aria-current="page"{% endif %}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      ><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" /></svg>
+      <span>{{ _('Home') }}</span>
+    </a>
+    <a href="{{ url_for('list_categories') }}">
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      ><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /></svg>
+      <span>{{ _('Categories') }}</span>
+    </a>
+    <a href="{{ url_for('list_products') }}">
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      ><circle
+          cx="11"
+          cy="11"
+          r="7"
+        /><path d="M20 20l-4-4" /></svg>
+      <span>{{ _('Browse') }}</span>
+    </a>
+    <a
+      href="{{ url_for('cart_page') }}"
+      class="ax-bnav__cart"
+      {% if session.template == 'cart_page' %}aria-current="page"{% endif %}
+    >
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      ><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2" /></svg>
+      <span>{{ _('Cart') }}</span>
+      <i
+        data-cart-badge
+        hidden
+      >0</i>
+    </a>
+    <a href="{{ url_for('profile') }}">
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      ><circle
+          cx="12"
+          cy="8"
+          r="4"
+        /><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" /></svg>
+      <span>{{ _('My account') }}</span>
+    </a>
+  </nav>
+{% endif %}

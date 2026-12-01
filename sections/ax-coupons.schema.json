@@ -1,0 +1,62 @@
+{
+  "template": "sections/ax-coupons.jinja",
+  "name": {
+    "ar": "كوبونات الخصم",
+    "en": "Coupon codes"
+  },
+  "icon": "coupon-line",
+  "settings": [
+    {
+      "id": "title",
+      "type": "text",
+      "label": {
+        "ar": "العنوان",
+        "en": "Title"
+      },
+      "default": "عروض لك"
+    },
+    {
+      "id": "coupons",
+      "type": "list",
+      "label": {
+        "ar": "الكوبونات",
+        "en": "Coupons"
+      },
+      "max_items": 6,
+      "settings": [
+        {
+          "id": "code",
+          "type": "text",
+          "label": {
+            "ar": "الكود (كما في زد)",
+            "en": "Code (as in Zid)"
+          }
+        },
+        {
+          "id": "value",
+          "type": "text",
+          "label": {
+            "ar": "القيمة (مثل ١٥٪)",
+            "en": "Value (e.g. 15%)"
+          }
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": {
+            "ar": "الوصف",
+            "en": "Description"
+          }
+        },
+        {
+          "id": "ends",
+          "type": "text",
+          "label": {
+            "ar": "ينتهي في (YYYY-MM-DD) اختياري",
+            "en": "Ends on (YYYY-MM-DD) optional"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1249,3 +1249,36 @@ msgstr "طلباتي"
 
 msgid "All rights reserved."
 msgstr "جميع الحقوق محفوظة."
+
+msgid "Story"
+msgstr "قصة"
+
+msgid "Copied!"
+msgstr "تم النسخ"
+
+msgid "Delivered in 2–4 business days"
+msgstr "يصلك خلال ٢–٤ أيام عمل"
+
+msgid "Easy returns within 7 days"
+msgstr "استرجاع سهل خلال ٧ أيام"
+
+msgid "Secure payment"
+msgstr "دفع آمن"
+
+msgid "Quick links"
+msgstr "روابط سريعة"
+
+msgid "Browse"
+msgstr "تصفّح"
+
+msgid "My account"
+msgstr "حسابي"
+
+msgid "Ends in %s days"
+msgstr "باقي %s يوم"
+
+msgid "Ends today"
+msgstr "ينتهي اليوم"
+
+msgid "Shop now"
+msgstr "تسوّق الآن"

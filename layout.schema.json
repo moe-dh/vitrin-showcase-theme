@@ -367,6 +367,52 @@
       ]
     },
     {
+      "id": "boost",
+      "icon": "fa fa-bolt",
+      "name": {
+        "ar": "أدوات رفع المبيعات",
+        "en": "Conversion boosters"
+      },
+      "settings": [
+        {
+          "id": "delivery",
+          "type": "text",
+          "label": {
+            "ar": "مدة التوصيل في صفحة المنتج",
+            "en": "Delivery time on product page"
+          },
+          "default": "يصلك خلال ٢–٤ أيام عمل"
+        },
+        {
+          "id": "trust",
+          "type": "checkbox",
+          "label": {
+            "ar": "شارات الثقة في صفحة المنتج",
+            "en": "Trust badges on product page"
+          },
+          "default": true
+        },
+        {
+          "id": "returns",
+          "type": "text",
+          "label": {
+            "ar": "نص الاسترجاع",
+            "en": "Returns text"
+          },
+          "default": "استرجاع سهل خلال ٧ أيام"
+        },
+        {
+          "id": "bottom_nav",
+          "type": "checkbox",
+          "label": {
+            "ar": "شريط سفلي للجوال مثل التطبيقات",
+            "en": "App-like bottom bar on mobile"
+          },
+          "default": true
+        }
+      ]
+    },
+    {
       "id": "product_card",
       "icon": "fa fa-th-large",
       "name": {

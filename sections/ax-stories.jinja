@@ -1,0 +1,54 @@
+{# Stories (circles) or reels (vertical cards). Tap opens a full-screen viewer; images or videos. #}
+{% set items = (settings.stories or []) | selectattr('image') | list %}
+{% if items %}
+  {% set lay = settings.layout if settings.layout in ['circles', 'reels'] else 'circles' %}
+  <section
+    section-id="{{ sectionId }}"
+    class="axs axs--{{ lay }} px-4 py-8 md:px-10"
+    data-ax-stories
+    data-shop="{{ _('Shop now') }}"
+  >
+    <div class="theme-container">
+      {% if settings.title %}<h2 class="axs__title">{{ settings.title }}</h2>{% endif %}
+      <ul
+        class="axs__row"
+        role="list"
+      >
+        {% for s in items %}
+          <li>
+            <button
+              type="button"
+              class="axs__item"
+              data-ax-story="{{ loop.index0 }}"
+              aria-label="{{ s.label or _('Story') }}"
+            >
+              <span class="axs__ring"><img
+                  src="{{ image_url(s.image, w=(420 if lay == 'reels' else 200), q=80, f='auto') }}"
+                  alt=""
+                  loading="lazy"
+                  width="200"
+                  height="200"
+              /></span>
+              {% if lay == 'reels' and s.video %}<span
+                  class="axs__play"
+                  aria-hidden="true"
+                  >▶</span
+                >{% endif %}
+              {% if s.label %}<span class="axs__label">{{ s.label }}</span>{% endif %}
+            </button>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+    <template data-ax-story-data>
+      {% for s in items %}
+        <div
+          data-src="{{ image_url(s.image, w=900, q=85, f='auto') }}"
+          data-video="{{ s.video or '' }}"
+          data-url="{{ s.url or '' }}"
+          data-label="{{ s.label or '' }}"
+        ></div>
+      {% endfor %}
+    </template>
+  </section>
+{% endif %}
