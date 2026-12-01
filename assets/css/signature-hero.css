@@ -639,3 +639,50 @@ body[data-motion="off"] .sg-gallery__title span {
   opacity: 1 !important;
   transform: none !important;
 }
+
+/* products without a cut-out image: framed photos */
+.sg-orbit__item.is-photo img {
+  object-fit: cover;
+  border-radius: 28px;
+  filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.45));
+}
+
+.sg-orbit__item.is-photo {
+  --s: min(46vw, 300px);
+}
+
+.sg-noir__bottle.is-photo img {
+  object-fit: cover;
+  border-radius: 32px;
+  border: 1px solid rgb(201 162 94 / 0.35);
+}
+
+.sg-noir__bottle.is-photo .sg-noir__sweep {
+  -webkit-mask: none;
+  mask: none;
+  border-radius: 32px;
+}
+
+.sg-card.is-photo .sg-card__p {
+  inset: 14px 14px auto;
+  height: 66%;
+}
+
+.sg-card.is-photo .sg-card__p img {
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+@media (max-width: 640px) {
+  .sg-orbit__dots {
+    display: none;
+  }
+  .sg-orbit__word {
+    top: 22%;
+  }
+}
+
+/* the gallery's accent words reveal after the headline words */
+.sg-gallery__title .sg-script span {
+  transition-delay: 0.35s;
+}

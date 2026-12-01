@@ -41,7 +41,7 @@
             {% if item and item.image %}{% set pimg = image_url(item.image, w=700, q=85, f='auto') %}{% elif product.main_image and product.main_image.image %}{% set pimg = image_url(product.main_image.image.large, w=700, q=85, f='auto') %}{% elif product.images and product.images | length > 0 %}{% set pimg = image_url(product.images[0].image.full_size, w=700, q=85, f='auto') %}{% else %}{% set pimg = 'images/product-img.svg' | asset_url %}{% endif %}
             <a
               href="{{ url_for('product_details', slug=product.slug) }}"
-              class="sg-orbit__item"
+              class="sg-orbit__item{% if not (item and item.image) %} is-photo{% endif %}"
               data-sg-item
               data-color="{{ item.color if item and item.color else '#3a2f25' }}"
               data-word="{{ (item.label if item and item.label else product.name) | upper }}"
@@ -161,7 +161,7 @@
         <div class="sg-noir__wrap theme-container">
           <a
             href="{{ url_for('product_details', slug=product.slug) }}"
-            class="sg-noir__bottle"
+            class="sg-noir__bottle{% if not (item and item.image) %} is-photo{% endif %}"
             style="--sg-mask: url('{{ img }}')"
             aria-label="{{ product.name }}"
           >
@@ -199,7 +199,9 @@
                   role="tablist"
                 >
                   {% for key, label in tiers %}
-                    {% if notes | selectattr('tier', 'equalto', key) | list %}
+                    {% set tier_ns = namespace(has=false) %}
+                    {% for n in notes if (n.tier or 'top') == key and n.name %}{% set tier_ns.has = true %}{% endfor %}
+                    {% if tier_ns.has %}
                       <button
                         type="button"
                         role="tab"
@@ -217,7 +219,7 @@
                     role="tabpanel"
                     hidden
                   >
-                    {% for n in notes if n.tier == key and n.name %}
+                    {% for n in notes if (n.tier or 'top') == key and n.name %}
                       <div class="sg-notes__bar">
                         <span>{{ n.name }}</span><s style="--v: {{ n.value | default(60) }}%"></s><b>{{ n.value | default(60) }}%</b>
                       </div>
@@ -304,7 +306,7 @@
             {% if item and item.image %}{% set pimg = image_url(item.image, w=600, q=85, f='auto') %}{% elif product.main_image and product.main_image.image %}{% set pimg = image_url(product.main_image.image.large, w=600, q=85, f='auto') %}{% elif product.images and product.images | length > 0 %}{% set pimg = image_url(product.images[0].image.full_size, w=600, q=85, f='auto') %}{% else %}{% set pimg = 'images/product-img.svg' | asset_url %}{% endif %}
             <a
               href="{{ url_for('product_details', slug=product.slug) }}"
-              class="sg-card"
+              class="sg-card{% if not (item and item.image) %} is-photo{% endif %}"
               data-sg-card
               style="--sg-c: {{ item.color if item and item.color else '#2c2620' }}; --sg-tilt: {{ '1.5deg' if loop.index is even else '-1.5deg' }};"
               draggable="false"

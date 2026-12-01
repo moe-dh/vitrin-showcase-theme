@@ -30,7 +30,9 @@ function initOrbit(root) {
   const cta = root.querySelector("[data-sg-cta]");
   const n = items.length;
   if (!stage || !n) return;
-  const step = (Math.PI * 2) / n;
+  // at most 7 positions around the ring; the rest wait behind
+  const slots = Math.max(n, 5) > 7 ? 7 : Math.max(n, 5);
+  const step = (Math.PI * 2) / slots;
   let cur = 0;
   let timer = null;
 
@@ -40,13 +42,17 @@ function initOrbit(root) {
     const R = radius();
     const dir = isRtl(stage) ? -1 : 1;
     items.forEach((el, i) => {
-      const th = (i - cur) * step;
+      let d = (((i - cur) % n) + n) % n;
+      if (d > n / 2) d -= n;
+      const th = d * step;
+      const hidden = Math.abs(d) > 2;
       const z = Math.cos(th);
       const x = Math.sin(th) * R * dir;
       const s = 0.4 + 0.6 * ((z + 1) / 2) ** 1.6;
       el.style.transform = `translate3d(${x}px, ${(1 - z) * -20}px, 0) scale(${s})`;
       el.style.zIndex = String(Math.round(z * 10) + 10);
-      el.style.opacity = z < -0.3 ? "0.3" : "1";
+      el.style.opacity = hidden ? "0" : z < -0.3 ? "0.3" : "1";
+      el.style.pointerEvents = hidden ? "none" : "";
     });
   }
 

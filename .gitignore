@@ -50,3 +50,5 @@ __pycache__/
 # local preview harness output
 /dev/out/
 /dev/fixtures/
+/dev/fixtures/cut/
+/dev/fixtures/cut-store/
