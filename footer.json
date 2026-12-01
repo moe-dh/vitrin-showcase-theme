@@ -1,0 +1,16 @@
+{
+  "ar": {
+    "statement_style": "dark",
+    "statement_kicker": "من الورشة إلى بابك",
+    "statement_title": "قطعة واحدة تكفي",
+    "statement_accent": "لتُعرف بها.",
+    "statement_button_text": "تسوّق المجموعة"
+  },
+  "en": {
+    "statement_style": "dark",
+    "statement_kicker": "From our atelier to your door",
+    "statement_title": "One piece is enough",
+    "statement_accent": "to be remembered.",
+    "statement_button_text": "Shop the collection"
+  }
+}

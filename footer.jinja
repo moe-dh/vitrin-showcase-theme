@@ -1,10 +1,53 @@
+{% set ft_style = settings.statement_style | default('dark') %}
+{# Unset (none) fields fall back to the theme's default copy; an emptied field hides that part #}
+{% set ft_kicker = settings.statement_kicker if settings.statement_kicker is not none and settings.statement_kicker is defined else _('From our atelier to your door') %}
+{% set ft_title = settings.statement_title if settings.statement_title is not none and settings.statement_title is defined else _('One piece is enough') %}
+{% set ft_accent = settings.statement_accent if settings.statement_accent is not none and settings.statement_accent is defined else _('to be remembered.') %}
+{% set ft_button = settings.statement_button_text if settings.statement_button_text is not none and settings.statement_button_text is defined else _('Shop the collection') %}
 <footer
   id="footer"
-  class="bg-secondary px-4 py-8 md:px-16 md:py-16"
+  class="ax-footer ax-footer--{{ ft_style }} px-4 pb-8 pt-12 md:px-10 md:pb-10 md:pt-20"
 >
   <div class="theme-container">
-    <div class="grid grid-cols-1 gap-8 md:grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
-      <div class="space-y-4">
+    {% if ft_title and ft_title | trim %}
+      <div class="ax-footer__statement">
+        <div>
+          {% if ft_kicker and ft_kicker | trim %}
+            <p class="ax-kicker">{{ ft_kicker }}</p>
+          {% endif %}
+          <p class="ax-footer__title">
+            {{ ft_title }}
+            {% if ft_accent and ft_accent | trim %}
+              <span class="ax-script">{{ ft_accent }}</span>
+            {% endif %}
+          </p>
+        </div>
+        {% if ft_button and ft_button | trim %}
+          <a
+            href="{{ settings.statement_button_url or url_for('list_products') }}"
+            class="ax-pill-btn"
+            >{{ ft_button }}
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+              class="ltr:rotate-180"
+            >
+              <path
+                d="M15 6l-6 6 6 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              /></svg
+          ></a>
+        {% endif %}
+      </div>
+    {% endif %}
+    <div class="ax-footer__grid grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.4fr_repeat(auto-fit,minmax(160px,1fr))]">
+      <div class="ax-footer__brand col-span-2 space-y-4 md:col-span-1">
         {% if settings.logo_logo_desktop or settings.logo_logo_mobile %}
           <img
             width="106"
@@ -175,6 +218,59 @@
           </a>
         {% endif %}
       </div>
+      {% set has_groups = (settings.link_groups_items or []) | rejectattr('hide') | selectattr('links') | list | length > 0 %}
+      {% if not has_groups %}
+        {# Sensible columns until the merchant adds footer menus in the theme editor #}
+        {% set menu_items = (store.settings.menus.main_menu.items or [])[:6] %}
+        {% if menu_items %}
+          <div>
+            <h3 class="text-foreground text-sm font-medium">{{ _('Shop') }}</h3>
+            <ul
+              role="list"
+              class="mt-4"
+            >
+              {% for item in menu_items %}
+                <li class="py-2">
+                  <a
+                    href="{{ item.url | localized_url if item.resource_type != 'url' else item.url }}"
+                    class="text-foreground text-sm"
+                    >{{ item.label }}</a
+                  >
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+        <div>
+          <h3 class="text-foreground text-sm font-medium">{{ _('Help') }}</h3>
+          <ul
+            role="list"
+            class="mt-4"
+          >
+            <li class="py-2">
+              <a
+                href="{{ url_for('list_products') }}"
+                class="text-foreground text-sm"
+                >{{ _('All Products') }}</a
+              >
+            </li>
+            <li class="py-2">
+              <a
+                href="/shipping-and-payment"
+                class="text-foreground text-sm"
+                >{{ _('Shipping and payment') }}</a
+              >
+            </li>
+            <li class="py-2">
+              <a
+                href="{{ url_for('cart_page') }}"
+                class="text-foreground text-sm"
+                >{{ _('Cart') }}</a
+              >
+            </li>
+          </ul>
+        </div>
+      {% endif %}
       {% for group in settings.link_groups_items or [] %}
         {% if not group.hide and group.links %}
           <div>
@@ -305,7 +401,7 @@
       </div>
       {% endif %}
     </div>
-    <div class="border-border-light mt-6 border-t pt-6">
+    <div class="ax-footer__bottom mt-12 pt-6">
       <div class="flex flex-col items-center justify-between space-y-4 lg:flex-row lg:space-y-0">
         <div class="text-foreground text-sm">
           <span>{{ store.settings.branding.copyrights | safe }}</span>

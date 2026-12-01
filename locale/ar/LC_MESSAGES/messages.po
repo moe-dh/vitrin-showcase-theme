@@ -1207,3 +1207,27 @@ msgstr "فضلاً اختر %s"
 
 msgid "This combination is unavailable"
 msgstr "هذا الاختيار غير متوفر حالياً"
+
+msgid "Search results"
+msgstr "نتائج البحث"
+
+msgid "Shop"
+msgstr "تسوّق"
+
+msgid "Help"
+msgstr "المساعدة"
+
+msgid "Shipping and payment"
+msgstr "الشحن والدفع"
+
+msgid "From our atelier to your door"
+msgstr "من الورشة إلى بابك"
+
+msgid "One piece is enough"
+msgstr "قطعة واحدة تكفي"
+
+msgid "to be remembered."
+msgstr "لتُعرف بها."
+
+msgid "Shop the collection"
+msgstr "تسوّق المجموعة"

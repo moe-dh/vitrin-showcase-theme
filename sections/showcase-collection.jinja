@@ -73,6 +73,13 @@
                   decoding="async"
                 />
               </span>
+              <span
+                class="scol__top"
+                aria-hidden="true"
+              >
+                <span>{{ card.label if card and card.label else '' }}</span>
+                <span>{{ '%02d' | format(loop.index) }}</span>
+              </span>
               <span class="scol__info">
                 <span class="scol__name">{{ product.name }}</span>
                 {% if settings.show_price %}

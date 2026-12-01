@@ -1,0 +1,483 @@
+/* ==========================================================================
+   Atelier skin — one design language for every page
+   Colors/fonts come from theme settings (layout.jinja): --background, --foreground,
+   --primary, --secondary, --accent, --border, --radius, --font-family, --font-accent
+   ========================================================================== */
+
+.ax {
+  background: var(--background);
+  color: var(--foreground);
+  --ax-ink: var(--foreground);
+  --ax-panel: color-mix(in srgb, var(--foreground) 92%, var(--accent));
+  --ax-soft: color-mix(in srgb, var(--secondary) 70%, var(--background));
+  --ax-r-lg: calc(var(--radius) * 1.6);
+  --ax-r-md: var(--radius);
+  letter-spacing: 0;
+}
+
+.ax h1,
+.ax h2,
+.ax h3 {
+  letter-spacing: -0.01em;
+}
+
+/* shared atoms */
+.ax-kicker {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.ax-script {
+  font-family: var(--font-accent);
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: 0;
+}
+
+.ax-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+.ax-pill-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* buttons & inputs everywhere: pill shaped, softer */
+.ax .btn {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.ax .btn-outlined {
+  border-color: color-mix(in srgb, var(--foreground) 22%, transparent);
+  background: transparent;
+}
+
+.ax .btn-outlined:hover {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.ax input[type="text"],
+.ax input[type="email"],
+.ax input[type="tel"],
+.ax input[type="search"],
+.ax input[type="number"],
+.ax textarea,
+.ax select {
+  border-radius: calc(var(--radius) * 0.8);
+}
+
+.ax .badge {
+  border-radius: 999px;
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+.ax-header-wrap {
+  background: color-mix(in srgb, var(--background) 86%, transparent);
+  backdrop-filter: saturate(1.2) blur(14px);
+  -webkit-backdrop-filter: saturate(1.2) blur(14px);
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+
+.ax-header__bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 64px;
+}
+
+@media (min-width: 1024px) {
+  .ax-header__bar {
+    min-height: 76px;
+  }
+}
+
+.ax-header__start {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-self: start;
+}
+
+.ax-header__logo img {
+  max-height: 44px;
+}
+
+.ax-header__nav {
+  justify-self: center;
+}
+
+.ax-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  justify-self: end;
+}
+
+.ax-header__actions > li > a,
+.ax-header__actions > li > button,
+.ax-header__actions button.flex {
+  border-radius: 999px;
+  transition: background-color 150ms ease;
+}
+
+.ax-header__actions > li > a:hover,
+.ax-header__actions > li > button:hover {
+  background: var(--secondary);
+}
+
+.ax-nav > li > a,
+.ax-nav > li > div > button,
+.ax-nav > li > el-dropdown > button,
+.ax-nav button.text-foreground,
+.ax-nav a.text-foreground {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: background-color 150ms ease;
+}
+
+.ax-nav a.text-foreground:hover,
+.ax-nav button.text-foreground:hover {
+  background: var(--secondary);
+}
+
+.ax-badge {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* announcement bar: thin, calm */
+.ax [data-announcement-bar] {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+/* --------------------------------------------------------------------------
+   Page hero (category / all products / search)
+   -------------------------------------------------------------------------- */
+.ax-pagehero__panel {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  min-height: 180px;
+  padding: 28px 24px;
+  border-radius: var(--ax-r-lg);
+  background:
+    radial-gradient(70% 90% at 85% 10%, color-mix(in srgb, var(--accent) 35%, transparent), transparent 70%),
+    var(--ax-panel);
+  color: var(--background);
+  isolation: isolate;
+}
+
+@media (min-width: 768px) {
+  .ax-pagehero__panel {
+    min-height: 260px;
+    padding: 48px;
+  }
+}
+
+.ax-pagehero__img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+}
+
+.ax-pagehero__panel.has-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, rgb(0 0 0 / 0.55), transparent 70%);
+}
+
+.ax-pagehero__body {
+  max-width: 44rem;
+}
+
+.ax-pagehero .ax-kicker {
+  color: color-mix(in srgb, var(--background) 70%, transparent);
+}
+
+.ax-pagehero__title {
+  margin: 0;
+  font-size: clamp(30px, 5vw, 60px);
+  font-weight: 800;
+  line-height: 1.05;
+  color: var(--background);
+}
+
+.ax-pagehero__desc {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: color-mix(in srgb, var(--background) 80%, transparent);
+}
+
+/* breadcrumb: quieter */
+.ax nav[aria-label="Breadcrumb"],
+.ax nav[aria-label="breadcrumb"] {
+  font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Product card (grids, carousels, search)
+   -------------------------------------------------------------------------- */
+.ax-card {
+  gap: 12px !important;
+}
+
+.ax-card > a:first-child {
+  border-radius: var(--ax-r-lg) !important;
+  background: var(--ax-soft);
+  isolation: isolate;
+}
+
+.ax-card > a:first-child img {
+  transition: transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ax-card:hover > a:first-child img {
+  transform: scale(1.045);
+}
+
+.ax-card h3 {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  line-height: 1.4;
+}
+
+.ax-card h3 a {
+  text-decoration: none;
+}
+
+.ax-card .btn {
+  height: 42px;
+  min-height: 42px;
+  font-size: 13px;
+}
+
+/* listing toolbar */
+.ax #products-content > .flex.flex-col.gap-4:first-child,
+.ax .products-header {
+  padding-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Product page
+   -------------------------------------------------------------------------- */
+.ax .product-gallery,
+.ax .product-gallery-column .product-gallery__container img {
+  border-radius: var(--ax-r-lg);
+}
+
+.ax .product-gallery {
+  background: var(--ax-soft);
+}
+
+.ax .product-details-column h1 {
+  font-size: clamp(26px, 3vw, 40px) !important;
+  font-weight: 800 !important;
+  line-height: 1.15;
+}
+
+.ax [data-product-price] {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.ax .product-options__item {
+  border-radius: 999px;
+}
+
+.ax #product-form [data-in-stock] .btn,
+.ax #product-form [data-out-of-stock] .btn {
+  height: 54px;
+  font-size: 15px;
+}
+
+.ax #product-main-section {
+  gap: 32px;
+}
+
+@media (min-width: 1024px) {
+  .ax #product-main-section {
+    gap: 56px;
+  }
+}
+
+/* product description accordion */
+.ax [data-disclosure],
+.ax el-disclosure {
+  border-radius: var(--ax-r-md);
+}
+
+/* --------------------------------------------------------------------------
+   Cart
+   -------------------------------------------------------------------------- */
+.ax [data-cart-products-list] > * {
+  border-radius: var(--ax-r-md);
+}
+
+.ax [data-template="cart_page"] h1,
+body[data-template="cart_page"].ax h1 {
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 800;
+}
+
+body[data-template="cart_page"].ax aside,
+body[data-template="cart_page"].ax [data-cart-totals] {
+  border-radius: var(--ax-r-lg);
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.ax-footer {
+  margin-top: 64px;
+  border-radius: var(--ax-r-lg) var(--ax-r-lg) 0 0;
+}
+
+.ax-footer--dark {
+  --footer-fg: var(--background);
+  background: var(--ax-panel);
+  color: var(--footer-fg);
+}
+
+.ax-footer--light {
+  --footer-fg: var(--foreground);
+  background: var(--secondary);
+  color: var(--footer-fg);
+}
+
+.ax-footer .text-foreground,
+.ax-footer h2,
+.ax-footer h3,
+.ax-footer a {
+  color: var(--footer-fg) !important;
+}
+
+.ax-footer h3 {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.ax-footer ul a {
+  opacity: 0.85;
+  text-decoration: none !important;
+}
+
+.ax-footer ul a:hover {
+  opacity: 1;
+}
+
+.ax-footer__statement {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 40px;
+  margin-bottom: 48px;
+  border-bottom: 1px solid color-mix(in srgb, var(--footer-fg) 15%, transparent);
+}
+
+.ax-footer__statement .ax-kicker {
+  color: color-mix(in srgb, var(--footer-fg) 60%, transparent);
+}
+
+.ax-footer__title {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(34px, 5.4vw, 72px);
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.ax-footer__title .ax-script {
+  display: block;
+  font-size: 0.85em;
+}
+
+.ax-footer--light .ax-pill-btn {
+  background: var(--foreground);
+  color: var(--background) !important;
+}
+
+.ax-footer--dark .ax-pill-btn {
+  color: var(--foreground) !important;
+}
+
+.ax-footer__brand img {
+  max-height: 56px;
+  width: auto;
+}
+
+.ax-footer--dark .ax-footer__brand img {
+  /* logos are usually drawn for light backgrounds: give them a soft chip */
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--background);
+}
+
+.ax-footer__bottom {
+  border-top: 1px solid color-mix(in srgb, var(--footer-fg) 15%, transparent);
+}
+
+.ax-footer__bottom img {
+  background: #fff;
+  border-radius: 6px;
+  padding: 2px 4px;
+}
+
+/* Zid's "made by" line is injected with inline colors: keep it legible on dark */
+.ax-footer--dark .ax-footer__bottom p {
+  color: color-mix(in srgb, var(--footer-fg) 70%, transparent) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ax-card > a:first-child img,
+  .ax-pill-btn {
+    transition: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .ax-footer__grid {
+    grid-template-columns: minmax(0, 1.6fr) repeat(auto-fit, minmax(150px, 1fr)) !important;
+  }
+  .ax-footer__brand {
+    grid-column: auto !important;
+  }
+}

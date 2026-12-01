@@ -3,6 +3,9 @@
 {% block title %}{{ store.name }} – {{ _('All Products') }}{% endblock %}
 
 {% block content %}
+  {% with title=(_('Search results') if session.query_params.get('search') else _('All Products')), description=(session.query_params.get('search') if session.query_params.get('search') else none), image=none %}
+    {% include 'components/categories/category-hero.jinja' %}
+  {% endwith %}
   {# Breadcrumb Section #}
   <section class="px-4 py-6 md:px-16">
     <div class="theme-container">

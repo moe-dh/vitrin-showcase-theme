@@ -75,6 +75,71 @@
       ]
     },
     {
+      "id": "all_chip_text",
+      "type": "text",
+      "label": {
+        "ar": "نص زر «الكل» (اتركه فاضي لإخفائه)",
+        "en": "“All” button text (empty hides it)"
+      },
+      "default": ""
+    },
+    {
+      "id": "chips",
+      "type": "list",
+      "label": {
+        "ar": "أزرار التصنيفات فوق الهيرو",
+        "en": "Category buttons on top"
+      },
+      "max_items": 6,
+      "settings": [
+        {
+          "id": "category",
+          "type": "category",
+          "label": {
+            "ar": "التصنيف",
+            "en": "Category"
+          }
+        },
+        {
+          "id": "text",
+          "type": "text",
+          "label": {
+            "ar": "النص (اختياري)",
+            "en": "Text (optional)"
+          },
+          "info": {
+            "ar": "إذا تركته فاضي يظهر اسم التصنيف.",
+            "en": "Empty = category name."
+          }
+        }
+      ]
+    },
+    {
+      "id": "layout",
+      "type": "select",
+      "label": {
+        "ar": "شكل الهيرو",
+        "en": "Hero frame"
+      },
+      "options": [
+        {
+          "value": "inset",
+          "label": {
+            "ar": "إطار بحواف دائرية",
+            "en": "Rounded frame"
+          }
+        },
+        {
+          "value": "full",
+          "label": {
+            "ar": "عرض كامل",
+            "en": "Full width"
+          }
+        }
+      ],
+      "default": "inset"
+    },
+    {
       "id": "eyebrow",
       "type": "text",
       "label": {

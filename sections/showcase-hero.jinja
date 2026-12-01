@@ -16,13 +16,44 @@
 
   <section
     section-id="{{ sectionId }}"
-    class="sh sh--{{ settings.image_style | default('card') }}"
+    class="sh sh--{{ settings.image_style | default('card') }} sh--{{ settings.layout | default('inset') }}"
     data-showcase-hero
     data-autoplay="{{ settings.autoplay_delay | default(5000) if settings.autoplay_enabled else 0 }}"
     aria-roledescription="carousel"
     aria-label="{{ settings.eyebrow or _('Featured products') }}"
     style="--sh-bg: {{ first_bg }}; --sh-fg: {{ settings.text_color | default('#FFFFFF') }}; --sh-side: {{ (settings.side_scale | default(50)) / 100 }}; --sh-h-desktop: {{ settings.height_desktop | default(640) }}px; --sh-h-mobile: {{ settings.height_mobile | default(560) }}px; --sh-big-opacity: {{ (settings.big_text_opacity | default(14)) / 100 }};"
   >
+    {% set chips = (settings.chips or []) | selectattr('category') | list %}
+    {% set all_text = settings.all_chip_text | default('') | trim %}
+    {% if chips or all_text %}
+      <nav
+        class="sh__chips"
+        aria-label="{{ _('Categories') }}"
+      >
+        {% if all_text %}
+          <a
+            href="{{ url_for('list_products') }}"
+            class="sh__chip is-active"
+            >{{ all_text }}</a
+          >
+        {% endif %}
+        {% for chip in chips %}
+          {% set cat = chip.category %}
+          {% if cat and cat.id %}
+            <a
+              href="{{ url_for('category_details', category_id=cat.id, slug=cat.slug) }}"
+              class="sh__chip{% if loop.first and not all_text %} is-active{% endif %}"
+              >{{ chip.text if chip.text and chip.text | trim else cat.name }}</a
+            >
+          {% endif %}
+        {% endfor %}
+      </nav>
+    {% endif %}
+    <span
+      class="sh__scroll"
+      aria-hidden="true"
+      >SCROLL</span
+    >
     {% if settings.show_big_text %}
       <div class="sh__bigtext" aria-hidden="true">
         {% for product in products %}

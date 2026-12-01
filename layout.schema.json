@@ -132,8 +132,22 @@
             "ar": "نوع الخط",
             "en": "Font Family"
           },
-          "default": "IBM+Plex+Sans+Arabic",
+          "default": "Alexandria",
           "options": [
+            {
+              "value": "Readex+Pro",
+              "label": {
+                "ar": "ريدكس برو",
+                "en": "Readex Pro"
+              }
+            },
+            {
+              "value": "Alexandria",
+              "label": {
+                "ar": "ألكسندريا",
+                "en": "Alexandria"
+              }
+            },
             {
               "label": {
                 "ar": "IBM Arabic",
@@ -191,6 +205,42 @@
               "value": "Mada"
             }
           ]
+        },
+        {
+          "id": "accent",
+          "type": "select",
+          "label": {
+            "ar": "خط الكلمات المميّزة (المزخرف)",
+            "en": "Accent (script) font"
+          },
+          "info": {
+            "ar": "يُستخدم للكلمة الذهبية في العناوين مثل «صمّمها بحروفك».",
+            "en": "Used for the gold word in headings."
+          },
+          "options": [
+            {
+              "value": "Aref+Ruqaa",
+              "label": {
+                "ar": "رقعة",
+                "en": "Ruqaa"
+              }
+            },
+            {
+              "value": "Amiri",
+              "label": {
+                "ar": "أميري",
+                "en": "Amiri"
+              }
+            },
+            {
+              "value": "none",
+              "label": {
+                "ar": "نفس الخط الأساسي",
+                "en": "Same as main font"
+              }
+            }
+          ],
+          "default": "Aref+Ruqaa"
         }
       ]
     },
@@ -209,7 +259,7 @@
             "ar": "اللون الأساسي",
             "en": "Primary Color"
           },
-          "default": "#0B0A09"
+          "default": "#1C1A17"
         },
         {
           "id": "primary_foreground",
@@ -218,7 +268,7 @@
             "ar": "نص اللون الأساسي",
             "en": "Primary Text Color"
           },
-          "default": "#FFFFFF"
+          "default": "#F6F1E9"
         },
         {
           "id": "secondary",
@@ -227,7 +277,7 @@
             "ar": "لون السطح",
             "en": "Surface Color"
           },
-          "default": "#F6F5F4"
+          "default": "#EAE2D6"
         },
         {
           "id": "accent",
@@ -236,7 +286,7 @@
             "ar": "لون التمييز",
             "en": "Accent Color"
           },
-          "default": "#A89C90"
+          "default": "#A8834A"
         },
         {
           "id": "background",
@@ -245,7 +295,7 @@
             "ar": "خلفية الصفحة",
             "en": "Page Background"
           },
-          "default": "#FFFFFF"
+          "default": "#F4EFE7"
         },
         {
           "id": "foreground",
@@ -254,7 +304,7 @@
             "ar": "لون النص",
             "en": "Text Color"
           },
-          "default": "#0B0A09"
+          "default": "#1C1A17"
         },
         {
           "id": "muted",
@@ -263,7 +313,7 @@
             "ar": "لون النص الثانوي",
             "en": "Muted Text Color"
           },
-          "default": "#545352"
+          "default": "#5E5850"
         },
         {
           "id": "border",
@@ -272,7 +322,7 @@
             "ar": "لون الحدود",
             "en": "Border Color"
           },
-          "default": "#B5B5B5"
+          "default": "#D9CFBF"
         },
         {
           "id": "input",
@@ -281,7 +331,7 @@
             "ar": "لون حدود الإدخال",
             "en": "Input Border Color"
           },
-          "default": "#545352"
+          "default": "#5E5850"
         },
         {
           "id": "ring",
@@ -290,7 +340,7 @@
             "ar": "لون حلقة التركيز",
             "en": "Focus Ring Color"
           },
-          "default": "#0B0A09"
+          "default": "#1C1A17"
         },
         {
           "id": "radius",
@@ -300,10 +350,10 @@
             "en": "Border Radius"
           },
           "min": 0,
-          "max": 16,
+          "max": 24,
           "step": 1,
           "unit": "px",
-          "default": 4
+          "default": 14
         }
       ]
     },

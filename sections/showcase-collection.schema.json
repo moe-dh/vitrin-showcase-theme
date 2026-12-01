@@ -85,6 +85,14 @@
       "max_items": 9,
       "settings": [
         {
+          "id": "label",
+          "type": "text",
+          "label": {
+            "ar": "عنوان صغير أعلى البطاقة (مثل OUD)",
+            "en": "Small top label (e.g. OUD)"
+          }
+        },
+        {
           "id": "color",
           "type": "color",
           "label": {

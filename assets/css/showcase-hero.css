@@ -337,3 +337,74 @@
     animation: none;
   }
 }
+
+/* ---------- Inset frame (default): rounded panel with page margins ---------- */
+.sh--inset {
+  margin: 12px 12px 0;
+  border-radius: calc(var(--radius, 14px) * 1.6);
+}
+
+@media (min-width: 768px) {
+  .sh--inset {
+    margin: 20px 40px 0;
+  }
+}
+
+.sh__chips {
+  position: absolute;
+  top: 16px;
+  inset-inline-start: 16px;
+  z-index: 20;
+  display: flex;
+  gap: 6px;
+  max-width: calc(100% - 32px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sh__chips::-webkit-scrollbar {
+  display: none;
+}
+
+.sh__chip {
+  flex: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  font-size: 12px;
+  white-space: nowrap;
+  color: inherit;
+  transition: background-color 200ms ease;
+}
+
+.sh__chip:hover,
+.sh__chip.is-active {
+  background: var(--sh-fg, #fff);
+  color: var(--sh-bg, #000);
+  border-color: transparent;
+}
+
+.sh__scroll {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+@media (max-width: 767px) {
+  .sh__scroll {
+    display: none;
+  }
+}
+
+.sh__title {
+  font-weight: 800;
+}
+
+.sh__bigword {
+  font-weight: 900;
+}

@@ -1,19 +1,19 @@
-<div class="sticky top-0 z-50">
+<div class="ax-header-wrap sticky top-0 z-50">
   {% include 'components/header-announcement-bar.jinja' %}
-  <header class="bg-secondary border-border-light border-b px-4 py-3 md:px-16 md:py-4">
-    <nav class="theme-container relative flex items-center justify-between">
-      {% include 'components/header/mobile-drawer.jinja' %}
-      <div class="flex items-center gap-8">
+  <header class="ax-header px-4 md:px-10">
+    <nav class="ax-header__bar theme-container relative">
+      <div class="ax-header__start">
+        {% include 'components/header/mobile-drawer.jinja' %}
         <a
-          href="/"
-          class="shrink-0"
+          href="{{ url_for('home') }}"
+          class="ax-header__logo shrink-0"
           aria-label="{{ _('Home') }}"
         >
           {% include 'components/header/logo.jinja' %}
         </a>
-        {% include 'components/header/main-nav.jinja' %}
       </div>
-      <ul class="flex items-center gap-1">
+      <div class="ax-header__nav">{% include 'components/header/main-nav.jinja' %}</div>
+      <ul class="ax-header__actions">
         <li>{% include 'components/header/search.jinja' %}</li>
         {% include 'components/header/region-selector.jinja' %}
         <li class="hidden lg:block">
@@ -84,7 +84,7 @@
             <span
               data-cart-badge
               hidden
-              class="bg-destructive text-primary-foreground absolute -top-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full text-[10px] leading-none"
+              class="ax-badge absolute -top-0.5 -end-0.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[10px] leading-none"
             >
               0
             </span>

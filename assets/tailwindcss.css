@@ -19,6 +19,7 @@
 @import "./css/showcase-hero.css";
 @import "./css/showcase-collection.css";
 @import "./css/customizer.css";
+@import "./css/atelier.css";
 @plugin "@tailwindcss/typography";
 
 @theme inline {

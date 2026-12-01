@@ -219,7 +219,7 @@
 {% endmacro %}
 
 {# Main Navigation #}
-<ul class="hidden items-center gap-6 lg:flex">
+<ul class="ax-nav hidden items-center gap-1 lg:flex">
   {# Render visible items #}
   {% for menu in visible_items %}
     <li>{{ render_menu_item(menu, loop.index) }}</li>

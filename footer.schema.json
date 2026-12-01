@@ -6,6 +6,85 @@
   },
   "groups": [
     {
+      "id": "statement",
+      "icon": "fa fa-quote-right",
+      "name": {
+        "ar": "رأس الفوتر",
+        "en": "Footer statement"
+      },
+      "settings": [
+        {
+          "id": "style",
+          "type": "select",
+          "label": {
+            "ar": "لون الفوتر",
+            "en": "Footer style"
+          },
+          "options": [
+            {
+              "value": "dark",
+              "label": {
+                "ar": "داكن",
+                "en": "Dark"
+              }
+            },
+            {
+              "value": "light",
+              "label": {
+                "ar": "فاتح",
+                "en": "Light"
+              }
+            }
+          ],
+          "default": "dark"
+        },
+        {
+          "id": "kicker",
+          "type": "text",
+          "label": {
+            "ar": "عنوان صغير",
+            "en": "Small label"
+          },
+          "default": "من الورشة إلى بابك"
+        },
+        {
+          "id": "title",
+          "type": "text",
+          "label": {
+            "ar": "الجملة الكبيرة",
+            "en": "Large statement"
+          },
+          "default": "قطعة واحدة تكفي"
+        },
+        {
+          "id": "accent",
+          "type": "text",
+          "label": {
+            "ar": "كلمة مميّزة (بالخط المزخرف)",
+            "en": "Accent words (script font)"
+          },
+          "default": "لتُعرف بها."
+        },
+        {
+          "id": "button_text",
+          "type": "text",
+          "label": {
+            "ar": "نص الزر",
+            "en": "Button text"
+          },
+          "default": "تسوّق المجموعة"
+        },
+        {
+          "id": "button_url",
+          "type": "url",
+          "label": {
+            "ar": "رابط الزر",
+            "en": "Button link"
+          }
+        }
+      ]
+    },
+    {
       "id": "logo",
       "icon": "fa fa-image",
       "name": {
