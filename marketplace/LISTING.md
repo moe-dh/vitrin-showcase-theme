@@ -5,7 +5,7 @@
 - **English:** Atelier — Perfume & Oud Theme
 
 ## الوصف القصير (حتى 100 حرف)
-- **عربي:** ثيم مخصص لمتاجر العطور والعود: ٣ أساليب، مؤثرات حية، وهرم العطر، ويرتّب نفسه حسب نوع متجرك.
+- **عربي:** ثيم للعطور والعود: ٣ أساليب، واختبار «اكتشف عطرك»، ونظرة سريعة، ومقارنة، ويرتّب نفسه.
 - **English:** Built for perfume & oud stores: 3 styles, live effects, a scent pyramid, and it sets itself up.
 
 ## الوصف الكامل (عربي)
@@ -22,8 +22,15 @@
 
 **صمّمها بنفسك:** عميلك يلوّن القطعة ويختار الحجم ويكتب نقشه، ويشوف النتيجة مباشرة. وكل اختيار مربوط بخيارات المنتج الحقيقية وبالسلة.
 
+**أدوات تبيع عنك:**
+- **النظرة السريعة:** المنتج ينفتح في نافذة، والعميل باقٍ في مكانه.
+- **اكتشف عطرك:** اختبار ٣ أسئلة يقترح ٣ عطور من متجرك.
+- **المقارنة:** حتى ٣ منتجات جنب بعض مع هرم العطر.
+- **يكمل معه، وشاهدته مؤخراً، وشارات الثقة، وشريط سفلي للجوال.**
+- **أقسام:** القصص، وتسوّق اللوك، ودليل الهدايا، وأكواد الخصم، وقصتنا والأسئلة، وواجهة جاهزة كاملة من قسم واحد.
+
 **سريع وآمن:**
-- جافاسكربت الثيم حوالي ٢١ كيلوبايت مضغوطة، والصور تتحمّل وقت الحاجة.
+- الصور تتحمّل وقت الحاجة، وكل ميزة تنلغى إذا ما تحتاجها.
 - يحترم إعداد «تقليل الحركة» في جهاز العميل.
 - حماية من حقن الأكواد في التقييمات والبحث.
 - يدعم العربية والإنجليزية بالكامل.
@@ -38,7 +45,11 @@
   - **Orbit:** bold, with products revolving and colors shifting.
 - **Scent pyramid:** top, heart and base notes with animated bars, filled from product fields.
 - **Design it yourself:** shoppers recolor the piece, choose a size and add an engraving, all tied to real variants and the real cart.
-- **Fast and safe:** about 21 KB of JS (gzipped), lazy images, reduced-motion support, XSS-hardened reviews and search, full Arabic and English.
+- **Sells for you:** quick view, a 3-question scent finder, compare, goes-well-with, recently viewed, stories, shop the look, gift guide, coupons, mobile bottom bar.
+- **Fast and safe:** lazy images, reduced-motion support, XSS-hardened reviews and search, full Arabic and English.
+
+## صفحة تسويقية
+صفحة عرض بلقطات حقيقية من المتجر التجريبي: https://claude.ai/artifact/UY9Wm97DbanuZSunTnrPV5 (خاصة لين تشاركها).
 
 ## الوسوم المقترحة
 عطور، عود، بخور، هدايا، فاخر، داكن، تفاعلي، عربي

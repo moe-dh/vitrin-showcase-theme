@@ -15,7 +15,7 @@
           loading="lazy"
           class="axl__img"
         />
-        {% for product in settings.products.results[:8] %}
+        {% for product in settings.products.results[:(pts | length if pts else 8)] %}
           {% set pt = pts[loop.index0] if pts | length > loop.index0 else {'x': 20 + loop.index0 * 15, 'y': 50} %}
           <div
             class="axl__spot"
