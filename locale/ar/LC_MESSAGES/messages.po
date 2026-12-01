@@ -1282,3 +1282,6 @@ msgstr "ينتهي اليوم"
 
 msgid "Shop now"
 msgstr "تسوّق الآن"
+
+msgid "Quick view"
+msgstr "نظرة سريعة"

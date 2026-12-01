@@ -110,6 +110,7 @@
     data-kit="{{ store_kit }}"
     data-palette="{{ 'style' if settings.style_palette is not defined or settings.style_palette is none or settings.style_palette else 'own' }}"
     data-motion="{{ settings.style_motion or 'full' }}"
+    data-quick-open="{{ '0' if settings.product_card_quick_open == false else '1' }}"
   >
     {% include 'header.jinja' %}
     <main id="main">{% block content %}{% endblock %}</main>

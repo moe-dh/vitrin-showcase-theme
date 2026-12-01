@@ -421,6 +421,15 @@
       },
       "settings": [
         {
+          "id": "quick_open",
+          "type": "checkbox",
+          "label": {
+            "ar": "فتح المنتج في نافذة سريعة بدل الانتقال لصفحته",
+            "en": "Open products in a quick-view window instead of leaving the page"
+          },
+          "default": true
+        },
+        {
           "id": "columns_desktop",
           "type": "select",
           "label": {
