@@ -51,6 +51,9 @@
 ## صفحة تسويقية
 صفحة عرض بلقطات حقيقية من المتجر التجريبي: https://claude.ai/artifact/UY9Wm97DbanuZSunTnrPV5 (خاصة لين تشاركها).
 
+## منشور الإطلاق
+منشور انستقرام في Canva: https://canva.link/glwjhsmua1uur30 (معاينة: `marketplace/promo/instagram-launch-preview.png`).
+
 ## الوسوم المقترحة
 عطور، عود، بخور، هدايا، فاخر، داكن، تفاعلي، عربي
 
@@ -59,20 +62,17 @@
 - من ٣ إلى ٩ صور.
 - الكمبيوتر بنسبة ٤:٣، والجوال بنسبة ٩:١٦.
 
-**الجاهز في `marketplace/screenshots/`:** ٣٠ صورة.
-- **الكمبيوتر:** ١٤٤٠×١٠٨٠.
-- **الجوال:** ٧٢٠×١٢٨٠.
-- **التسمية:** `<نوع المتجر>-<desk|mob>-<الصفحة>.png`.
+**الجاهز للرفع في `marketplace/zid-listing/` (٩ صور، من المتجر التجريبي بشكله الحالي):**
+1. `01-desk-noir.png`: الواجهة بأسلوب عتمة (١٤٤٠×١٠٨٠، ٤:٣).
+2. `02-desk-orbit.png`: أسلوب مدار.
+3. `03-desk-finder.png`: اكتشف عطرك.
+4. `04-desk-quickview.png`: النظرة السريعة.
+5. `05-desk-compare.png`: المقارنة.
+6. `06-desk-product.png`: صفحة المنتج.
+7. `07-mob-stories.png`: القصص على الجوال (٧٢٠×١٢٨٠، ٩:١٦).
+8. `08-mob-noir.png`: عتمة على الجوال.
+9. `09-mob-product.png`: صفحة المنتج على الجوال.
 
-**المقترح للقائمة (٩):**
-1. `oud-desk-home-noir.png`
-2. `perfume-desk-home-orbit.png`
-3. `perfume-desk-home-gallery.png`
-4. `oud-desk-product.png`
-5. `gifts-desk-category.png`
-6. `oud-mob-home-noir.png`
-7. `perfume-mob-home-orbit.png`
-8. `perfume-mob-home-gallery.png`
-9. `oud-mob-product.png`
+> الصور القديمة في `marketplace/screenshots/` قديمة وفيها منتجات تغيّرت. لا ترفعها.
 
 > قبل النشر: الصور من متجر تجريبي فيه منتجات بعلامات تجارية لجهات أخرى. استبدل أي صورة يظهر فيها اسم علامة مو لك.
