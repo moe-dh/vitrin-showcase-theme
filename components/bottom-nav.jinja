@@ -1,5 +1,5 @@
 {# App-like bottom bar on phones (Theme settings → Conversion boosters). Hidden on the product page, which has its own sticky buy bar. #}
-{% if (settings.boost_bottom_nav is not defined or settings.boost_bottom_nav is none or settings.boost_bottom_nav) and session.template not in ['product_details'] %}
+{% if (settings.boost_bottom_nav is not defined or settings.boost_bottom_nav is none or settings.boost_bottom_nav) and session.template not in ['product_details', 'cart'] %}
   <nav
     class="ax-bnav"
     aria-label="{{ _('Quick links') }}"
