@@ -9,3 +9,5 @@ Replacement products (CC0, via Openverse; no attribution required, no brand show
 - `n-oils.webp`: "Perfume bottles", rawpixel, CC0.
 - `n-dawn.webp`: "Free colorful perfume wooden table", rawpixel, CC0 (one bottle cut out).
 Cut-outs made with `dev/cutout.py` (rembg, enclosed holes refilled), studio backdrop with `dev/studio.py`.
+
+Note: glass bottles cut out badly with rembg (frosted or cut bases), so the demo store keeps the original photos for those products; studio shots are kept only where the cut-out was clean.
