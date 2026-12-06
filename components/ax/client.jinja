@@ -4,7 +4,7 @@
 #}
 {% set on_recent = settings.boost_recent is not defined or settings.boost_recent is none or settings.boost_recent %}
 {% set on_compare = settings.product_card_compare is not defined or settings.product_card_compare is none or settings.product_card_compare %}
-{% if on_recent and session.template not in ['cart'] %}
+{% if on_recent and session.template not in ['cart', 'cart_page'] %}
   <section
     class="axrv px-4 py-10 md:px-10"
     data-ax-recent

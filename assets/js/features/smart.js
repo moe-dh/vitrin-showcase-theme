@@ -269,7 +269,7 @@ function initPopular() {
   }
   const cfg = sess.get(POP_KEY, null);
   if (!cfg || !cfg.items?.length || cfg.off) return;
-  if (document.body.dataset.template === "cart") return;
+  if (/^cart/.test(document.body.dataset.template || "")) return;
 
   let timer;
   const hide = () => {
