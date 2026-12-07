@@ -501,6 +501,24 @@
           "default": true
         },
         {
+          "id": "spotlight",
+          "type": "checkbox",
+          "label": {
+            "ar": "لوحة معاينة كبيرة بجانب المنتجات (الكمبيوتر)",
+            "en": "Large preview panel beside products (desktop)"
+          },
+          "default": true
+        },
+        {
+          "id": "corner_add",
+          "type": "checkbox",
+          "label": {
+            "ar": "زر إضافة للسلة في زاوية البطاقة",
+            "en": "Corner add-to-cart button on cards"
+          },
+          "default": true
+        },
+        {
           "id": "columns_desktop",
           "type": "select",
           "label": {

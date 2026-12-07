@@ -30,6 +30,9 @@
       >
         {% include 'components/products/products-header.jinja' %}
         {% if products.results %}
+          {% set spot_on = settings.product_card_spotlight is not defined or settings.product_card_spotlight is none or settings.product_card_spotlight %}
+          <div class="{{ 'ax-spot-wrap' if spot_on else '' }}">
+          {% if spot_on %}{% include 'components/products/spotlight.jinja' %}{% endif %}
           <div
             data-grid-root="true"
             data-grid="four"
@@ -38,6 +41,7 @@
             {% for product in products.results %}
               {% include 'components/products/product-card.jinja' %}
             {% endfor %}
+          </div>
           </div>
         {% else %}
           {# No results state #}

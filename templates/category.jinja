@@ -64,6 +64,9 @@
 
         {# Products Grid #}
         {% if products and products.results and products.results|length > 0 %}
+          {% set spot_on = settings.product_card_spotlight is not defined or settings.product_card_spotlight is none or settings.product_card_spotlight %}
+          <div class="{{ 'ax-spot-wrap' if spot_on else '' }}">
+          {% if spot_on %}{% include 'components/products/spotlight.jinja' %}{% endif %}
           <div
             data-grid-root="true"
             data-grid="four"
@@ -72,6 +75,7 @@
             {% for product in products.results %}
               {% include 'components/products/product-card.jinja' %}
             {% endfor %}
+          </div>
           </div>
 
           {# Pagination #}

@@ -26,6 +26,7 @@
 @import "./css/extras.css";
 @import "./css/extras2.css";
 @import "./css/header-fx.css";
+@import "./css/spotlight.css";
 @plugin "@tailwindcss/typography";
 
 @theme inline {

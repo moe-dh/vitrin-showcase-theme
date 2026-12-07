@@ -1,0 +1,28 @@
+{#
+  Spotlight panel beside a product grid (desktop only): shows a large view of the product the
+  shopper hovers. Filled from data-spot-* on each card; starts on the first product.
+  Usage: wrap the grid in <div class="ax-spot-wrap"> and include this before it.
+#}
+{% set sp = products.results[0] if products and products.results else none %}
+{% if sp %}
+  <aside class="ax-spot" data-ax-spot aria-label="{{ _('Preview') }}">
+    <div class="ax-spot__card">
+      <a class="ax-spot__media" data-spot-link href="{{ url_for('product_details', slug=sp.slug) }}">
+        <img
+          data-spot-img
+          src="{% if sp.images and sp.images|length > 1 %}{{ image_url(sp.images[1].image.full_size, w=900, q=85, f='auto') }}{% elif sp.main_image and sp.main_image.image %}{{ image_url(sp.main_image.image.large, w=900, q=85, f='auto') }}{% endif %}"
+          alt="{{ sp.name }}"
+          width="900"
+          height="1125"
+        />
+      </a>
+      <div class="ax-spot__body">
+        <p class="ax-spot__kicker">{{ _('Preview') }}</p>
+        <h2 class="ax-spot__name" data-spot-name>{{ sp.name }}</h2>
+        <p class="ax-spot__price" data-spot-price>{{ sp.formatted_sale_price or sp.formatted_price }}</p>
+        <p class="ax-spot__desc" data-spot-desc>{{ (sp.short_description or sp.description or '') | striptags | truncate(140) }}</p>
+        <a class="ax-spot__btn" data-spot-link href="{{ url_for('product_details', slug=sp.slug) }}">{{ _('Quick view') }}</a>
+      </div>
+    </div>
+  </aside>
+{% endif %}

@@ -15,6 +15,11 @@
 <div
   class="ax-card group relative flex h-full flex-col gap-4 group-data-[grid=list]/grid:grid group-data-[grid=list]/grid:grid-cols-2 group-data-[grid=list]/grid:grid-rows-[1fr_auto] group-data-[grid=list]/grid:gap-4 md:group-data-[grid=list]/grid:grid-cols-[auto_1fr] md:group-data-[grid=list]/grid:grid-rows-[auto_auto]"
   data-product-card="{{ product.id }}"
+  data-spot-img="{% if product.images and product.images|length > 1 %}{{ image_url(product.images[1].image.full_size, w=900, q=85, f='auto') }}{% elif product.main_image and product.main_image.image %}{{ image_url(product.main_image.image.large, w=900, q=85, f='auto') }}{% endif %}"
+  data-spot-name="{{ product.name }}"
+  data-spot-price="{{ product.formatted_sale_price or product.formatted_price }}"
+  data-spot-desc="{{ (product.short_description or product.description or '') | striptags | truncate(140) }}"
+  data-spot-url="{{ url_for('product_details', slug=product.slug) }}"
 >
   <a
     href="{{ url_for('product_details', slug=product.slug) }}"
@@ -67,6 +72,17 @@
     {% with product_id=product.id, class='absolute bottom-4 ltr:right-4 rtl:left-4' %}
       {% include 'components/products/wishlist-button.jinja' %}
     {% endwith %}
+    {% if (settings.product_card_corner_add is not defined or settings.product_card_corner_add is none or settings.product_card_corner_add) and not is_out_of_stock %}
+      <button
+        type="button"
+        class="ax-corner"
+        {% if product.has_options or product.has_fields %}data-open-quick-view="true" data-product-id="{{ product.id }}"{% else %}data-add-to-cart="{{ product.id }}"{% endif %}
+        aria-label="{{ _('Add to cart') }}"
+        title="{{ _('Add to cart') }}"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      </button>
+    {% endif %}
     {% if settings.product_card_compare is not defined or settings.product_card_compare is none or settings.product_card_compare %}
       <button
         type="button"
