@@ -3,7 +3,6 @@
  * grid instead of leaving the page. The stand's buttons open the quick view. Event delegation,
  * registered in the capture phase so it runs before the quick-open handler.
  */
-const desktop = () => matchMedia("(min-width: 1024px) and (hover: hover)").matches;
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 let current = null;
 
@@ -72,11 +71,13 @@ function place(card) {
 document.addEventListener(
   "click",
   (e) => {
-    if (!desktop() || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
     if (!(e.target instanceof Element)) return;
     const link = e.target.closest(".ax-spot-wrap [data-product-card] > a:first-child");
     if (!link || e.target.closest("button")) return;
     const card = link.closest("[data-product-card]");
+    const spot = card.closest(".ax-spot-wrap").querySelector("[data-ax-spot]");
+    if (!spot || !spot.offsetParent) return;
     e.preventDefault();
     e.stopPropagation();
     // already on the stand: second click opens the quick view
@@ -87,3 +88,12 @@ document.addEventListener(
   true
 );
 window.addEventListener("content:loaded", () => (current = null));
+
+// keep the pinned stand just under the sticky header
+function headH() {
+  const h = document.querySelector(".ax-header-wrap");
+  if (h) document.documentElement.style.setProperty("--ax-head", h.getBoundingClientRect().height + "px");
+}
+headH();
+window.addEventListener("resize", headH, { passive: true });
+window.addEventListener("scroll", headH, { passive: true });
