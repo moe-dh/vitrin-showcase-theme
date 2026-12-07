@@ -1340,3 +1340,6 @@ msgstr "من الأكثر طلباً"
 msgid "Our story"
 msgstr "قصتنا"
 
+
+msgid "Tap any product to place it here"
+msgstr "اضغط على أي منتج لعرضه هنا"

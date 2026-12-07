@@ -7,15 +7,21 @@
 {% if sp %}
   <aside class="ax-spot" data-ax-spot aria-label="{{ _('Preview') }}">
     <div class="ax-spot__card">
-      <a class="ax-spot__media" data-spot-link href="{{ url_for('product_details', slug=sp.slug) }}">
-        <img
-          data-spot-img
-          src="{% if sp.images and sp.images|length > 1 %}{{ image_url(sp.images[1].image.full_size, w=900, q=85, f='auto') }}{% elif sp.main_image and sp.main_image.image %}{{ image_url(sp.main_image.image.large, w=900, q=85, f='auto') }}{% endif %}"
-          alt="{{ sp.name }}"
-          width="900"
-          height="1125"
-        />
-      </a>
+      <div class="ax-spot__stage">
+        <span class="ax-spot__glow" aria-hidden="true"></span>
+        <a class="ax-spot__case" data-spot-link data-spot-case href="{{ url_for('product_details', slug=sp.slug) }}">
+          <img
+            data-spot-img
+            src="{% if sp.images and sp.images|length > 1 %}{{ image_url(sp.images[1].image.full_size, w=900, q=85, f='auto') }}{% elif sp.main_image and sp.main_image.image %}{{ image_url(sp.main_image.image.large, w=900, q=85, f='auto') }}{% endif %}"
+            alt="{{ sp.name }}"
+            width="900"
+            height="1125"
+          />
+          <span class="ax-spot__glass" aria-hidden="true"></span>
+        </a>
+        <span class="ax-spot__plinth" aria-hidden="true"><i></i></span>
+        <p class="ax-spot__hint">{{ _('Tap any product to place it here') }}</p>
+      </div>
       <div class="ax-spot__body">
         <p class="ax-spot__kicker">{{ _('Preview') }}</p>
         <h2 class="ax-spot__name" data-spot-name>{{ sp.name }}</h2>
